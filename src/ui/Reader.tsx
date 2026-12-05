@@ -5,7 +5,7 @@ import type { Difficulty } from '../engine/difficulty';
 import type { Segment } from '../engine/markup';
 import { tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
-import { getJapaneseVoice, speakableText } from '../engine/tts';
+import { findJapaneseVoice, speakableText } from '../engine/tts';
 
 type Props = {
   current: Beat | End;
@@ -61,31 +61,30 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
   const { t } = useTranslation();
   const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
+  const primaryAction = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let mounted = true;
-    void getJapaneseVoice().then((result) => {
-      if (mounted) setVoice(result);
-    });
+    const synthesis = window.speechSynthesis;
+    if (!synthesis) return;
+    const refreshVoice = () => setVoice(findJapaneseVoice(synthesis));
+    synthesis.addEventListener('voiceschanged', refreshVoice);
+    refreshVoice();
     return () => {
-      mounted = false;
-      window.speechSynthesis?.cancel();
+      synthesis.removeEventListener('voiceschanged', refreshVoice);
+      synthesis.cancel();
     };
   }, []);
 
   useEffect(() => {
-    heading.current?.focus();
+    primaryAction.current?.focus();
     window.speechSynthesis?.cancel();
   }, [current]);
 
   if (current.kind === 'end') {
     return (
       <>
-        <h1 ref={heading} tabIndex={-1}>
-          {t('end')}
-        </h1>
-        <button type="button" onClick={back}>
+        <h1>{t('end')}</h1>
+        <button ref={primaryAction} type="button" onClick={back}>
           {t('back')}
         </button>
       </>
@@ -104,7 +103,9 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
     entry.segments.some((segment) => segment.kind === 'ruby'),
   );
   const revealRuby = !line.showRuby && hasRuby;
-  const canReveal = (line.english === 'tap' && hasEnglish) || revealRuby;
+  const revealEnglish = line.english === 'tap' && hasEnglish;
+  const revealLabel = revealRuby ? (revealEnglish ? 'revealBoth' : 'revealRuby') : 'reveal';
+  const hideLabel = revealRuby ? (revealEnglish ? 'hideBoth' : 'hideRuby') : 'hide';
   const spoken = speakableText(current.segments);
 
   function speak() {
@@ -118,22 +119,27 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
 
   return (
     <>
-      <h1 ref={heading} tabIndex={-1} lang={speaker ? 'ja' : undefined}>
-        {speaker ?? t('reader')}
-      </h1>
-      {current.text && (
-        <p>
-          <JapaneseText segments={line.segments} ruby={showRuby} clues={clues} addClue={addClue} />
-        </p>
-      )}
+      <h1 lang={speaker ? 'ja' : undefined}>{speaker ?? t('reader')}</h1>
+      <div aria-live="polite" aria-atomic="true">
+        {current.text && (
+          <p>
+            <JapaneseText
+              segments={line.segments}
+              ruby={showRuby}
+              clues={clues}
+              addClue={addClue}
+            />
+          </p>
+        )}
+      </div>
       {showEnglish && translation && <p lang="en">{translation}</p>}
-      {canReveal && (
+      {(revealEnglish || revealRuby) && (
         <button
           type="button"
           aria-expanded={revealed}
           onClick={() => setRevealedBeat(revealed ? null : current)}
         >
-          {t(revealRuby ? (revealed ? 'hideRuby' : 'revealRuby') : revealed ? 'hide' : 'reveal')}
+          {t(revealed ? hideLabel : revealLabel)}
         </button>
       )}{' '}
       {voice && spoken && (
@@ -143,7 +149,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
       )}
       {current.choices.length ? (
         <ul>
-          {current.choices.map((choice) => {
+          {current.choices.map((choice, index) => {
             const english = tagValues(choice.tags, 'en').at(-1);
             const text = (
               <JapaneseText
@@ -158,6 +164,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
               <li key={choice.index}>
                 {hasClue && <>{text} </>}
                 <button
+                  ref={index === 0 ? primaryAction : undefined}
                   type="button"
                   aria-label={
                     hasClue
@@ -180,7 +187,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
         </ul>
       ) : (
         <p>
-          <button type="button" onClick={() => next()}>
+          <button ref={primaryAction} type="button" onClick={() => next()}>
             {t('next')}
           </button>
         </p>

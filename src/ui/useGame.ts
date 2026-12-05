@@ -8,7 +8,8 @@ import {
   writeSave,
   writeSettings,
 } from '../engine/save';
-import type { Save, Slot } from '../engine/save';
+import type { Save, Slot, SlotState } from '../engine/save';
+import { browserStorage } from '../engine/storage';
 import { loadStory, tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import sample from '../generated/sample.json';
@@ -51,14 +52,17 @@ function applyTags(app: AppSave, tags: string[], clues: Set<string>): AppSave {
   };
 }
 
-export function useGame() {
-  const storage = window.localStorage;
+export function useGame(storage = browserStorage) {
   const [settings, setSettings] = useState(() => readSettings(storage));
   const [saves, setSaves] = useState(() => slots.map((slot) => readSave(storage, slot)));
   const [current, setCurrent] = useState<Beat | End | null>(null);
   const [clues, setClues] = useState<ReadonlySet<string>>(new Set());
-  const [error, setError] = useState<'loadError' | 'saveError' | null>(null);
+  const [error, setError] = useState<'loadError' | null>(null);
   const active = useRef<ActiveGame | null>(null);
+
+  function updateSlot(slot: Slot, state: SlotState) {
+    setSaves((previous) => previous.map((entry, index) => (index + 1 === slot ? state : entry)));
+  }
 
   function persist(game: ActiveGame) {
     const save: Save = {
@@ -68,15 +72,9 @@ export function useGame() {
       app: { ...game.app, clues: [...game.clues] },
     };
     setClues(new Set(save.app.clues));
-    setSaves((previous) =>
-      previous.map((entry, index) => (index + 1 === game.slot ? save : entry)),
-    );
-    try {
-      writeSave(storage, game.slot, save);
-      setError(null);
-    } catch {
-      setError('saveError');
-    }
+    writeSave(storage, game.slot, save);
+    updateSlot(game.slot, { status: 'ok', save });
+    setError(null);
   }
 
   function advance(game: ActiveGame, restoredClues: string[] = []) {
@@ -92,11 +90,24 @@ export function useGame() {
     persist(game);
   }
 
-  function open(slot: Slot, save: Save | null) {
-    const app: AppSave = {
-      ...(save?.app ?? { clues: [], board: [], casebook: { yokai: [], notes: [] }, chapter: '' }),
-      difficulty: settings.difficulty,
-    };
+  function open(slot: Slot, action: 'continue' | 'new' | 'overwrite') {
+    const entry = saves[slot - 1];
+    if (action === 'continue' && entry.status !== 'ok') return;
+    if (action === 'new') {
+      const latest = readSave(storage, slot);
+      if (latest.status !== 'empty') {
+        updateSlot(slot, latest);
+        return;
+      }
+    }
+    const save = action === 'continue' && entry.status === 'ok' ? entry.save : null;
+    const {
+      clues: savedClues = [],
+      board = [],
+      casebook = { yokai: [], notes: [] },
+      chapter = '',
+    } = save?.app ?? {};
+    const app: AppSave = { clues: savedClues, board, casebook, chapter };
     try {
       const checkpoint = save && readCheckpoint(save.inkState);
       const clues = new Set(checkpoint ? checkpoint.clues : app.clues);
@@ -109,6 +120,7 @@ export function useGame() {
       advance(game, app.clues);
       active.current = game;
     } catch {
+      if (save) updateSlot(slot, { status: 'corrupt' });
       setError('loadError');
     }
   }
@@ -133,25 +145,17 @@ export function useGame() {
   }
 
   function remove(slot: Slot) {
-    try {
-      deleteSave(storage, slot);
-      setSaves((previous) => previous.map((save, index) => (index + 1 === slot ? null : save)));
-      setError(null);
-    } catch {
-      setError('saveError');
-    }
+    deleteSave(storage, slot);
+    updateSlot(slot, { status: 'empty' });
+    setError(null);
   }
 
   function changeDifficulty(value: unknown) {
     if (!isDifficulty(value)) return;
     const updated = { difficulty: value };
     setSettings(updated);
-    try {
-      writeSettings(storage, updated);
-      setError(null);
-    } catch {
-      setError('saveError');
-    }
+    writeSettings(storage, updated);
+    setError(null);
   }
 
   function back() {
@@ -164,6 +168,7 @@ export function useGame() {
     saves,
     current,
     error,
+    temporaryStorage: storage.temporary,
     open,
     next,
     addClue,

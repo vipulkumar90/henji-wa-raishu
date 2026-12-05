@@ -13,3 +13,5 @@ Declare `LIST clues = 青色切符, 合鍵` and use quoted clue IDs when calling
 Run `npm run ink` to compile `stories/sample.ink` into `src/generated/sample.json`. The browser loads the compiled story.
 
 The reader's save stores a checkpoint string in `inkState` containing the raw Ink state and the clue inventory before the displayed beat. On Continue, the reader replays that beat and restores any clues collected since. This keeps the displayed outcome stable across reloads.
+
+Difficulty is a global preference stored in `kd-settings`. Version 1 saves can still be opened if they contain a legacy difficulty field, which is ignored and omitted the next time the slot is saved.

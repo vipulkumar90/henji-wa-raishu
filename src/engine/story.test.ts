@@ -1,7 +1,10 @@
+import { Story } from 'inkjs';
 import { Compiler } from 'inkjs/compiler/Compiler';
 import { describe, expect, it } from 'vitest';
 import source from '../../stories/sample.ink?raw';
+import sample from '../generated/sample.json';
 import { loadStory, tagValues } from './story';
+import type { InkLine } from './story';
 
 function compile(ink = source) {
   const compiler = new Compiler(ink);
@@ -12,6 +15,10 @@ function compile(ink = source) {
 }
 
 describe('sample Ink', () => {
+  it('keeps the checked-in JSON in sync with a fresh compile', () => {
+    expect(sample).toEqual(JSON.parse(compile()));
+  });
+
   it('compiles cleanly and safely binds both externals without inventory callbacks', () => {
     const engine = loadStory(compile());
     const start = engine.next();
@@ -30,12 +37,38 @@ describe('sample Ink', () => {
 
   it('explores every choice and clue pickup, reaches every knot, and ends every branch', () => {
     const json = compile();
+    const clueList = new Story(json).listDefinitions?.lists.find((list) => list.name === 'clues');
+    expect(clueList, 'LIST clues must be declared').toBeDefined();
     const requiredKnots = [...source.matchAll(/^===\s+(\w+)\s+===$/gm)].map((match) => match[1]);
     const reachedKnots = new Set<string>();
     const visited = new Set<string>();
     const visiting = new Set<string>();
     const lines = new Set<string>();
     let endings = 0;
+
+    function checkClue(id: string) {
+      expect(clueList?.ContainsItemWithName(id), `Clue "${id}" must be in LIST clues`).toBe(true);
+    }
+
+    function checkLine(line: InkLine, requireEnglish = true) {
+      const translations = tagValues(line.tags, 'en');
+      if (requireEnglish) {
+        expect(translations.length, `Missing # en: on "${line.text}"`).toBeGreaterThan(0);
+      }
+      const grants = tagValues(line.tags, 'clue');
+      const pickups = line.segments.flatMap((segment) =>
+        segment.kind === 'clue' ? [segment.base] : [],
+      );
+      [...grants, ...pickups].forEach(checkClue);
+      return { translations, grants, pickups };
+    }
+
+    function collectVariants(inventory: string[], pickups: string[]) {
+      return pickups.reduce<string[][]>(
+        (sets, id) => sets.flatMap((set) => (set.includes(id) ? [set] : [set, [...set, id]])),
+        [inventory],
+      );
+    }
 
     function walk(state: string, inventory: string[], depth: number) {
       expect(depth, 'depth cap exceeded before END').toBeLessThan(30);
@@ -46,8 +79,14 @@ describe('sample Ink', () => {
 
       const clues = new Set(inventory);
       const engine = loadStory(json, {
-        present: (id) => clues.has(id),
-        grantClue: (id) => clues.add(id),
+        present: (id) => {
+          checkClue(id);
+          return clues.has(id);
+        },
+        grantClue: (id) => {
+          checkClue(id);
+          clues.add(id);
+        },
       });
       engine.loadState(state);
       const beat = engine.next();
@@ -55,26 +94,22 @@ describe('sample Ink', () => {
         endings++;
       } else {
         if (beat.chapter) reachedKnots.add(beat.chapter);
-        for (const entry of tagValues(beat.tags, 'en')) lines.add(entry);
-        for (const id of tagValues(beat.tags, 'clue')) clues.add(id);
-        const pickups = beat.segments.flatMap((segment) =>
-          segment.kind === 'clue' ? [segment.base] : [],
-        );
-        const inventories = pickups.reduce<string[][]>(
-          (sets, id) => sets.flatMap((set) => (set.includes(id) ? [set] : [set, [...set, id]])),
-          [[...clues]],
+        // Ink can yield a choice-only beat with no dialogue.
+        const { pickups, translations, grants } = checkLine(beat, Boolean(beat.text));
+        for (const entry of translations) lines.add(entry);
+        for (const id of grants) clues.add(id);
+        const choices = beat.choices.map((choice) => ({ ...choice, ...checkLine(choice) }));
+        const inventories = collectVariants(
+          [...clues],
+          [...pickups, ...choices.flatMap((c) => c.pickups)],
         );
         const checkpoint = engine.saveState();
         for (const collected of inventories) {
           if (!beat.choices.length) walk(checkpoint, collected, depth + 1);
-          for (const choice of beat.choices) {
+          for (const choice of choices) {
             engine.loadState(checkpoint);
             engine.choose(choice.index);
-            walk(
-              engine.saveState(),
-              [...new Set([...collected, ...tagValues(choice.tags, 'clue')])],
-              depth + 1,
-            );
+            walk(engine.saveState(), [...new Set([...collected, ...choice.grants])], depth + 1);
           }
         }
       }

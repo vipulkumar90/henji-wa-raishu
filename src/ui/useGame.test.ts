@@ -1,0 +1,120 @@
+import { expect, it, vi } from 'vitest';
+import { readSave } from '../engine/save';
+import { createSafeStorage } from '../engine/storage';
+import type { SafeStorage } from '../engine/storage';
+import { useGame } from './useGame';
+
+const hooks = vi.hoisted(() => ({
+  cells: [] as unknown[],
+  cursor: 0,
+}));
+
+vi.mock('react', () => ({
+  useState<T>(initial: T | (() => T)) {
+    const index = hooks.cursor++;
+    if (index === hooks.cells.length) {
+      hooks.cells.push(typeof initial === 'function' ? (initial as () => T)() : initial);
+    }
+    function setState(value: T | ((previous: T) => T)) {
+      hooks.cells[index] =
+        typeof value === 'function'
+          ? (value as (previous: T) => T)(hooks.cells[index] as T)
+          : value;
+    }
+    return [hooks.cells[index], setState];
+  },
+  useRef<T>(current: T) {
+    const index = hooks.cursor++;
+    if (index === hooks.cells.length) hooks.cells.push({ current });
+    return hooks.cells[index];
+  },
+}));
+
+function mount(storage: SafeStorage) {
+  hooks.cells = [];
+  const renderHook = (hook: typeof useGame) => {
+    hooks.cursor = 0;
+    return hook(storage);
+  };
+  return () => renderHook(useGame);
+}
+
+it('continues at the displayed beat and restores a picked-up clue for present()', () => {
+  const values = new Map<string, string>();
+  const storage = createSafeStorage(() => ({
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  }));
+  const render = mount(storage);
+  render().changeDifficulty('immersion');
+  render().open(1, 'new');
+  const displayed = render().current;
+  expect(displayed).toMatchObject({ kind: 'beat', chapter: 'arrival' });
+  render().addClue('青色切符');
+  const raw = values.get('kd-save-1')!;
+  const legacy = JSON.parse(raw);
+  expect(legacy.app).not.toHaveProperty('difficulty');
+  legacy.app.difficulty = 'guided';
+  values.set('kd-save-1', JSON.stringify(legacy));
+
+  const resume = mount(storage);
+  expect(resume().settings.difficulty).toBe('immersion');
+  expect(resume().saves[0].status).toBe('ok');
+  resume().open(1, 'continue');
+  expect(resume().current).toEqual(displayed);
+  expect(resume().clues).toEqual(new Set(['青色切符']));
+  expect(JSON.parse(values.get('kd-save-1')!).app).not.toHaveProperty('difficulty');
+  resume().next(1);
+  resume().next(0);
+  expect(resume().current).toMatchObject({
+    tags: ['en: The owner saw the ticket and nodded.'],
+  });
+});
+
+it('can continue an in-memory game when the browser blocks storage', () => {
+  const storage = createSafeStorage(() => {
+    throw new Error('Storage blocked');
+  });
+  const render = mount(storage);
+  expect(render().temporaryStorage).toBe(true);
+  render().open(2, 'new');
+  const displayed = render().current;
+  expect(displayed).toMatchObject({ kind: 'beat' });
+  expect(readSave(storage, 2).status).toBe('ok');
+  const resume = mount(storage);
+  resume().open(2, 'continue');
+  expect(resume().current).toEqual(displayed);
+});
+
+it('preserves a corrupt slot until overwrite is explicitly requested', () => {
+  const storage = createSafeStorage(() => undefined);
+  storage.setItem('kd-save-1', '{');
+  const render = mount(storage);
+  expect(render().saves[0]).toEqual({ status: 'corrupt' });
+  render().open(1, 'new');
+  expect(render().current).toBeNull();
+  expect(storage.getItem('kd-save-1')).toBe('{');
+  render().open(1, 'overwrite');
+  expect(render().saves[0].status).toBe('ok');
+});
+
+it.each(['{', '{}', '{"state":"{}","clues":[]}'])(
+  'reports a broken checkpoint and preserves the stored bytes: %s',
+  (inkState) => {
+    const storage = createSafeStorage(() => undefined);
+    const render = mount(storage);
+    render().open(3, 'new');
+    const key = 'kd-save-3';
+    const raw = JSON.stringify({ ...JSON.parse(storage.getItem(key)!), inkState });
+    storage.setItem(key, raw);
+
+    const resume = mount(storage);
+    expect(resume().saves[2].status).toBe('ok');
+    resume().open(3, 'continue');
+    expect(resume().error).toBe('loadError');
+    expect(resume().current).toBeNull();
+    expect(resume().saves[2]).toEqual({ status: 'corrupt' });
+    expect(storage.getItem(key)).toBe(raw);
+  },
+);

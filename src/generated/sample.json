@@ -1,1 +1,168 @@
-{"inkVersion":21,"root":[[{"->":"arrival"},["done",{"#n":"g-0"}],null],"done",{"arrival":[["^｜喫茶店《きっさてん》に入ると、床に〖青色切符〗が落ちていた。 ","#","^speaker: 探偵 ","/#","#","^expr: curious ","/#","#","^bg: cafe ","/#","#","^en: A blue ticket lay on the floor of the café.","/#","\n","ev","str","^もう一度見る ","#","^en: Look again","/#","/str","/ev",{"*":".^.c-0","flg":20},"ev","str","^奥へ進む ","#","^en: Go to the back room","/#","/str","/ev",{"*":".^.c-1","flg":20},{"c-0":["\n","ev","str","^合鍵","/str",{"x()":"grant_clue","exArgs":1},"pop","/ev","\n","^帳簿《ちょうぼ》の下に合鍵がある。 ","#","^clue: 合鍵 ","/#","#","^en: There is a spare key beneath the ledger.","/#","\n",{"->":".^.^.^"},{"#f":5}],"c-1":["\n",{"->":"contradiction"},{"#f":5}]}],null],"contradiction":[["^切符は見なかった。 ","#","^speaker: 店主 ","/#","#","^expr: tense ","/#","#","^bg: back_room ","/#","#","^yokai: kodama ","/#","#","^note: kissaten ","/#","#","^en: I never saw a ticket.","/#","\n","ev","str","^青い切符を提示する ","#","^en: Present the blue ticket","/#","/str","/ev",{"*":".^.c-0","flg":20},"ev","str","^店を出る ","#","^en: Leave the café","/#","/str","/ev",{"*":".^.c-1","flg":20},{"c-0":["\n","ev","str","^青色切符","/str",{"x()":"present","exArgs":1},"/ev",[{"->":".^.b","c":true},{"b":["\n","^店主は切符を見て、うなずいた。 ","#","^en: The owner saw the ticket and nodded.","/#","\n",{"->":".^.^.^.9"},null]}],[{"->":".^.b"},{"b":["\n","^手元に切符がない。 ","#","^en: You have no ticket to show.","/#","\n",{"->":".^.^.^.9"},null]}],"nop","\n","end",{"#f":5}],"c-1":["\n","end",{"#f":5}]}],null],"global decl":["ev",{"list":{},"origins":["clues"]},{"VAR=":"clues"},"/ev","end",null]}],"listDefs":{"clues":{"青色切符":1,"合鍵":2}}}
+{
+  "inkVersion": 21,
+  "root": [
+    [{ "->": "arrival" }, ["done", { "#n": "g-0" }], null],
+    "done",
+    {
+      "arrival": [
+        [
+          "^｜喫茶店《きっさてん》に入ると、床に〖青色切符〗が落ちていた。 ",
+          "#",
+          "^speaker: 探偵 ",
+          "/#",
+          "#",
+          "^expr: curious ",
+          "/#",
+          "#",
+          "^bg: cafe ",
+          "/#",
+          "#",
+          "^en: A blue ticket lay on the floor of the café.",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^もう一度見る ",
+          "#",
+          "^en: Look again",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-0", "flg": 20 },
+          "ev",
+          "str",
+          "^奥へ進む ",
+          "#",
+          "^en: Go to the back room",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-1", "flg": 20 },
+          {
+            "c-0": [
+              "\n",
+              "ev",
+              "str",
+              "^合鍵",
+              "/str",
+              { "x()": "grant_clue", "exArgs": 1 },
+              "pop",
+              "/ev",
+              "\n",
+              "^帳簿《ちょうぼ》の下に合鍵がある。 ",
+              "#",
+              "^clue: 合鍵 ",
+              "/#",
+              "#",
+              "^en: There is a spare key beneath the ledger.",
+              "/#",
+              "\n",
+              { "->": ".^.^.^" },
+              { "#f": 5 }
+            ],
+            "c-1": ["\n", { "->": "contradiction" }, { "#f": 5 }]
+          }
+        ],
+        null
+      ],
+      "contradiction": [
+        [
+          "^切符は見なかった。 ",
+          "#",
+          "^speaker: 店主 ",
+          "/#",
+          "#",
+          "^expr: tense ",
+          "/#",
+          "#",
+          "^bg: back_room ",
+          "/#",
+          "#",
+          "^yokai: kodama ",
+          "/#",
+          "#",
+          "^note: kissaten ",
+          "/#",
+          "#",
+          "^en: I never saw a ticket.",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^青い切符を提示する ",
+          "#",
+          "^en: Present the blue ticket",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-0", "flg": 20 },
+          "ev",
+          "str",
+          "^店を出る ",
+          "#",
+          "^en: Leave the café",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-1", "flg": 20 },
+          {
+            "c-0": [
+              "\n",
+              "ev",
+              "str",
+              "^青色切符",
+              "/str",
+              { "x()": "present", "exArgs": 1 },
+              "/ev",
+              [
+                { "->": ".^.b", "c": true },
+                {
+                  "b": [
+                    "\n",
+                    "^店主は切符を見て、うなずいた。 ",
+                    "#",
+                    "^en: The owner saw the ticket and nodded.",
+                    "/#",
+                    "\n",
+                    { "->": ".^.^.^.9" },
+                    null
+                  ]
+                }
+              ],
+              [
+                { "->": ".^.b" },
+                {
+                  "b": [
+                    "\n",
+                    "^手元に切符がない。 ",
+                    "#",
+                    "^en: You have no ticket to show.",
+                    "/#",
+                    "\n",
+                    { "->": ".^.^.^.9" },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              "end",
+              { "#f": 5 }
+            ],
+            "c-1": ["\n", "end", { "#f": 5 }]
+          }
+        ],
+        null
+      ],
+      "global decl": [
+        "ev",
+        { "list": {}, "origins": ["clues"] },
+        { "VAR=": "clues" },
+        "/ev",
+        "end",
+        null
+      ]
+    }
+  ],
+  "listDefs": { "clues": { "青色切符": 1, "合鍵": 2 } }
+}

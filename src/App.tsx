@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { difficulties } from './engine/difficulty';
 import { slots } from './engine/save';
+import type { Slot } from './engine/save';
 import { setLanguage } from './i18n';
 import { Reader } from './ui/Reader';
 import { useGame } from './ui/useGame';
@@ -10,10 +11,20 @@ export default function App() {
   const { t, i18n } = useTranslation();
   const game = useGame();
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [languageError, setLanguageError] = useState(false);
+  const [pending, setPending] = useState<{ slot: Slot; action: 'overwrite' | 'delete' } | null>(
+    null,
+  );
+  const confirmTrigger = useRef<HTMLButtonElement>(null);
+  const confirmPrompt = useRef<HTMLParagraphElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en';
   const reading = game.current !== null;
+  const alerts = (
+    <>
+      {game.error && <p role="alert">{t(game.error)}</p>}
+      {game.temporaryStorage && <p role="status">{t('saveError')}</p>}
+    </>
+  );
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -24,10 +35,14 @@ export default function App() {
     if (!reading) heading.current?.focus();
   }, [reading, settingsOpen]);
 
+  useEffect(() => {
+    if (pending) confirmPrompt.current?.focus();
+  }, [pending]);
+
   if (game.current) {
     return (
       <main>
-        {game.error && <p role="alert">{t(game.error)}</p>}
+        {alerts}
         <Reader
           current={game.current}
           difficulty={game.settings.difficulty}
@@ -45,7 +60,7 @@ export default function App() {
       <h1 ref={heading} tabIndex={-1}>
         {t(settingsOpen ? 'settings' : 'title')}
       </h1>
-      {game.error && <p role="alert">{t(game.error)}</p>}
+      {alerts}
       {settingsOpen ? (
         <>
           <p>
@@ -55,12 +70,7 @@ export default function App() {
                 value={language}
                 onChange={(event) => {
                   const selected = event.currentTarget.value === 'ja' ? 'ja' : 'en';
-                  try {
-                    void setLanguage(selected);
-                    setLanguageError(false);
-                  } catch {
-                    setLanguageError(true);
-                  }
+                  void setLanguage(selected);
                 }}
               >
                 <option value="en" lang="en">
@@ -72,7 +82,6 @@ export default function App() {
               </select>
             </label>
           </p>
-          {languageError && <p role="alert">{t('saveError')}</p>}
           <p>
             <label>
               {t('difficulty')}{' '}
@@ -95,35 +104,93 @@ export default function App() {
       ) : (
         <>
           {slots.map((slot) => {
-            const save = game.saves[slot - 1];
+            const { status } = game.saves[slot - 1];
+            const action = pending?.slot === slot ? pending.action : null;
             return (
               <section key={slot} aria-labelledby={`slot-${slot}`}>
                 <h2 id={`slot-${slot}`}>{t('slot', { number: slot })}</h2>
-                <button type="button" onClick={() => game.open(slot, save)}>
-                  {t(save ? 'continue' : 'newGame')}
+                <p>{t(status)}</p>
+                {status === 'ok' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPending(null);
+                      game.open(slot, 'continue');
+                    }}
+                  >
+                    {t('continue')}
+                  </button>
+                )}{' '}
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    if (status === 'empty') {
+                      setPending(null);
+                      game.open(slot, 'new');
+                    } else {
+                      confirmTrigger.current = event.currentTarget;
+                      setPending({ slot, action: 'overwrite' });
+                    }
+                  }}
+                >
+                  {t('newGame')}
                 </button>
-                {save && (
+                {status !== 'empty' && (
                   <>
                     {' '}
                     <button
                       type="button"
                       onClick={(event) => {
-                        if (window.confirm(t('confirmDelete', { number: slot }))) {
-                          const primary = event.currentTarget.previousElementSibling;
-                          if (primary instanceof HTMLButtonElement) primary.focus();
-                          game.remove(slot);
-                        }
+                        confirmTrigger.current = event.currentTarget;
+                        setPending({ slot, action: 'delete' });
                       }}
                     >
                       {t('delete')}
                     </button>
                   </>
                 )}
+                {action && (
+                  <div role="group" aria-labelledby={`confirm-${slot}`}>
+                    <p id={`confirm-${slot}`} ref={confirmPrompt} tabIndex={-1}>
+                      {t(action === 'overwrite' ? 'confirmOverwrite' : 'confirmDelete', {
+                        number: slot,
+                      })}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPending(null);
+                        if (action === 'overwrite') game.open(slot, 'overwrite');
+                        else {
+                          game.remove(slot);
+                          heading.current?.focus();
+                        }
+                      }}
+                    >
+                      {t(action)}
+                    </button>{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPending(null);
+                        confirmTrigger.current?.focus();
+                      }}
+                    >
+                      {t('cancel')}
+                    </button>
+                  </div>
+                )}
               </section>
             );
           })}
           <p>
-            <button type="button" onClick={() => setSettingsOpen(true)}>
+            <button
+              type="button"
+              onClick={() => {
+                setPending(null);
+                setSettingsOpen(true);
+              }}
+            >
               {t('settings')}
             </button>
           </p>

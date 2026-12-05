@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { browserStorage } from './engine/storage';
 
 export const languageKey = 'kd-lang';
 export type Language = 'en' | 'ja';
@@ -28,9 +29,18 @@ const resources = {
       hide: 'Hide English',
       revealRuby: 'Show reading aids',
       hideRuby: 'Hide reading aids',
+      revealBoth: 'Show reading aids and English',
+      hideBoth: 'Hide reading aids and English',
+      empty: 'Empty',
+      ok: 'Saved game',
+      corrupt: 'This save is damaged.',
+      old: 'This save uses an unsupported version.',
       confirmDelete: 'Delete the save in slot {{number}}?',
+      confirmOverwrite: 'Replace the save in slot {{number}} with a new game?',
+      overwrite: 'Replace Save',
+      cancel: 'Cancel',
       loadError: 'This save could not be opened.',
-      saveError: 'The game could not write to storage.',
+      saveError: 'Storage is unavailable. Some changes will only last for this session.',
     },
   },
   ja: {
@@ -56,33 +66,32 @@ const resources = {
       hide: '英訳を隠す',
       revealRuby: '読みの補助を表示',
       hideRuby: '読みの補助を隠す',
+      revealBoth: '読みの補助と英訳を表示',
+      hideBoth: '読みの補助と英訳を隠す',
+      empty: '空き',
+      ok: 'セーブデータあり',
+      corrupt: 'セーブデータが破損しています。',
+      old: 'このバージョンのセーブデータには対応していません。',
       confirmDelete: 'スロット{{number}}のセーブデータを削除しますか？',
+      confirmOverwrite: 'スロット{{number}}のセーブデータを上書きして、新しく始めますか？',
+      overwrite: '上書きする',
+      cancel: 'キャンセル',
       loadError: 'セーブデータを開けませんでした。',
-      saveError: 'データを保存できませんでした。',
+      saveError: 'ストレージを利用できません。一部の変更はこのセッション中のみ有効です。',
     },
   },
 };
 
-function readLanguage(): Language {
-  try {
-    return typeof window !== 'undefined' && window.localStorage.getItem(languageKey) === 'ja'
-      ? 'ja'
-      : 'en';
-  } catch {
-    return 'en';
-  }
-}
-
 void i18n.use(initReactI18next).init({
   resources,
-  lng: readLanguage(),
+  lng: browserStorage.getItem(languageKey) === 'ja' ? 'ja' : 'en',
   fallbackLng: 'en',
   initAsync: false,
   interpolation: { escapeValue: false },
 });
 
 export function setLanguage(language: Language) {
-  globalThis.localStorage.setItem(languageKey, language);
+  browserStorage.setItem(languageKey, language);
   return i18n.changeLanguage(language);
 }
 

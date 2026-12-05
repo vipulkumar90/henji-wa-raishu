@@ -1,5 +1,12 @@
 import type { Segment } from './markup';
 
+export function findJapaneseVoice(synthesis: Pick<SpeechSynthesis, 'getVoices'>) {
+  return (
+    synthesis.getVoices().find((voice) => voice.lang.toLowerCase().replace('_', '-') === 'ja-jp') ??
+    null
+  );
+}
+
 export function speakableText(segments: readonly Segment[]) {
   return segments
     .map((segment) => (segment.kind === 'ruby' ? segment.reading : segment.base))
@@ -13,9 +20,7 @@ export async function getJapaneseVoice(
   timeoutMs = 1500,
 ): Promise<SpeechSynthesisVoice | null> {
   if (!synthesis) return null;
-  const findVoice = () =>
-    synthesis.getVoices().find((voice) => voice.lang.toLowerCase().replace('_', '-') === 'ja-jp') ??
-    null;
+  const findVoice = () => findJapaneseVoice(synthesis);
   const immediate = findVoice();
   if (immediate) return immediate;
 
