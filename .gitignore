@@ -1,0 +1,7 @@
+plan.md
+changes.md
+test-report.md
+.agents/
+node_modules/
+dist/
+.env*
