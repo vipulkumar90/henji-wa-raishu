@@ -1,0 +1,97 @@
+import { Compiler } from 'inkjs/compiler/Compiler';
+import { describe, expect, it } from 'vitest';
+import source from '../../stories/sample.ink?raw';
+import { loadStory, tagValues } from './story';
+
+function compile(ink = source) {
+  const compiler = new Compiler(ink);
+  const story = compiler.Compile();
+  expect(compiler.errors).toEqual([]);
+  expect(compiler.warnings).toEqual([]);
+  return story.ToJson()!;
+}
+
+describe('sample Ink', () => {
+  it('compiles cleanly and safely binds both externals without inventory callbacks', () => {
+    const engine = loadStory(compile());
+    const start = engine.next();
+    expect(start.kind === 'beat' && start.choices[0]?.tags).toContain('en: Look again');
+    engine.choose(0);
+    expect(engine.next()).toMatchObject({
+      tags: ['clue: 合鍵', 'en: There is a spare key beneath the ledger.'],
+    });
+    expect(engine.next()).toMatchObject({ choices: [{ index: 0 }] });
+    engine.choose(0);
+    expect(engine.next()).toMatchObject({ chapter: 'contradiction' });
+    engine.choose(0);
+    expect(engine.next()).toMatchObject({ tags: ['en: You have no ticket to show.'] });
+    expect(engine.next()).toEqual({ kind: 'end' });
+  });
+
+  it('explores every choice and clue pickup, reaches every knot, and ends every branch', () => {
+    const json = compile();
+    const requiredKnots = [...source.matchAll(/^===\s+(\w+)\s+===$/gm)].map((match) => match[1]);
+    const reachedKnots = new Set<string>();
+    const visited = new Set<string>();
+    const visiting = new Set<string>();
+    const lines = new Set<string>();
+    let endings = 0;
+
+    function walk(state: string, inventory: string[], depth: number) {
+      expect(depth, 'depth cap exceeded before END').toBeLessThan(30);
+      const key = JSON.stringify([state, [...inventory].sort()]);
+      expect(visiting.has(key), 'reachable cycle without END').toBe(false);
+      if (visited.has(key)) return;
+      visiting.add(key);
+
+      const clues = new Set(inventory);
+      const engine = loadStory(json, {
+        present: (id) => clues.has(id),
+        grantClue: (id) => clues.add(id),
+      });
+      engine.loadState(state);
+      const beat = engine.next();
+      if (beat.kind === 'end') {
+        endings++;
+      } else {
+        if (beat.chapter) reachedKnots.add(beat.chapter);
+        for (const entry of tagValues(beat.tags, 'en')) lines.add(entry);
+        for (const id of tagValues(beat.tags, 'clue')) clues.add(id);
+        const pickups = beat.segments.flatMap((segment) =>
+          segment.kind === 'clue' ? [segment.base] : [],
+        );
+        const inventories = pickups.reduce<string[][]>(
+          (sets, id) => sets.flatMap((set) => (set.includes(id) ? [set] : [set, [...set, id]])),
+          [[...clues]],
+        );
+        const checkpoint = engine.saveState();
+        for (const collected of inventories) {
+          if (!beat.choices.length) walk(checkpoint, collected, depth + 1);
+          for (const choice of beat.choices) {
+            engine.loadState(checkpoint);
+            engine.choose(choice.index);
+            walk(
+              engine.saveState(),
+              [...new Set([...collected, ...tagValues(choice.tags, 'clue')])],
+              depth + 1,
+            );
+          }
+        }
+      }
+
+      visiting.delete(key);
+      visited.add(key);
+    }
+
+    walk(loadStory(json).saveState(), [], 0);
+    expect(endings).toBeGreaterThanOrEqual(3);
+    expect(reachedKnots).toEqual(new Set(requiredKnots));
+    expect([...lines]).toEqual(
+      expect.arrayContaining([
+        'There is a spare key beneath the ledger.',
+        'The owner saw the ticket and nodded.',
+        'You have no ticket to show.',
+      ]),
+    );
+  });
+});

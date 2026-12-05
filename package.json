@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "predev": "npm run ink",
+    "ink": "node stories/compile.mjs",
+    "build": "npm run ink && tsc -b && vite build",
     "lint": "oxlint",
+    "pretypecheck": "npm run ink",
     "typecheck": "tsc -b",
     "test": "vitest run",
     "format": "prettier --write .",

@@ -1,0 +1,193 @@
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { visibleLine } from '../engine/difficulty';
+import type { Difficulty } from '../engine/difficulty';
+import type { Segment } from '../engine/markup';
+import { tagValues } from '../engine/story';
+import type { Beat, End } from '../engine/story';
+import { getJapaneseVoice, speakableText } from '../engine/tts';
+
+type Props = {
+  current: Beat | End;
+  difficulty: Difficulty;
+  clues?: ReadonlySet<string>;
+  addClue: (id: string) => void;
+  next: (choice?: number) => void;
+  back: () => void;
+};
+
+function JapaneseText({
+  segments,
+  ruby,
+  clues,
+  addClue,
+}: {
+  segments: Segment[];
+  ruby: boolean;
+  clues?: ReadonlySet<string>;
+  addClue: Props['addClue'];
+}) {
+  return (
+    <span lang="ja">
+      {segments.map((segment, index) => {
+        if (segment.kind === 'ruby' && ruby) {
+          return (
+            <ruby key={index}>
+              {segment.base}
+              <rt>{segment.reading}</rt>
+            </ruby>
+          );
+        }
+        if (segment.kind === 'clue') {
+          return (
+            <button
+              className="clue-span"
+              type="button"
+              key={index}
+              aria-pressed={clues?.has(segment.base) ?? false}
+              onClick={() => addClue(segment.base)}
+            >
+              {segment.base}
+            </button>
+          );
+        }
+        return <Fragment key={index}>{segment.base}</Fragment>;
+      })}
+    </span>
+  );
+}
+
+export function Reader({ current, difficulty, clues, addClue, next, back }: Props) {
+  const { t } = useTranslation();
+  const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void getJapaneseVoice().then((result) => {
+      if (mounted) setVoice(result);
+    });
+    return () => {
+      mounted = false;
+      window.speechSynthesis?.cancel();
+    };
+  }, []);
+
+  useEffect(() => {
+    heading.current?.focus();
+    window.speechSynthesis?.cancel();
+  }, [current]);
+
+  if (current.kind === 'end') {
+    return (
+      <>
+        <h1 ref={heading} tabIndex={-1}>
+          {t('end')}
+        </h1>
+        <button type="button" onClick={back}>
+          {t('back')}
+        </button>
+      </>
+    );
+  }
+
+  const line = visibleLine(current.segments, current.tags, difficulty);
+  const revealed = revealedBeat === current;
+  const showEnglish = line.english === 'always' || revealed;
+  const showRuby = line.showRuby || revealed;
+  const speaker = tagValues(current.tags, 'speaker').at(-1);
+  const translation = tagValues(current.tags, 'en').at(-1);
+  const hasEnglish =
+    Boolean(translation) || current.choices.some((choice) => tagValues(choice.tags, 'en').length);
+  const hasRuby = [current, ...current.choices].some((entry) =>
+    entry.segments.some((segment) => segment.kind === 'ruby'),
+  );
+  const revealRuby = !line.showRuby && hasRuby;
+  const canReveal = (line.english === 'tap' && hasEnglish) || revealRuby;
+  const spoken = speakableText(current.segments);
+
+  function speak() {
+    if (!voice || !spoken) return;
+    const utterance = new SpeechSynthesisUtterance(spoken);
+    utterance.lang = 'ja-JP';
+    utterance.voice = voice;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }
+
+  return (
+    <>
+      <h1 ref={heading} tabIndex={-1} lang={speaker ? 'ja' : undefined}>
+        {speaker ?? t('reader')}
+      </h1>
+      {current.text && (
+        <p>
+          <JapaneseText segments={line.segments} ruby={showRuby} clues={clues} addClue={addClue} />
+        </p>
+      )}
+      {showEnglish && translation && <p lang="en">{translation}</p>}
+      {canReveal && (
+        <button
+          type="button"
+          aria-expanded={revealed}
+          onClick={() => setRevealedBeat(revealed ? null : current)}
+        >
+          {t(revealRuby ? (revealed ? 'hideRuby' : 'revealRuby') : revealed ? 'hide' : 'reveal')}
+        </button>
+      )}{' '}
+      {voice && spoken && (
+        <button type="button" onClick={speak}>
+          {t('speak')}
+        </button>
+      )}
+      {current.choices.length ? (
+        <ul>
+          {current.choices.map((choice) => {
+            const english = tagValues(choice.tags, 'en').at(-1);
+            const text = (
+              <JapaneseText
+                segments={choice.segments}
+                ruby={showRuby}
+                clues={clues}
+                addClue={addClue}
+              />
+            );
+            const hasClue = choice.segments.some((segment) => segment.kind === 'clue');
+            return (
+              <li key={choice.index}>
+                {hasClue && <>{text} </>}
+                <button
+                  type="button"
+                  aria-label={
+                    hasClue
+                      ? `${t('choose')} ${choice.segments.map((segment) => segment.base).join('')}`
+                      : undefined
+                  }
+                  onClick={() => next(choice.index)}
+                >
+                  {hasClue ? t('choose') : text}
+                </button>
+                {showEnglish && english && (
+                  <>
+                    {' '}
+                    <span lang="en">{english}</span>
+                  </>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p>
+          <button type="button" onClick={() => next()}>
+            {t('next')}
+          </button>
+        </p>
+      )}
+      <button type="button" onClick={back}>
+        {t('back')}
+      </button>
+    </>
+  );
+}
