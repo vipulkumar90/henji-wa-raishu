@@ -87,6 +87,7 @@ export default function App() {
       >
         {alerts}
         <button
+          className="board-toggle"
           ref={boardTrigger}
           type="button"
           aria-expanded={boardOpen}
@@ -106,13 +107,15 @@ export default function App() {
           />
         </div>
         {boardOpen && (
-          <Board
-            state={game.board}
-            catalog={game.catalog}
-            difficulty={game.settings.difficulty}
-            tryLink={game.linkClues}
-            removeLink={game.unlinkClues}
-          />
+          <div className="board-wrap">
+            <Board
+              state={game.board}
+              catalog={game.catalog}
+              difficulty={game.settings.difficulty}
+              tryLink={game.linkClues}
+              removeLink={game.unlinkClues}
+            />
+          </div>
         )}
       </main>
     );
@@ -120,6 +123,8 @@ export default function App() {
 
   return (
     <main
+      className="title-screen"
+      style={{ backgroundImage: 'url(/art/bg/cafe_day.webp)' }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && pending) {
           event.preventDefault();
@@ -127,132 +132,142 @@ export default function App() {
         }
       }}
     >
-      <h1 ref={heading} tabIndex={-1}>
-        {t(settingsOpen ? 'settings' : 'title')}
-      </h1>
-      {alerts}
-      {settingsOpen ? (
-        <>
-          <p>
-            <label>
-              {t('language')}{' '}
-              <select
-                value={language}
-                onChange={(event) => {
-                  const selected = event.currentTarget.value === 'ja' ? 'ja' : 'en';
-                  void setLanguage(selected);
-                }}
-              >
-                <option value="en" lang="en">
-                  English
-                </option>
-                <option value="ja" lang="ja">
-                  日本語
-                </option>
-              </select>
-            </label>
+      <div className="title-panel">
+        <h1 ref={heading} tabIndex={-1}>
+          {t(settingsOpen ? 'settings' : 'title')}
+        </h1>
+        {!settingsOpen && (
+          <p className="subtitle" lang={language === 'ja' ? 'en' : 'ja'}>
+            {language === 'ja' ? 'Reply Next Week' : '返事は来週'}
           </p>
-          <p>
-            <label>
-              {t('difficulty')}{' '}
-              <select
-                value={game.settings.difficulty}
-                onChange={(event) => game.changeDifficulty(event.currentTarget.value)}
-              >
-                {difficulties.map((difficulty) => (
-                  <option key={difficulty} value={difficulty}>
-                    {t(difficulty)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </p>
-          <button type="button" onClick={() => setSettingsOpen(false)}>
-            {t('back')}
-          </button>
-        </>
-      ) : (
-        <>
-          {slots.map((slot) => {
-            const { status } = game.saves[slot - 1];
-            const action = pending?.slot === slot ? pending.action : null;
-            return (
-              <section key={slot} aria-labelledby={`slot-${slot}`}>
-                <h2 id={`slot-${slot}`}>{t('slot', { number: slot })}</h2>
-                <p>{t(status)}</p>
-                {status === 'ok' && (
-                  <button type="button" onClick={() => openSlot(slot, 'continue')}>
-                    {t('continue')}
-                  </button>
-                )}{' '}
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    if (status === 'empty') {
-                      openSlot(slot, 'new');
-                    } else {
-                      confirmTrigger.current = event.currentTarget;
-                      setPending({ slot, action: 'overwrite' });
-                    }
+        )}
+        {alerts}
+        {settingsOpen ? (
+          <>
+            <p>
+              <label>
+                {t('language')}{' '}
+                <select
+                  value={language}
+                  onChange={(event) => {
+                    const selected = event.currentTarget.value === 'ja' ? 'ja' : 'en';
+                    void setLanguage(selected);
                   }}
                 >
-                  {t('newGame')}
-                </button>
-                {status !== 'empty' && (
-                  <>
-                    {' '}
+                  <option value="en" lang="en">
+                    English
+                  </option>
+                  <option value="ja" lang="ja">
+                    日本語
+                  </option>
+                </select>
+              </label>
+            </p>
+            <p>
+              <label>
+                {t('difficulty')}{' '}
+                <select
+                  value={game.settings.difficulty}
+                  onChange={(event) => game.changeDifficulty(event.currentTarget.value)}
+                >
+                  {difficulties.map((difficulty) => (
+                    <option key={difficulty} value={difficulty}>
+                      {t(difficulty)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </p>
+            <button type="button" onClick={() => setSettingsOpen(false)}>
+              {t('back')}
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="slots">
+              {slots.map((slot) => {
+                const { status } = game.saves[slot - 1];
+                const action = pending?.slot === slot ? pending.action : null;
+                return (
+                  <section key={slot} aria-labelledby={`slot-${slot}`}>
+                    <h2 id={`slot-${slot}`}>{t('slot', { number: slot })}</h2>
+                    <p>{t(status)}</p>
+                    {status === 'ok' && (
+                      <button type="button" onClick={() => openSlot(slot, 'continue')}>
+                        {t('continue')}
+                      </button>
+                    )}{' '}
                     <button
                       type="button"
                       onClick={(event) => {
-                        confirmTrigger.current = event.currentTarget;
-                        setPending({ slot, action: 'delete' });
-                      }}
-                    >
-                      {t('delete')}
-                    </button>
-                  </>
-                )}
-                {action && (
-                  <div role="group" aria-labelledby={`confirm-${slot}`}>
-                    <p id={`confirm-${slot}`} ref={confirmPrompt} tabIndex={-1}>
-                      {t(action === 'overwrite' ? 'confirmOverwrite' : 'confirmDelete', {
-                        number: slot,
-                      })}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (action === 'overwrite') openSlot(slot, 'overwrite');
-                        else {
-                          setPending(null);
-                          game.remove(slot);
-                          heading.current?.focus();
+                        if (status === 'empty') {
+                          openSlot(slot, 'new');
+                        } else {
+                          confirmTrigger.current = event.currentTarget;
+                          setPending({ slot, action: 'overwrite' });
                         }
                       }}
                     >
-                      {t(action)}
-                    </button>{' '}
-                    <button type="button" onClick={cancelConfirm}>
-                      {t('cancel')}
+                      {t('newGame')}
                     </button>
-                  </div>
-                )}
-              </section>
-            );
-          })}
-          <p>
-            <button
-              type="button"
-              onClick={() => {
-                setPending(null);
-                setSettingsOpen(true);
-              }}
-            >
-              {t('settings')}
-            </button>
-          </p>
-        </>
-      )}
+                    {status !== 'empty' && (
+                      <>
+                        {' '}
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            confirmTrigger.current = event.currentTarget;
+                            setPending({ slot, action: 'delete' });
+                          }}
+                        >
+                          {t('delete')}
+                        </button>
+                      </>
+                    )}
+                    {action && (
+                      <div role="group" aria-labelledby={`confirm-${slot}`}>
+                        <p id={`confirm-${slot}`} ref={confirmPrompt} tabIndex={-1}>
+                          {t(action === 'overwrite' ? 'confirmOverwrite' : 'confirmDelete', {
+                            number: slot,
+                          })}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (action === 'overwrite') openSlot(slot, 'overwrite');
+                            else {
+                              setPending(null);
+                              game.remove(slot);
+                              heading.current?.focus();
+                            }
+                          }}
+                        >
+                          {t(action)}
+                        </button>{' '}
+                        <button type="button" onClick={cancelConfirm}>
+                          {t('cancel')}
+                        </button>
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+            <p>
+              <button
+                className="quiet"
+                type="button"
+                onClick={() => {
+                  setPending(null);
+                  setSettingsOpen(true);
+                }}
+              >
+                {t('settings')}
+              </button>
+            </p>
+          </>
+        )}
+      </div>
     </main>
   );
 }

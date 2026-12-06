@@ -66,11 +66,15 @@ function JapaneseText({
   );
 }
 
+const portraits = new Set(['ito', 'sumi', 'naho', 'riku']);
+const backgrounds = new Set(['cafe_day', 'cafe_night', 'wakato_dusk', 'cg_wet_hand']);
+
 export function Reader({ current, difficulty, clues, addClue, next, back, evidence }: Props) {
   const { t } = useTranslation();
   const [liveRegionReady, setLiveRegionReady] = useState(false);
   const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const lastBg = useRef('cafe_day');
   const primaryAction = useRef<HTMLButtonElement>(null);
   const firstEvidence = useRef<HTMLButtonElement>(null);
 
@@ -138,98 +142,105 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
     window.speechSynthesis.speak(utterance);
   }
 
+  const bgTag = tagValues(current.tags, 'bg').at(-1);
+  if (bgTag && backgrounds.has(bgTag)) lastBg.current = bgTag;
+  const portrait = speaker && portraits.has(speaker) ? speaker : null;
+
   return (
-    <>
-      <h1 lang={speaker ? 'ja' : undefined}>{speaker ?? t('reader')}</h1>
-      <div aria-live="polite" aria-atomic="true">
-        {liveRegionReady && current.text && (
-          <p>
-            <JapaneseText
-              segments={line.segments}
-              ruby={showRuby}
-              clues={clues}
-              addClue={addClue}
-              catalog={evidence?.catalog}
-            />
-          </p>
-        )}
-      </div>
-      {showEnglish && translation && <p lang="en">{translation}</p>}
-      {(revealEnglish || revealRuby) && (
-        <button
-          type="button"
-          aria-expanded={revealed}
-          onClick={() => setRevealedBeat(revealed ? null : current)}
-        >
-          {t(revealed ? hideLabel : revealLabel)}
-        </button>
-      )}{' '}
-      {voice && spoken && (
-        <button type="button" onClick={speak}>
-          {t('speak')}
-        </button>
-      )}
-      {contradiction && evidence && (
-        <Present
-          key={contradiction}
-          owned={evidence.owned}
-          catalog={evidence.catalog}
-          difficulty={difficulty}
-          submit={evidence.submit}
-          firstCard={firstEvidence}
-        />
-      )}
-      {choices.length ? (
-        <ul>
-          {choices.map((choice, index) => {
-            const english = tagValues(choice.tags, 'en').at(-1);
-            const text = (
+    <div className="stage" style={{ backgroundImage: `url(/art/bg/${lastBg.current}.webp)` }}>
+      {portrait && <img className="portrait" src={`/art/chars/${portrait}.webp`} alt="" />}
+      <div className="dialogue">
+        <h1 lang={speaker ? 'ja' : undefined}>{speaker ?? t('reader')}</h1>
+        <div aria-live="polite" aria-atomic="true">
+          {liveRegionReady && current.text && (
+            <p>
               <JapaneseText
-                segments={choice.segments}
+                segments={line.segments}
                 ruby={showRuby}
                 clues={clues}
                 addClue={addClue}
                 catalog={evidence?.catalog}
               />
-            );
-            const hasClue = choice.segments.some((segment) => segment.kind === 'clue');
-            return (
-              <li key={choice.index}>
-                {hasClue && <>{text} </>}
-                <button
-                  ref={index === 0 ? primaryAction : undefined}
-                  type="button"
-                  aria-label={
-                    hasClue
-                      ? `${t('choose')} ${choice.segments.map((segment) => segment.base).join('')}`
-                      : undefined
-                  }
-                  onClick={() => next(choice.index)}
-                >
-                  {hasClue ? t('choose') : text}
-                </button>
-                {showEnglish && english && (
-                  <>
-                    {' '}
-                    <span lang="en">{english}</span>
-                  </>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        !contradiction && (
-          <p>
-            <button ref={primaryAction} type="button" onClick={() => next()}>
-              {t('next')}
-            </button>
-          </p>
-        )
-      )}
-      <button type="button" onClick={back}>
-        {t('back')}
-      </button>
-    </>
+            </p>
+          )}
+        </div>
+        {showEnglish && translation && <p lang="en">{translation}</p>}
+        {(revealEnglish || revealRuby) && (
+          <button
+            type="button"
+            aria-expanded={revealed}
+            onClick={() => setRevealedBeat(revealed ? null : current)}
+          >
+            {t(revealed ? hideLabel : revealLabel)}
+          </button>
+        )}{' '}
+        {voice && spoken && (
+          <button type="button" onClick={speak}>
+            {t('speak')}
+          </button>
+        )}
+        {contradiction && evidence && (
+          <Present
+            key={contradiction}
+            owned={evidence.owned}
+            catalog={evidence.catalog}
+            difficulty={difficulty}
+            submit={evidence.submit}
+            firstCard={firstEvidence}
+          />
+        )}
+        {choices.length ? (
+          <ul>
+            {choices.map((choice, index) => {
+              const english = tagValues(choice.tags, 'en').at(-1);
+              const text = (
+                <JapaneseText
+                  segments={choice.segments}
+                  ruby={showRuby}
+                  clues={clues}
+                  addClue={addClue}
+                  catalog={evidence?.catalog}
+                />
+              );
+              const hasClue = choice.segments.some((segment) => segment.kind === 'clue');
+              return (
+                <li key={choice.index}>
+                  {hasClue && <>{text} </>}
+                  <button
+                    ref={index === 0 ? primaryAction : undefined}
+                    type="button"
+                    aria-label={
+                      hasClue
+                        ? `${t('choose')} ${choice.segments.map((segment) => segment.base).join('')}`
+                        : undefined
+                    }
+                    onClick={() => next(choice.index)}
+                  >
+                    {hasClue ? t('choose') : text}
+                  </button>
+                  {showEnglish && english && (
+                    <>
+                      {' '}
+                      <span lang="en">{english}</span>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          !contradiction && (
+            <p>
+              <button ref={primaryAction} type="button" onClick={() => next()}>
+                {t('next')}
+              </button>
+            </p>
+          )
+        )}
+        <button className="quiet" type="button" onClick={back}>
+          {t('back')}
+        </button>
+      </div>
+    </div>
   );
 }

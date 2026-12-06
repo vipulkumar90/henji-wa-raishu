@@ -8,7 +8,7 @@ export type Language = 'en' | 'ja';
 const resources = {
   en: {
     translation: {
-      title: 'Kissaten Detective',
+      title: 'Reply Next Week',
       newGame: 'New Game',
       continue: 'Continue',
       delete: 'Delete',
@@ -69,7 +69,7 @@ const resources = {
   },
   ja: {
     translation: {
-      title: '喫茶店探偵',
+      title: '返事は来週',
       newGame: 'はじめから',
       continue: 'つづきから',
       delete: '削除',

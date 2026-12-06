@@ -73,7 +73,7 @@ it('preserves the save until deletion is confirmed and then focuses the menu hea
   expect(localStorage.getItem(saveKey)).toBeNull();
   expect(slot(1).getByText('Empty')).toBeTruthy();
   expect(slot(1).queryByRole('button', { name: 'Continue' })).toBeNull();
-  expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Kissaten Detective' }));
+  expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Reply Next Week' }));
 });
 
 it.each(['New Game', 'Delete'])('Escape cancels %s and restores trigger focus', async (name) => {

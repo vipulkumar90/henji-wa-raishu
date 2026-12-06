@@ -1,19 +1,342 @@
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+/* Mood: a warm kissaten counter on a rainy harbour evening. Art supplies the colour; UI is quiet ink and paper. */
+:root {
+  --ink: #15171f;
+  --ink-2: #1e212c;
+  --paper: #ece8df;
+  --muted: #a9a79f;
+  --bridge: #e0573b;
+  --hair: color-mix(in srgb, var(--paper) 16%, transparent);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --serif: 'Shippori Mincho', 'Yu Mincho', 'Noto Serif JP', serif;
+  --sans: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
 }
 
-.clue-span {
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--paper);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(ja) {
+  line-height: 1.9;
+  font-feature-settings: 'palt';
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+p {
+  text-wrap: pretty;
+  margin: 0 0 0.75rem;
+}
+
+button,
+select {
   font: inherit;
-  text-decoration: underline;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--paper) 38%, transparent);
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+select {
+  background: var(--ink-2);
+}
+button:hover {
+  background: color-mix(in srgb, var(--paper) 10%, transparent);
+  border-color: var(--paper);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:not(.quiet):not(.clue-span):not(.clue-card):first-of-type {
+}
+button.quiet {
+  border-color: transparent;
+  color: var(--muted);
+  padding-inline: 0.5rem;
+}
+button.quiet:hover {
+  color: var(--paper);
+  background: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--bridge);
+  outline-offset: 3px;
 }
 
+/* ---------- Title screen ---------- */
+.title-screen {
+  min-height: 100dvh;
+  background-size: cover;
+  background-position: 30% center;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  position: relative;
+}
+.title-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 35%,
+    color-mix(in srgb, var(--ink) 92%, transparent) 72%
+  );
+  pointer-events: none;
+}
+.title-panel {
+  position: relative;
+  width: min(34rem, 100%);
+  min-width: 0;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.title-panel h1 {
+  font-size: clamp(2.4rem, 8.5vw, 5.5rem);
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+}
+.title-panel h1:focus {
+  outline: none;
+}
+.subtitle {
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+.slots {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--hair);
+  margin-bottom: 1.25rem;
+}
+.slots section {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.slots h2 {
+  font-size: 1.15rem;
+  min-width: 5.5rem;
+}
+.slots p {
+  margin: 0;
+  color: var(--muted);
+  flex: 1 1 6rem;
+}
+.slots section > [role='group'] {
+  flex-basis: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--ink-2);
+  border-left: 2px solid var(--bridge);
+}
+[role='alert'],
+[role='status'] {
+  color: var(--bridge);
+}
+
+/* ---------- Reader stage ---------- */
+.stage {
+  position: relative;
+  min-height: 100dvh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 55%, transparent));
+  pointer-events: none;
+}
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: min(88dvh, 62rem);
+  max-width: 96vw;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5));
+  animation: enter 400ms var(--ease-out);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.dialogue {
+  position: relative;
+  z-index: 1;
+  width: min(60rem, calc(100% - 2rem));
+  margin: 0 auto 1rem;
+  padding: 1.1rem 1.5rem 1rem;
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  border: 1px solid var(--hair);
+  border-top: 2px solid var(--bridge);
+  border-radius: 4px;
+}
+.dialogue h1 {
+  font-size: 1.15rem;
+  color: var(--bridge);
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.02em;
+}
+.dialogue [lang='ja'] {
+  font-size: 1.2rem;
+}
+.dialogue p[lang='en'],
+.dialogue span[lang='en'] {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.dialogue ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.dialogue li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.dialogue li > button {
+  text-align: left;
+}
+rt {
+  font-size: 0.55em;
+  color: var(--muted);
+}
+.clue-span {
+  min-height: 0;
+  padding: 0 0.15rem;
+  border: 0;
+  border-bottom: 2px solid var(--bridge);
+  border-radius: 0;
+  color: var(--paper);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--bridge) 16%, transparent);
+}
 .clue-span[aria-pressed='true'] {
-  text-decoration-style: double;
+  background: color-mix(in srgb, var(--bridge) 40%, transparent);
+  border-bottom-style: double;
+}
+.clue-card[aria-pressed='true'] {
+  outline: 2px solid var(--bridge);
 }
 
-.clue-card[aria-pressed='true'] {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  font-weight: bold;
+@media (max-width: 640px) {
+  .title-screen {
+    background-position: 22% center;
+  }
+  .title-screen::before {
+    background: linear-gradient(
+      transparent 20%,
+      color-mix(in srgb, var(--ink) 94%, transparent) 62%
+    );
+  }
+  .title-panel {
+    align-self: flex-end;
+    width: 100%;
+  }
+  .portrait {
+    height: 70dvh;
+  }
+  .dialogue {
+    margin-bottom: 0.5rem;
+    padding: 0.9rem 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.board-toggle {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 5;
+  background: color-mix(in srgb, var(--ink) 90%, transparent);
+}
+.dialogue {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.board-wrap {
+  min-height: 100dvh;
+  padding: clamp(3.5rem, 8vw, 5rem) clamp(1rem, 5vw, 4rem) 3rem;
+  background:
+    radial-gradient(
+      60rem 30rem at 20% 0%,
+      color-mix(in srgb, var(--bridge) 7%, transparent),
+      transparent
+    ),
+    var(--ink);
+}
+.board-wrap > * {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+.board-wrap h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  margin-bottom: 0.5rem;
+}
+.board-wrap h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+}
+.board-wrap ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
 }
