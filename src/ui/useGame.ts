@@ -122,6 +122,7 @@ export function useGame(storage = browserStorage) {
     } catch {
       if (save) updateSlot(slot, { status: 'corrupt' });
       setError('loadError');
+      return 'loadError';
     }
   }
 
@@ -161,6 +162,8 @@ export function useGame(storage = browserStorage) {
   function back() {
     active.current = null;
     setCurrent(null);
+    setError(null);
+    setClues(new Set());
   }
 
   return {

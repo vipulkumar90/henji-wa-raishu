@@ -59,9 +59,15 @@ function JapaneseText({
 
 export function Reader({ current, difficulty, clues, addClue, next, back }: Props) {
   const { t } = useTranslation();
+  const [liveRegionReady, setLiveRegionReady] = useState(false);
   const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const announce = window.setTimeout(() => setLiveRegionReady(true), 0);
+    return () => window.clearTimeout(announce);
+  }, []);
 
   useEffect(() => {
     const synthesis = window.speechSynthesis;
@@ -84,6 +90,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
     return (
       <>
         <h1>{t('end')}</h1>
+        <div aria-live="polite" aria-atomic="true" />
         <button ref={primaryAction} type="button" onClick={back}>
           {t('back')}
         </button>
@@ -121,7 +128,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
     <>
       <h1 lang={speaker ? 'ja' : undefined}>{speaker ?? t('reader')}</h1>
       <div aria-live="polite" aria-atomic="true">
-        {current.text && (
+        {liveRegionReady && current.text && (
           <p>
             <JapaneseText
               segments={line.segments}

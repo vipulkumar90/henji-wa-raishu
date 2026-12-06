@@ -16,12 +16,17 @@ export default function App() {
   );
   const confirmTrigger = useRef<HTMLButtonElement>(null);
   const confirmPrompt = useRef<HTMLParagraphElement>(null);
+  const errorMessage = useRef<HTMLParagraphElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en';
   const reading = game.current !== null;
   const alerts = (
     <>
-      {game.error && <p role="alert">{t(game.error)}</p>}
+      {game.error && (
+        <p ref={errorMessage} role="alert" tabIndex={-1}>
+          {t(game.error)}
+        </p>
+      )}
       {game.temporaryStorage && <p role="status">{t('saveError')}</p>}
     </>
   );
@@ -38,6 +43,20 @@ export default function App() {
   useEffect(() => {
     if (pending) confirmPrompt.current?.focus();
   }, [pending]);
+
+  useEffect(() => {
+    if (game.error) errorMessage.current?.focus();
+  }, [game.error]);
+
+  function openSlot(slot: Slot, action: Parameters<typeof game.open>[1]) {
+    setPending(null);
+    if (game.open(slot, action) === 'loadError') errorMessage.current?.focus();
+  }
+
+  function cancelConfirm() {
+    setPending(null);
+    confirmTrigger.current?.focus();
+  }
 
   if (game.current) {
     return (
@@ -56,7 +75,14 @@ export default function App() {
   }
 
   return (
-    <main>
+    <main
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && pending) {
+          event.preventDefault();
+          cancelConfirm();
+        }
+      }}
+    >
       <h1 ref={heading} tabIndex={-1}>
         {t(settingsOpen ? 'settings' : 'title')}
       </h1>
@@ -111,13 +137,7 @@ export default function App() {
                 <h2 id={`slot-${slot}`}>{t('slot', { number: slot })}</h2>
                 <p>{t(status)}</p>
                 {status === 'ok' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPending(null);
-                      game.open(slot, 'continue');
-                    }}
-                  >
+                  <button type="button" onClick={() => openSlot(slot, 'continue')}>
                     {t('continue')}
                   </button>
                 )}{' '}
@@ -125,8 +145,7 @@ export default function App() {
                   type="button"
                   onClick={(event) => {
                     if (status === 'empty') {
-                      setPending(null);
-                      game.open(slot, 'new');
+                      openSlot(slot, 'new');
                     } else {
                       confirmTrigger.current = event.currentTarget;
                       setPending({ slot, action: 'overwrite' });
@@ -159,9 +178,9 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        setPending(null);
-                        if (action === 'overwrite') game.open(slot, 'overwrite');
+                        if (action === 'overwrite') openSlot(slot, 'overwrite');
                         else {
+                          setPending(null);
                           game.remove(slot);
                           heading.current?.focus();
                         }
@@ -169,13 +188,7 @@ export default function App() {
                     >
                       {t(action)}
                     </button>{' '}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPending(null);
-                        confirmTrigger.current?.focus();
-                      }}
-                    >
+                    <button type="button" onClick={cancelConfirm}>
                       {t('cancel')}
                     </button>
                   </div>

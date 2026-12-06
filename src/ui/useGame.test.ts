@@ -118,3 +118,31 @@ it.each(['{', '{}', '{"state":"{}","clues":[]}'])(
     expect(storage.getItem(key)).toBe(raw);
   },
 );
+
+it('clears the current beat and clues when backing out', () => {
+  const render = mount(createSafeStorage(() => undefined));
+  render().open(1, 'new');
+  render().addClue('青色切符');
+  expect(render().clues.has('青色切符')).toBe(true);
+
+  render().back();
+
+  expect(render().current).toBeNull();
+  expect(render().clues.size).toBe(0);
+  expect(render().saves[0].status).toBe('ok');
+});
+
+it('clears a load error when backing out', () => {
+  const storage = createSafeStorage(() => undefined);
+  const render = mount(storage);
+  render().open(1, 'new');
+  const save = JSON.parse(storage.getItem('kd-save-1')!);
+  storage.setItem('kd-save-1', JSON.stringify({ ...save, inkState: '{' }));
+  const resume = mount(storage);
+  resume().open(1, 'continue');
+  expect(resume().error).toBe('loadError');
+
+  resume().back();
+
+  expect(resume().error).toBeNull();
+});

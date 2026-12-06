@@ -28,8 +28,11 @@ type Externals = {
   grantClue?: (clueId: string) => void;
 };
 
+// Ink supports both inputs at runtime, but its overloads omit the union.
+const InkStory = Story as new (json: string | Record<string, unknown>) => Story;
+
 export function loadStory(json: string | Record<string, unknown>, externals: Externals = {}) {
-  const story = typeof json === 'string' ? new Story(json) : new Story(json);
+  const story = new InkStory(json);
   story.allowExternalFunctionFallbacks = true;
   const clueId = (value: unknown) => (typeof value === 'string' ? value : null);
   story.BindExternalFunction('present', (value: unknown) => {
