@@ -21,11 +21,11 @@ VAR stamped = false
     -> sumi_towel
 
 = ito_towel
-貸して。いつもの｜畳《たた》み方でいい？　……あ、袋の口まで握っとる。 # speaker: ito # expr: neutral # bg: cafe_day # en: Let me. Fold it the usual way? Oh, look at that. Whatever's in there has got the mouth of the sugar bag in its fist too.
+貸して。いつもの｜畳《たた》み方でいい？　……あ、つぼのふちまで握っとる。 # speaker: ito # expr: neutral # bg: cafe_day # en: Let me. Fold it the usual way? Oh, look at that. Whatever’s in there has got the rim of the sugar bowl in its fist too.
 糸は片手で布を四つに畳む。親指の下だけ厚くなる。朝の仕事をやめてからも、そこだけは手が覚えている。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Ito folds the cloth in quarters with one hand. It makes a thick pad just under her thumb. Her hand still remembers this part of the breakfast shift.
 お皿はいいよ。手を拭いてやって。砂糖の中じゃ、いつまでもべたべたでしょう。 # speaker: naho # expr: neutral # bg: cafe_day # en: Leave the saucer a minute. Dry its hand for it, would you? Imagine trying to get yourself clean with nothing but sugar all around you.
 客の手から先かね。はいはい。母さんも手を出して。二人とも、いっぺんにいくよ。 # speaker: ito # expr: smile # bg: cafe_day # en: Customers' hands first, is it? All right. Yours too, Mum. Both of you keep still and I'll do the two of you together.
-布の上で、母の親指と小さな親指が並ぶ。二つとも同じ方に曲がっていて、糸は少し笑う。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Through the towel she can feel two thumbs side by side. Both of them bend the same way. That gets a laugh out of her.
+布の上で、母の親指と小さな親指が並ぶ。二つとも同じ方に曲がっていて、糸は少し笑う。 # speaker: narrator # expr: neutral # bg: cafe_day # en: On the towel, her mother’s thumb and a tiny thumb lie side by side. Both of them bend the same way. That gets a laugh out of her.
 -> rescue
 
 = sumi_towel
@@ -37,7 +37,7 @@ VAR stamped = false
 -> rescue
 
 = rescue
-ぬれた指が一本ずつ開く。皿が奈保の手に残る。最後の一本が砂糖つぼのふちをたたく。 # speaker: mame # expr: neutral # bg: cafe_day # en: One wet finger opens, then another. The saucer settles in Naho’s hand. The last finger taps once on the rim of the sugar bowl.
+ぬれた指が一本ずつ開く。皿が奈保の手に残る。最後の一本が砂糖つぼのふちをたたく。 # speaker: narrator # expr: neutral # bg: cafe_day # en: One wet finger opens, then another. The saucer settles in Naho’s hand. The last finger taps once on the rim of the sugar bowl.
 帳面！　下の角だけ持ってください。上を持つと、ぬれたページが落ちます。 # speaker: riku # expr: surprised # bg: cafe_day # en: The claim book! Catch it by the bottom corners, please. If you lift it by the top, the wet pages will fall straight out.
 台にこぼれた水が、帳面の下まで来ている。乾いたまな板を下に入れると、水だけが流しへ落ちた。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Water from the counter has reached the book. A dry chopping board slips under it. What runs off the board into the sink is only water.
 {lead == "ito":
@@ -53,7 +53,7 @@ VAR stamped = false
 -> carbon
 
 = carbon
-豆の係の律は、もう雨具を着ていた。あ、と書いた包みをひざに置き、折ったままの控えに鉛筆を強く当てる。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Ritsu, who looks after the beans, already has his rain hood on. He rests the bundle marked A on his knee and presses his pencil hard against its folded carbon.
+豆の係の律は、もう雨具を着ていた。「あ」と書いた包みをひざに置き、折ったままの控えに鉛筆を強く当てる。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Ritsu, who looks after the beans, already has his rain hood on. He rests the bundle marked A on his knee and presses his pencil hard against its folded carbon.
 紙の下に箱の金具がある。紙が破れそうだ。律は手を止めた。茶色いしずくが、折り目に向かって走る。 # speaker: narrator # expr: neutral # bg: cafe_day # en: There's a metal catch under the paper. The point very nearly goes through. Ritsu stops writing. A brown drop runs towards the fold.
 開いたら中の字が反対の面につくよ。パン屋さんの白い紙、まだ一枚あるでしょう。 # speaker: naho # expr: neutral # bg: cafe_day # en: If we open it now the writing will come off on the facing page. Didn't the baker leave us one last sheet of that plain white wrapping paper?
 + [折り目を開かずに水を吸い取る # en: Blot the fold while it’s still closed.]
@@ -216,7 +216,7 @@ VAR stamped = false
 そこ、笑わんでよ。ふたを閉めたら見えん所にしたつもりやったのに、持って歩くたびに一番目立つんよ。 # speaker: ito # expr: neutral # bg: cafe_day # en: Don't laugh at that one. I put it where I thought it'd be hidden with the lid shut. Now every time somebody carries the case it's the first thing you see.
 ちょうどいいよ。手で探せるから。……姉さん、席を替わって。私の方が足が短いから、こっちじゃ届かない。 # speaker: sumi # expr: neutral # bg: cafe_day # en: I like it there. I can find it with my fingers. Sis, swap stools with me. My legs are shorter than yours and I can't quite reach from here.
 二人が丸い椅子を替わる。白いカップは台の上を、布を引くような音で糸の前まですべる。空の紺は元の場所にいる。 # speaker: narrator # expr: neutral # bg: cafe_day # en: The sisters swap stools. With a sound like cloth being drawn across wood, the white cup slips along the counter until it's opposite Ito. The empty dark cup stays put.
-まめの手が砂糖つぼからのびる。湿った指が一本目のスプーンを押さえたまま、とっての方へ小指を曲げる。 # speaker: mame # expr: neutral # bg: cafe_day # en: Mame reaches out of the sugar bowl. Wet fingers hold down the first spoon. One little finger curls towards the cup handle.
+まめの手が砂糖つぼからのびる。湿った指が一本目のスプーンを押さえたまま、とっての方へ小指を曲げる。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Mame reaches out of the sugar bowl. Wet fingers hold down the first spoon. One little finger curls towards the cup handle.
 じゃ、ここからは私。姉さんが直してくれた箱で、私も働けるから。熱いから、取っ手を持ってね。 # speaker: sumi # expr: neutral # bg: cafe_day # en: My turn from here. Thanks to the case you mended I've got something I can carry to work too. It's hot, Sis. Take it by the handle.
 {lead == "ito":
     私が出す方が早いって、今言いそうになった。……うん。ここで待っとく。澄、いい匂いがしよるよ。 # speaker: ito # expr: neutral # bg: cafe_day # en: I was just about to say it'd be quicker if I served it myself. All right. I'll sit here and wait. Sumi, that really does smell good.
@@ -228,7 +228,7 @@ VAR stamped = false
 澄が手を離す。糸の手に一杯分の重さがかかる。まめが一本目のスプーンを放すと、丸いぬれ跡の真ん中に木の色が戻る。 # speaker: narrator # expr: neutral # bg: cafe_day # en: Sumi lets go. Ito's hand takes the full weight of the coffee. Mame releases the first spoon. The colour of the wood comes back at the centre of the wet circle.
 うちでは、宛名を書いたら、その人の一杯。席が変わっても一緒よ。でも、手に取る時と、出す人が手を離す時は別々でしょう。 # speaker: naho # expr: neutral # bg: cafe_day # en: In this café, once a recipient is written down the cup is theirs. Moving seats makes no difference. But you saw how taking hold and letting go happen a moment apart.
 その間は、スプーンはまだ出ないんですね。……僕が遅いんじゃありませんよ。今まで何度、取りに行って空振りしたことか。 # speaker: riku # expr: neutral # bg: cafe_day # en: And in between, there's still no spoon to put out. So it isn't just me being slow. You wouldn't believe how often I've reached down for one and come up empty.
-砂糖のついた指が陸の空の手のひらをたたく。スプーンの柄をそこへ置くと、指は一本ずつつぼに戻っていく。 # speaker: mame # expr: neutral # bg: cafe_day # en: A sugary finger pats Riku's open palm. The spoon handle settles into it. One finger after another disappears back inside the bowl.
+砂糖のついた指が陸の空の手のひらをたたく。スプーンの柄をそこへ置くと、指は一本ずつつぼに戻っていく。 # speaker: narrator # expr: neutral # bg: cafe_day # en: A sugary finger pats Riku's open palm. The spoon handle settles into it. One finger after another disappears back inside the bowl.
 -> postcard
 
 = postcard

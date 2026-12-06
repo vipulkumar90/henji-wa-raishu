@@ -65,7 +65,7 @@
         ],
         {
           "ito_towel": [
-            "^貸して。いつもの｜畳《たた》み方でいい？　……あ、袋の口まで握っとる。 ",
+            "^貸して。いつもの｜畳《たた》み方でいい？　……あ、つぼのふちまで握っとる。 ",
             "#",
             "^speaker: ito ",
             "/#",
@@ -76,7 +76,7 @@
             "^bg: cafe_day ",
             "/#",
             "#",
-            "^en: Let me. Fold it the usual way? Oh, look at that. Whatever's in there has got the mouth of the sugar bag in its fist too.",
+            "^en: Let me. Fold it the usual way? Oh, look at that. Whatever’s in there has got the rim of the sugar bowl in its fist too.",
             "/#",
             "\n",
             "^糸は片手で布を四つに畳む。親指の下だけ厚くなる。朝の仕事をやめてからも、そこだけは手が覚えている。 ",
@@ -132,7 +132,7 @@
             "^bg: cafe_day ",
             "/#",
             "#",
-            "^en: Through the towel she can feel two thumbs side by side. Both of them bend the same way. That gets a laugh out of her.",
+            "^en: On the towel, her mother’s thumb and a tiny thumb lie side by side. Both of them bend the same way. That gets a laugh out of her.",
             "/#",
             "\n",
             { "->": ".^.^.rescue" },
@@ -215,7 +215,7 @@
           "rescue": [
             "^ぬれた指が一本ずつ開く。皿が奈保の手に残る。最後の一本が砂糖つぼのふちをたたく。 ",
             "#",
-            "^speaker: mame ",
+            "^speaker: narrator ",
             "/#",
             "#",
             "^expr: neutral ",
@@ -387,7 +387,7 @@
           ],
           "carbon": [
             [
-              "^豆の係の律は、もう雨具を着ていた。あ、と書いた包みをひざに置き、折ったままの控えに鉛筆を強く当てる。 ",
+              "^豆の係の律は、もう雨具を着ていた。「あ」と書いた包みをひざに置き、折ったままの控えに鉛筆を強く当てる。 ",
               "#",
               "^speaker: narrator ",
               "/#",
@@ -1773,7 +1773,7 @@
             "\n",
             "^まめの手が砂糖つぼからのびる。湿った指が一本目のスプーンを押さえたまま、とっての方へ小指を曲げる。 ",
             "#",
-            "^speaker: mame ",
+            "^speaker: narrator ",
             "/#",
             "#",
             "^expr: neutral ",
@@ -1928,7 +1928,7 @@
             "\n",
             "^砂糖のついた指が陸の空の手のひらをたたく。スプーンの柄をそこへ置くと、指は一本ずつつぼに戻っていく。 ",
             "#",
-            "^speaker: mame ",
+            "^speaker: narrator ",
             "/#",
             "#",
             "^expr: neutral ",
