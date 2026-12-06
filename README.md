@@ -2,7 +2,7 @@
 
 A mystery visual novel that teaches Japanese. Three cases set around Hibikino and Wakamatsu in Kitakyushu, with trips to Kokura, Hakata, Osaka, Nagoya and Tokyo. Every deduction depends on reading a real Japanese clue: a particle, a receipt, a dialect ending.
 
-**Live:** coming soon (deploy pending). **Status:** in development, engine core done, Volume 1 story in writing.
+**Live:** https://henji-wa-raishu.career-bloom.workers.dev (hello-world build with a sample story). **Status:** in development, engine core done, Volume 1 story in writing.
 
 ## What it is
 - Three volumes, each with its own tone and anime art style: a cozy kappa mystery, a backstage fraud noir, and a hushed case about a recording that seems to answer back.
