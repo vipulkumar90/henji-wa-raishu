@@ -1,11 +1,13 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { Clue } from '../engine/clues';
 import { visibleLine } from '../engine/difficulty';
 import type { Difficulty } from '../engine/difficulty';
 import type { Segment } from '../engine/markup';
 import { tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import { findJapaneseVoice, speakableText } from '../engine/tts';
+import { Present } from './Present';
 
 type Props = {
   current: Beat | End;
@@ -14,6 +16,11 @@ type Props = {
   addClue: (id: string) => void;
   next: (choice?: number) => void;
   back: () => void;
+  evidence?: {
+    owned: readonly string[];
+    catalog: ReadonlyMap<string, Clue>;
+    submit: (id: string) => void;
+  };
 };
 
 function JapaneseText({
@@ -57,12 +64,13 @@ function JapaneseText({
   );
 }
 
-export function Reader({ current, difficulty, clues, addClue, next, back }: Props) {
+export function Reader({ current, difficulty, clues, addClue, next, back, evidence }: Props) {
   const { t } = useTranslation();
   const [liveRegionReady, setLiveRegionReady] = useState(false);
   const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
+  const firstEvidence = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const announce = window.setTimeout(() => setLiveRegionReady(true), 0);
@@ -82,7 +90,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
   }, []);
 
   useEffect(() => {
-    primaryAction.current?.focus();
+    (firstEvidence.current ?? primaryAction.current)?.focus();
     window.speechSynthesis?.cancel();
   }, [current]);
 
@@ -99,14 +107,18 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
   }
 
   const line = visibleLine(current.segments, current.tags, difficulty);
+  const contradiction = evidence && current.contradiction;
+  const choices = contradiction
+    ? current.choices.filter((choice) => !tagValues(choice.tags, 'present').includes(contradiction))
+    : current.choices;
   const revealed = revealedBeat === current;
   const showEnglish = line.english === 'always' || revealed;
   const showRuby = line.showRuby || revealed;
   const speaker = tagValues(current.tags, 'speaker').at(-1);
   const translation = tagValues(current.tags, 'en').at(-1);
   const hasEnglish =
-    Boolean(translation) || current.choices.some((choice) => tagValues(choice.tags, 'en').length);
-  const hasRuby = [current, ...current.choices].some((entry) =>
+    Boolean(translation) || choices.some((choice) => tagValues(choice.tags, 'en').length);
+  const hasRuby = [current, ...choices].some((entry) =>
     entry.segments.some((segment) => segment.kind === 'ruby'),
   );
   const revealRuby = !line.showRuby && hasRuby;
@@ -154,9 +166,19 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
           {t('speak')}
         </button>
       )}
-      {current.choices.length ? (
+      {contradiction && evidence && (
+        <Present
+          key={contradiction}
+          owned={evidence.owned}
+          catalog={evidence.catalog}
+          difficulty={difficulty}
+          submit={evidence.submit}
+          firstCard={firstEvidence}
+        />
+      )}
+      {choices.length ? (
         <ul>
-          {current.choices.map((choice, index) => {
+          {choices.map((choice, index) => {
             const english = tagValues(choice.tags, 'en').at(-1);
             const text = (
               <JapaneseText
@@ -193,11 +215,13 @@ export function Reader({ current, difficulty, clues, addClue, next, back }: Prop
           })}
         </ul>
       ) : (
-        <p>
-          <button ref={primaryAction} type="button" onClick={() => next()}>
-            {t('next')}
-          </button>
-        </p>
+        !contradiction && (
+          <p>
+            <button ref={primaryAction} type="button" onClick={() => next()}>
+              {t('next')}
+            </button>
+          </p>
+        )
       )}
       <button type="button" onClick={back}>
         {t('back')}

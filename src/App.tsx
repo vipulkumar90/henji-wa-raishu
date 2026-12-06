@@ -4,6 +4,7 @@ import { difficulties } from './engine/difficulty';
 import { slots } from './engine/save';
 import type { Slot } from './engine/save';
 import { setLanguage } from './i18n';
+import { Board } from './ui/Board';
 import { Reader } from './ui/Reader';
 import { useGame } from './ui/useGame';
 
@@ -11,6 +12,8 @@ export default function App() {
   const { t, i18n } = useTranslation();
   const game = useGame();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [boardOpen, setBoardOpen] = useState(false);
+  const boardTrigger = useRef<HTMLButtonElement>(null);
   const [pending, setPending] = useState<{ slot: Slot; action: 'overwrite' | 'delete' } | null>(
     null,
   );
@@ -60,16 +63,44 @@ export default function App() {
 
   if (game.current) {
     return (
-      <main>
+      <main
+        onKeyDown={(event) => {
+          if (boardOpen && event.key === 'Escape') {
+            event.preventDefault();
+            setBoardOpen(false);
+            boardTrigger.current?.focus();
+          }
+        }}
+      >
         {alerts}
-        <Reader
-          current={game.current}
-          difficulty={game.settings.difficulty}
-          clues={game.clues}
-          addClue={game.addClue}
-          next={game.next}
-          back={game.back}
-        />
+        <button
+          ref={boardTrigger}
+          type="button"
+          aria-expanded={boardOpen}
+          onClick={() => setBoardOpen(!boardOpen)}
+        >
+          {t(boardOpen ? 'closeBoard' : 'board')}
+        </button>
+        <div hidden={boardOpen}>
+          <Reader
+            current={game.current}
+            difficulty={game.settings.difficulty}
+            clues={game.clues}
+            addClue={game.addClue}
+            next={game.next}
+            back={game.back}
+            evidence={{ owned: game.board.owned, catalog: game.catalog, submit: game.presentClue }}
+          />
+        </div>
+        {boardOpen && (
+          <Board
+            state={game.board}
+            catalog={game.catalog}
+            difficulty={game.settings.difficulty}
+            tryLink={game.linkClues}
+            removeLink={game.unlinkClues}
+          />
+        )}
       </main>
     );
   }

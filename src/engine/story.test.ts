@@ -2,6 +2,7 @@ import { Story } from 'inkjs';
 import { Compiler } from 'inkjs/compiler/Compiler';
 import { describe, expect, it } from 'vitest';
 import source from '../../stories/sample.ink?raw';
+import sampleClues from '../../stories/sample.clues.json';
 import sample from '../generated/sample.json';
 import { loadStory, tagValues } from './story';
 import type { InkLine } from './story';
@@ -19,20 +20,49 @@ describe('sample Ink', () => {
     expect(sample).toEqual(JSON.parse(compile()));
   });
 
-  it('compiles cleanly and safely binds both externals without inventory callbacks', () => {
+  it('returns false for missing checks and inventory callbacks and safely ignores grants', () => {
+    const engine = loadStory(
+      compile(`
+EXTERNAL check_link(a, b)
+EXTERNAL present(id)
+EXTERNAL grant_clue(id)
+~ grant_clue("a")
+~ temp linked = check_link("a", "b")
+~ temp shown = present("a")
+{linked || shown: unexpected|fallback}
+-> END
+`),
+    );
+    expect(engine.tryLinkViaStory('a', 'b')).toBe(false);
+    expect(engine.next()).toMatchObject({ text: 'fallback' });
+  });
+
+  it('evaluates the sample link in Ink in either order without advancing the story', () => {
     const engine = loadStory(compile());
-    const start = engine.next();
-    expect(start.kind === 'beat' && start.choices[0]?.tags).toContain('en: Look again');
-    engine.choose(0);
-    expect(engine.next()).toMatchObject({
-      tags: ['clue: 合鍵', 'en: There is a spare key beneath the ledger.'],
-    });
-    expect(engine.next()).toMatchObject({ choices: [{ index: 0 }] });
-    engine.choose(0);
-    expect(engine.next()).toMatchObject({ chapter: 'contradiction' });
-    engine.choose(0);
-    expect(engine.next()).toMatchObject({ tags: ['en: You have no ticket to show.'] });
-    expect(engine.next()).toEqual({ kind: 'end' });
+    const original = engine.next();
+    const checkpoint = engine.saveState();
+    expect(engine.tryLinkViaStory('青色切符', '受付簿')).toBe(true);
+    expect(engine.tryLinkViaStory('受付簿', '青色切符')).toBe(true);
+    expect(engine.tryLinkViaStory('合鍵', '青色切符')).toBe(false);
+    expect(engine.saveState()).toBe(checkpoint);
+    expect(original).toMatchObject({ chapter: 'arrival' });
+  });
+
+  it('uses the author function and current Ink flags when Ink calls the external', () => {
+    const engine = loadStory(
+      compile(`
+EXTERNAL check_link(a, b)
+VAR available = false
+~ available = true
+~ temp linked = check_link("a", "b")
+{linked: linked|missing}
+-> END
+=== function check_link(a, b) ===
+~ return available && a == "a" && b == "b"
+`),
+    );
+    expect(engine.tryLinkViaStory('a', 'b')).toBe(false);
+    expect(engine.next()).toMatchObject({ text: 'linked' });
   });
 
   it('explores every choice and clue pickup, reaches every knot, and ends every branch', () => {
@@ -40,6 +70,7 @@ describe('sample Ink', () => {
     const clueList = new Story(json).listDefinitions?.lists.find((list) => list.name === 'clues');
     expect(clueList, 'LIST clues must be declared').toBeDefined();
     const requiredKnots = [...source.matchAll(/^===\s+(\w+)\s+===$/gm)].map((match) => match[1]);
+    const catalog = new Set(sampleClues.map((clue) => clue.id));
     const reachedKnots = new Set<string>();
     const visited = new Set<string>();
     const visiting = new Set<string>();
@@ -48,6 +79,7 @@ describe('sample Ink', () => {
 
     function checkClue(id: string) {
       expect(clueList?.ContainsItemWithName(id), `Clue "${id}" must be in LIST clues`).toBe(true);
+      expect(catalog.has(id), `Clue "${id}" must be in the catalog`).toBe(true);
     }
 
     function checkLine(line: InkLine, requireEnglish = true) {
@@ -70,9 +102,9 @@ describe('sample Ink', () => {
       );
     }
 
-    function walk(state: string, inventory: string[], depth: number) {
+    function walk(state: string, inventory: string[], depth: number, tried: string[] = []) {
       expect(depth, 'depth cap exceeded before END').toBeLessThan(30);
-      const key = JSON.stringify([state, [...inventory].sort()]);
+      const key = JSON.stringify([state, [...inventory].sort(), [...tried].sort()]);
       expect(visiting.has(key), 'reachable cycle without END').toBe(false);
       if (visited.has(key)) return;
       visiting.add(key);
@@ -107,9 +139,20 @@ describe('sample Ink', () => {
         for (const collected of inventories) {
           if (!beat.choices.length) walk(checkpoint, collected, depth + 1);
           for (const choice of choices) {
-            engine.loadState(checkpoint);
-            engine.choose(choice.index);
-            walk(engine.saveState(), [...new Set([...collected, ...choice.grants])], depth + 1);
+            const afterChoice = [...new Set([...collected, ...choice.grants])];
+            const submission = tagValues(choice.tags, 'present').includes(beat.contradiction ?? '');
+            if (submission) {
+              // One attempt per owned clue keeps the intentionally repeatable retry finite.
+              for (const id of collected.filter((entry) => !tried.includes(entry))) {
+                engine.loadState(checkpoint);
+                expect(engine.presentViaStory(id, choice.index)).toBe(true);
+                walk(engine.saveState(), afterChoice, depth + 1, [...tried, id]);
+              }
+            } else {
+              engine.loadState(checkpoint);
+              engine.choose(choice.index);
+              walk(engine.saveState(), afterChoice, depth + 1);
+            }
           }
         }
       }
@@ -120,12 +163,13 @@ describe('sample Ink', () => {
 
     walk(loadStory(json).saveState(), [], 0);
     expect(endings).toBeGreaterThanOrEqual(3);
+    // The resolver knot produces output only on success and routes a retry through its own knot.
     expect(reachedKnots).toEqual(new Set(requiredKnots));
     expect([...lines]).toEqual(
       expect.arrayContaining([
         'There is a spare key beneath the ledger.',
         'The owner saw the ticket and nodded.',
-        'You have no ticket to show.',
+        'The owner tilts their head.',
       ]),
     );
   });

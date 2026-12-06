@@ -20,6 +20,7 @@ export type Beat = InkLine & {
   kind: 'beat';
   choices: (InkLine & { index: number })[];
   chapter: string;
+  contradiction?: string;
 };
 export type End = { kind: 'end' };
 
@@ -35,10 +36,24 @@ export function loadStory(json: string | Record<string, unknown>, externals: Ext
   const story = new InkStory(json);
   story.allowExternalFunctionFallbacks = true;
   const clueId = (value: unknown) => (typeof value === 'string' ? value : null);
-  story.BindExternalFunction('present', (value: unknown) => {
+  const present = (value: unknown) => {
     const id = clueId(value);
     return id !== null && (externals.present?.(id) ?? false);
-  });
+  };
+  const checkLink = (a: unknown, b: unknown) => {
+    if (typeof a !== 'string' || typeof b !== 'string' || !story.HasFunction('check_link')) {
+      return false;
+    }
+    // Ink evaluates the rule against the current flags without moving the reader's story.
+    const evaluator = new InkStory(json);
+    evaluator.allowExternalFunctionFallbacks = true;
+    evaluator.BindExternalFunction('present', present);
+    evaluator.BindExternalFunction('grant_clue', () => {});
+    evaluator.state.LoadJson(story.state.ToJson());
+    return evaluator.EvaluateFunction('check_link', [a, b]) === true;
+  };
+  story.BindExternalFunction('check_link', checkLink);
+  story.BindExternalFunction('present', present);
   story.BindExternalFunction('grant_clue', (value: unknown) => {
     const id = clueId(value);
     if (id !== null) externals.grantClue?.(id);
@@ -68,6 +83,7 @@ export function loadStory(json: string | Record<string, unknown>, externals: Ext
         kind: 'beat',
         ...current,
         chapter,
+        contradiction: tagValues(current.tags, 'contradiction').at(-1),
         choices: story.currentChoices.map((choice) => ({
           ...line(choice.text, choice.tags),
           index: choice.index,
@@ -76,6 +92,19 @@ export function loadStory(json: string | Record<string, unknown>, externals: Ext
     },
     choose(index: number) {
       story.ChooseChoiceIndex(index);
+    },
+    tryLinkViaStory(a: string, b: string) {
+      return checkLink(a, b);
+    },
+    presentViaStory(id: string, choiceIndex: number) {
+      if (
+        !story.currentChoices.some((choice) => choice.index === choiceIndex) ||
+        typeof story.variablesState.$('submitted_clue') !== 'string'
+      )
+        return false;
+      story.variablesState.$('submitted_clue', id);
+      story.ChooseChoiceIndex(choiceIndex);
+      return true;
     },
     saveState() {
       return story.state.ToJson();

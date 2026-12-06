@@ -1,0 +1,26 @@
+[
+  {
+    "id": "青色切符",
+    "kind": "slip",
+    "titleJa": "青色切符",
+    "titleEn": "Blue ticket",
+    "lines": ["〖青色切符〗", "喫茶店《きっさてん》の印と、整理番号の七。"],
+    "enLines": ["A café stamp and the serial number seven."]
+  },
+  {
+    "id": "合鍵",
+    "kind": "object",
+    "titleJa": "合鍵",
+    "titleEn": "Spare key",
+    "lines": ["〖合鍵〗", "柄《え》に小さな傷がある。"],
+    "enLines": ["There is a small scratch on the bow."]
+  },
+  {
+    "id": "受付簿",
+    "kind": "note",
+    "titleJa": "受付簿",
+    "titleEn": "Visitor log",
+    "lines": ["〖受付簿〗", "整理番号七の欄《らん》に、店主の印がある。"],
+    "enLines": ["The owner's stamp appears next to the serial number seven."]
+  }
+]

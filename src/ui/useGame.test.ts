@@ -66,7 +66,7 @@ it('continues at the displayed beat and restores a picked-up clue for present()'
   expect(resume().clues).toEqual(new Set(['青色切符']));
   expect(JSON.parse(values.get('kd-save-1')!).app).not.toHaveProperty('difficulty');
   resume().next(1);
-  resume().next(0);
+  resume().presentClue('青色切符');
   expect(resume().current).toMatchObject({
     tags: ['en: The owner saw the ticket and nodded.'],
   });

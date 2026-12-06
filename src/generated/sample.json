@@ -38,6 +38,15 @@
           "/str",
           "/ev",
           { "*": ".^.c-1", "flg": 20 },
+          "ev",
+          "str",
+          "^受付を調べる ",
+          "#",
+          "^en: Check the front desk",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-2", "flg": 20 },
           {
             "c-0": [
               "\n",
@@ -60,7 +69,17 @@
               { "->": ".^.^.^" },
               { "#f": 5 }
             ],
-            "c-1": ["\n", { "->": "contradiction" }, { "#f": 5 }]
+            "c-1": ["\n", { "->": "contradiction" }, { "#f": 5 }],
+            "c-2": [
+              "\n",
+              "^台の上に〖受付簿〗がある。 ",
+              "#",
+              "^en: A visitor log lies on the counter.",
+              "/#",
+              "\n",
+              { "->": ".^.^.^" },
+              { "#f": 5 }
+            ]
           }
         ],
         null
@@ -68,6 +87,9 @@
       "contradiction": [
         [
           "^切符は見なかった。 ",
+          "#",
+          "^contradiction: s1 ",
+          "/#",
           "#",
           "^speaker: 店主 ",
           "/#",
@@ -89,9 +111,12 @@
           "\n",
           "ev",
           "str",
-          "^青い切符を提示する ",
+          "^証拠を提示する ",
           "#",
-          "^en: Present the blue ticket",
+          "^en: Present evidence ",
+          "/#",
+          "#",
+          "^present: s1",
           "/#",
           "/str",
           "/ev",
@@ -105,64 +130,155 @@
           "/str",
           "/ev",
           { "*": ".^.c-1", "flg": 20 },
+          { "c-0": ["\n", { "->": "resolve" }, { "#f": 5 }], "c-1": ["\n", "end", { "#f": 5 }] }
+        ],
+        null
+      ],
+      "resolve": [
+        [
+          "ev",
+          { "VAR?": "submitted_clue" },
+          "str",
+          "^",
+          "/str",
+          "==",
+          { "VAR?": "submitted_clue" },
+          "str",
+          "^青色切符",
+          "/str",
+          "==",
+          "||",
+          "str",
+          "^青色切符",
+          "/str",
+          { "x()": "present", "exArgs": 1 },
+          "&&",
+          "/ev",
+          { "->": ".^.b", "c": true },
           {
-            "c-0": [
+            "b": [
               "\n",
-              "ev",
-              "str",
-              "^青色切符",
-              "/str",
-              { "x()": "present", "exArgs": 1 },
-              "/ev",
-              [
-                { "->": ".^.b", "c": true },
-                {
-                  "b": [
-                    "\n",
-                    "^店主は切符を見て、うなずいた。 ",
-                    "#",
-                    "^en: The owner saw the ticket and nodded.",
-                    "/#",
-                    "\n",
-                    { "->": ".^.^.^.9" },
-                    null
-                  ]
-                }
-              ],
-              [
-                { "->": ".^.b" },
-                {
-                  "b": [
-                    "\n",
-                    "^手元に切符がない。 ",
-                    "#",
-                    "^en: You have no ticket to show.",
-                    "/#",
-                    "\n",
-                    { "->": ".^.^.^.9" },
-                    null
-                  ]
-                }
-              ],
-              "nop",
+              "^店主は切符を見て、うなずいた。 ",
+              "#",
+              "^en: The owner saw the ticket and nodded.",
+              "/#",
               "\n",
               "end",
-              { "#f": 5 }
-            ],
-            "c-1": ["\n", "end", { "#f": 5 }]
+              { "->": ".^.^.^.3" },
+              null
+            ]
           }
         ],
+        [
+          "ev",
+          { "VAR?": "submitted_clue" },
+          "str",
+          "^",
+          "/str",
+          "==",
+          "/ev",
+          { "->": ".^.b", "c": true },
+          {
+            "b": [
+              "\n",
+              "^手元に切符がない。 ",
+              "#",
+              "^en: You have no ticket to show.",
+              "/#",
+              "\n",
+              "end",
+              { "->": ".^.^.^.3" },
+              null
+            ]
+          }
+        ],
+        [{ "->": ".^.b" }, { "b": ["\n", { "->": "retry" }, { "->": ".^.^.^.3" }, null] }],
+        "nop",
+        "\n",
+        null
+      ],
+      "retry": [
+        [
+          "^店主は首をかしげた。 ",
+          "#",
+          "^contradiction: s1 ",
+          "/#",
+          "#",
+          "^speaker: 店主 ",
+          "/#",
+          "#",
+          "^en: The owner tilts their head.",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^証拠を提示する ",
+          "#",
+          "^en: Present evidence ",
+          "/#",
+          "#",
+          "^present: s1",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-0", "flg": 4 },
+          "ev",
+          "str",
+          "^店を出る ",
+          "#",
+          "^en: Leave the café",
+          "/#",
+          "/str",
+          "/ev",
+          { "*": ".^.c-1", "flg": 20 },
+          { "c-0": ["\n", { "->": "resolve" }, null], "c-1": ["\n", "end", { "#f": 5 }] }
+        ],
+        null
+      ],
+      "check_link": [
+        { "temp=": "b" },
+        { "temp=": "a" },
+        "ev",
+        { "VAR?": "a" },
+        "str",
+        "^青色切符",
+        "/str",
+        "==",
+        { "VAR?": "b" },
+        "str",
+        "^受付簿",
+        "/str",
+        "==",
+        "&&",
+        { "VAR?": "a" },
+        "str",
+        "^受付簿",
+        "/str",
+        "==",
+        { "VAR?": "b" },
+        "str",
+        "^青色切符",
+        "/str",
+        "==",
+        "&&",
+        "||",
+        "/ev",
+        "~ret",
         null
       ],
       "global decl": [
         "ev",
         { "list": {}, "origins": ["clues"] },
         { "VAR=": "clues" },
+        "str",
+        "^",
+        "/str",
+        { "VAR=": "submitted_clue" },
         "/ev",
         "end",
         null
       ]
     }
   ],
-  "listDefs": { "clues": { "青色切符": 1, "合鍵": 2 } }
+  "listDefs": { "clues": { "青色切符": 1, "合鍵": 2, "受付簿": 3 } }
 }

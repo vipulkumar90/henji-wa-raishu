@@ -10,7 +10,7 @@ const save: Save = {
   inkState: '{}',
   app: {
     clues: ['合鍵'],
-    board: [{ from: '合鍵', to: '青色切符' }],
+    board: [['合鍵', '青色切符']],
     casebook: { yokai: ['kodama'], notes: ['kissaten'] },
     chapter: 'contradiction',
   },
@@ -58,5 +58,20 @@ describe('save storage', () => {
     expect(readSave(storage, 1)).toEqual({ status });
     expect(storage.getItem('kd-save-1')).toBe(value);
     expect(readSettings(storage)).toEqual({ difficulty: 'guided' });
+  });
+
+  it('reads legacy link objects and normalizes pair order and duplicates', () => {
+    const { storage } = makeStorage();
+    storage.setItem(
+      'kd-save-1',
+      JSON.stringify({
+        ...save,
+        app: {
+          ...save.app,
+          board: [{ from: '青色切符', to: '合鍵' }, ['合鍵', '青色切符']],
+        },
+      }),
+    );
+    expect(readSave(storage, 1)).toEqual({ status: 'ok', save });
   });
 });

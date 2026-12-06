@@ -1,4 +1,7 @@
 import { useRef, useState } from 'react';
+import { grantClue, removeLink, tryLink } from '../engine/board';
+import type { BoardState, LinkResult } from '../engine/board';
+import { loadClues } from '../engine/clues';
 import { isDifficulty } from '../engine/difficulty';
 import {
   deleteSave,
@@ -13,12 +16,14 @@ import { browserStorage } from '../engine/storage';
 import { loadStory, tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import sample from '../generated/sample.json';
+import sampleClues from '../../stories/sample.clues.json';
 
-type AppSave = Save['app'];
+const { clues: catalog } = loadClues(sampleClues);
+type AppSave = Omit<Save['app'], 'clues' | 'board'>;
 type ActiveGame = {
   slot: Slot;
   engine: ReturnType<typeof loadStory>;
-  clues: Set<string>;
+  board: BoardState;
   app: AppSave;
   checkpoint: string;
   current?: Beat | End;
@@ -41,14 +46,12 @@ function readCheckpoint(checkpoint: string): { state: string; clues: string[] } 
   return { state: data.state, clues: data.clues };
 }
 
-function applyTags(app: AppSave, tags: string[], clues: Set<string>): AppSave {
-  for (const id of tagValues(tags, 'clue')) clues.add(id);
-  return {
-    ...app,
-    casebook: {
-      yokai: [...new Set([...app.casebook.yokai, ...tagValues(tags, 'yokai')])],
-      notes: [...new Set([...app.casebook.notes, ...tagValues(tags, 'note')])],
-    },
+function applyTags(game: ActiveGame, tags: string[]) {
+  for (const id of tagValues(tags, 'clue')) game.board = grantClue(game.board, id);
+  const { yokai, notes } = game.app.casebook;
+  game.app.casebook = {
+    yokai: [...new Set([...yokai, ...tagValues(tags, 'yokai')])],
+    notes: [...new Set([...notes, ...tagValues(tags, 'note')])],
   };
 }
 
@@ -56,7 +59,7 @@ export function useGame(storage = browserStorage) {
   const [settings, setSettings] = useState(() => readSettings(storage));
   const [saves, setSaves] = useState(() => slots.map((slot) => readSave(storage, slot)));
   const [current, setCurrent] = useState<Beat | End | null>(null);
-  const [clues, setClues] = useState<ReadonlySet<string>>(new Set());
+  const [board, setBoard] = useState<BoardState>({ owned: [], links: [] });
   const [error, setError] = useState<'loadError' | null>(null);
   const active = useRef<ActiveGame | null>(null);
 
@@ -69,22 +72,22 @@ export function useGame(storage = browserStorage) {
       version: 1,
       savedAt: new Date().toISOString(),
       inkState: game.checkpoint,
-      app: { ...game.app, clues: [...game.clues] },
+      app: { ...game.app, clues: game.board.owned, board: game.board.links },
     };
-    setClues(new Set(save.app.clues));
+    setBoard(game.board);
     writeSave(storage, game.slot, save);
     updateSlot(game.slot, { status: 'ok', save });
     setError(null);
   }
 
   function advance(game: ActiveGame, restoredClues: string[] = []) {
-    game.checkpoint = JSON.stringify({ state: game.engine.saveState(), clues: [...game.clues] });
+    game.checkpoint = JSON.stringify({ state: game.engine.saveState(), clues: game.board.owned });
     const beat = game.engine.next();
     if (beat.kind === 'beat') {
-      game.app = applyTags(game.app, beat.tags, game.clues);
+      applyTags(game, beat.tags);
       if (beat.chapter) game.app.chapter = beat.chapter;
     }
-    for (const clue of restoredClues) game.clues.add(clue);
+    for (const clue of restoredClues) game.board = grantClue(game.board, clue);
     game.current = beat;
     setCurrent(beat);
     persist(game);
@@ -107,17 +110,23 @@ export function useGame(storage = browserStorage) {
       casebook = { yokai: [], notes: [] },
       chapter = '',
     } = save?.app ?? {};
-    const app: AppSave = { clues: savedClues, board, casebook, chapter };
     try {
       const checkpoint = save && readCheckpoint(save.inkState);
-      const clues = new Set(checkpoint ? checkpoint.clues : app.clues);
       const engine = loadStory(sample, {
-        present: (id) => clues.has(id),
-        grantClue: (id) => clues.add(id),
+        present: (id) => game.board.owned.includes(id),
+        grantClue: (id) => {
+          game.board = grantClue(game.board, id);
+        },
       });
+      const game: ActiveGame = {
+        slot,
+        engine,
+        board: { owned: checkpoint ? checkpoint.clues : savedClues, links: board },
+        app: { casebook, chapter },
+        checkpoint: '',
+      };
       if (checkpoint) engine.loadState(checkpoint.state);
-      const game = { slot, engine, clues, app, checkpoint: '' };
-      advance(game, app.clues);
+      advance(game, savedClues);
       active.current = game;
     } catch {
       if (save) updateSlot(slot, { status: 'corrupt' });
@@ -131,18 +140,50 @@ export function useGame(storage = browserStorage) {
     if (!game || game.current?.kind !== 'beat') return;
     if (choiceIndex !== undefined) {
       const choice = game.current.choices.find((candidate) => candidate.index === choiceIndex);
-      if (!choice) return;
+      if (!choice || tagValues(choice.tags, 'present').includes(game.current.contradiction ?? ''))
+        return;
       game.engine.choose(choiceIndex);
-      game.app = applyTags(game.app, choice.tags, game.clues);
+      applyTags(game, choice.tags);
     }
     advance(game);
   }
 
   function addClue(id: string) {
     const game = active.current;
-    if (!game || game.clues.has(id)) return;
-    game.clues.add(id);
+    if (!game || game.board.owned.includes(id)) return;
+    game.board = grantClue(game.board, id);
     persist(game);
+  }
+
+  function linkClues(a: string, b: string): LinkResult {
+    const game = active.current;
+    if (!game) return 'invalid';
+    const { state, result } = tryLink(game.board, a, b, game.engine.tryLinkViaStory);
+    if (result === 'linked') {
+      game.board = state;
+      persist(game);
+    }
+    return result;
+  }
+
+  function unlinkClues(a: string, b: string) {
+    const game = active.current;
+    if (!game) return;
+    game.board = removeLink(game.board, a, b);
+    persist(game);
+  }
+
+  function presentClue(id: string) {
+    const game = active.current;
+    const beat = game?.current;
+    if (!game || beat?.kind !== 'beat' || !beat.contradiction || !game.board.owned.includes(id)) {
+      return;
+    }
+    const prompt = beat.contradiction;
+    const choice = beat.choices.find((entry) => tagValues(entry.tags, 'present').includes(prompt));
+    if (!choice || !game.engine.presentViaStory(id, choice.index)) return;
+    applyTags(game, choice.tags);
+    advance(game);
   }
 
   function remove(slot: Slot) {
@@ -163,7 +204,7 @@ export function useGame(storage = browserStorage) {
     active.current = null;
     setCurrent(null);
     setError(null);
-    setClues(new Set());
+    setBoard({ owned: [], links: [] });
   }
 
   return {
@@ -178,6 +219,11 @@ export function useGame(storage = browserStorage) {
     remove,
     changeDifficulty,
     back,
-    clues,
+    clues: new Set(board.owned),
+    catalog,
+    board,
+    linkClues,
+    unlinkClues,
+    presentClue,
   };
 }

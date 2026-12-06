@@ -11,3 +11,9 @@
 .clue-span[aria-pressed='true'] {
   text-decoration-style: double;
 }
+
+.clue-card[aria-pressed='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  font-weight: bold;
+}

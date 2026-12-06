@@ -1,10 +1,11 @@
+import { sortedLink } from './board';
+import type { Link } from './board';
 import { isDifficulty } from './difficulty';
 import type { Difficulty } from './difficulty';
 import type { SafeStorage } from './storage';
 
 export const slots = [1, 2, 3] as const;
 export type Slot = (typeof slots)[number];
-export type Link = { from: string; to: string };
 export type Settings = { difficulty: Difficulty };
 export type Save = {
   version: 1;
@@ -34,21 +35,47 @@ function parse(raw: string): unknown {
   }
 }
 
-function isSave(value: unknown): value is Save {
-  if (!isRecord(value) || value.version !== 1 || typeof value.savedAt !== 'string') return false;
-  if (typeof value.inkState !== 'string' || !isRecord(value.app)) return false;
+function readLink(value: unknown): Link | null {
+  if (Array.isArray(value) && value.length === 2 && isStrings(value)) {
+    return sortedLink(value[0], value[1]);
+  }
+  if (isRecord(value) && typeof value.from === 'string' && typeof value.to === 'string') {
+    return sortedLink(value.from, value.to);
+  }
+  return null;
+}
+
+function parseSave(value: unknown): Save | null {
+  if (!isRecord(value) || value.version !== 1 || typeof value.savedAt !== 'string') return null;
+  if (typeof value.inkState !== 'string' || !isRecord(value.app)) return null;
   const { clues, board, casebook, chapter } = value.app;
-  return (
-    isStrings(clues) &&
-    Array.isArray(board) &&
-    board.every(
-      (link) => isRecord(link) && typeof link.from === 'string' && typeof link.to === 'string',
-    ) &&
-    isRecord(casebook) &&
-    isStrings(casebook.yokai) &&
-    isStrings(casebook.notes) &&
-    typeof chapter === 'string'
-  );
+  if (
+    !isStrings(clues) ||
+    !Array.isArray(board) ||
+    !isRecord(casebook) ||
+    !isStrings(casebook.yokai) ||
+    !isStrings(casebook.notes) ||
+    typeof chapter !== 'string'
+  )
+    return null;
+  const links: Link[] = [];
+  for (const entry of board) {
+    const link = readLink(entry);
+    if (!link) return null;
+    const [a, b] = link;
+    if (a !== b && !links.some(([left, right]) => left === a && right === b)) links.push(link);
+  }
+  return {
+    version: 1,
+    savedAt: value.savedAt,
+    inkState: value.inkState,
+    app: {
+      clues,
+      board: links,
+      casebook: { yokai: casebook.yokai, notes: casebook.notes },
+      chapter,
+    },
+  };
 }
 
 export function readSave(storage: SafeStorage, slot: Slot): SlotState {
@@ -58,7 +85,8 @@ export function readSave(storage: SafeStorage, slot: Slot): SlotState {
   if (isRecord(value) && Number.isInteger(value.version) && value.version !== 1) {
     return { status: 'old' };
   }
-  return isSave(value) ? { status: 'ok', save: value } : { status: 'corrupt' };
+  const save = parseSave(value);
+  return save ? { status: 'ok', save } : { status: 'corrupt' };
 }
 
 export function writeSave(storage: SafeStorage, slot: Slot, save: Save) {
