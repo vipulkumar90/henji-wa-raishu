@@ -15,3 +15,4 @@ docs/style-frames/prompts/*.png
 !.env.example
 docs/art/sheets/*.png
 docs/art/ch1/*.png
+/*.png

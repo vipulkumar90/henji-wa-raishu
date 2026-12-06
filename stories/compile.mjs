@@ -1,22 +1,19 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Compiler } from 'inkjs/compiler/Compiler';
 import { format, resolveConfig } from 'prettier';
+import { compileInk } from './compile-ink.mjs';
 
-const source = new URL('./sample.ink', import.meta.url);
-const output = new URL('../src/generated/', import.meta.url);
-const compiler = new Compiler(readFileSync(source, 'utf8'));
-let story;
-try {
-  story = compiler.Compile();
-} catch (error) {
-  if (compiler.errors.length) throw new Error(compiler.errors.join('\n'), { cause: error });
-  throw error;
+const chapters = readdirSync(new URL('./vol1/', import.meta.url), { withFileTypes: true })
+  .filter((entry) => entry.isFile() && entry.name.endsWith('.ink'))
+  .map((entry) => `vol1/${entry.name}`)
+  .sort();
+
+for (const name of ['sample.ink', ...chapters]) {
+  const source = new URL(name, import.meta.url);
+  const json = compileInk(readFileSync(source, 'utf8'), name);
+  const filepath = fileURLToPath(new URL(`../src/generated/${name.slice(0, -4)}.json`, import.meta.url));
+  mkdirSync(dirname(filepath), { recursive: true });
+  const config = await resolveConfig(filepath);
+  writeFileSync(filepath, await format(json, { ...config, filepath }));
 }
-if (compiler.errors.length || compiler.warnings.length) {
-  throw new Error([...compiler.errors, ...compiler.warnings].join('\n'));
-}
-mkdirSync(output, { recursive: true });
-const filepath = fileURLToPath(new URL('sample.json', output));
-const config = await resolveConfig(filepath);
-writeFileSync(filepath, await format(story.ToJson(), { ...config, filepath }));

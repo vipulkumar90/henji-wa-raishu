@@ -1,0 +1,39 @@
+{
+ "out_dir": "docs/art/ch1",
+ "style": "STYLE: gentle storybook anime on a hand-painted gouache base: clean thin dark-brown outline on characters, flat colour fills, two-step cel shading, warm pastel palette, paper grain, grounded real-person proportions, slightly asymmetrical natural faces. Backgrounds painted with soft edges, visible paper grain, calm lower quarter. No glossy sheen, no glow.",
+ "avoid": "Avoid: any text, letters, kana, kanji, signage lettering or logos, glossy plastic skin, huge doll eyes, extra or fused fingers, bloom, watermark, copying any existing anime character or studio style. The painting fills the entire frame edge to edge: no borders, no panels, no text boxes, no speech or dialogue boxes, no blank bands, no frames.",
+ "templates": {
+  "bg": "16:9 background, no characters. LOCATION: {desc}. TIME: {time}. FOCAL AREA: {focal}.{extra} Correct perspective, lived-in details, any papers or boards left blank.\n{style}\n{avoid}",
+  "portrait": "Attach: model sheet of the character. Same character, same costume, same face as the sheet. Portrait, knee-up, 2:3 vertical, plain flat light-grey background, expression: {expr}, facing {angle}.\n{style}\nLight: soft morning interior light.\n{avoid}",
+  "cg": "16:9 key illustration. {desc}\n{style}\n{avoid}"
+ },
+ "items": [
+  {
+   "id": "bg_cafe_day",
+   "type": "bg",
+   "desc": "Six Saucers, a small old-style Japanese kissaten (fictional): wooden counter with a glass sugar bowl and a siphon coffee set, five stools, a cupboard of mismatched cups and saucers, plain cream wall, window onto a quiet harbour-town street in Wakamatsu, Kitakyushu",
+   "time": "bright morning",
+   "focal": "the counter with the sugar bowl",
+   "extra": ""
+  },
+  {
+   "id": "bg_cafe_night",
+   "type": "bg",
+   "desc": "The same small old-style Japanese kissaten (fictional) counter, stools and cupboard of cups",
+   "time": "night, rain on the window, one warm lamp over the counter",
+   "focal": "lamp-lit counter",
+   "extra": " IMPORTANT: this is the SAME room as the attached reference image: identical counter, five stools, cupboard of cups, window position and wall, same camera angle; only the time and light change.",
+   "refs": [
+    "docs/art/ch1/bg_cafe_day.png"
+   ]
+  },
+  {
+   "id": "bg_wakato_dusk",
+   "type": "bg",
+   "desc": "A walkway along a large red steel suspension bridge over a harbour in Wakamatsu, Kitakyushu, industrial cranes and moored fishing boats in the distance",
+   "time": "dusk, orange and blue sky",
+   "focal": "the bridge walkway receding into the distance",
+   "extra": ""
+  }
+ ]
+}
