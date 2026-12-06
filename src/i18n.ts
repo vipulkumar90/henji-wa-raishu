@@ -39,6 +39,8 @@ const resources = {
       removeNamedLink: 'Remove link between {{left}} and {{right}}',
       presentEvidence: 'Present evidence',
       present: 'Present',
+      clueLoadNotice: 'Some clues could not be loaded.',
+      missingClue: 'Missing clue: {{id}}',
       clueKind: {
         slip: 'Slip',
         sign: 'Sign',
@@ -98,6 +100,8 @@ const resources = {
       removeNamedLink: '「{{left}}」と「{{right}}」のつながりを取り消す',
       presentEvidence: '証拠を提示する',
       present: '提示する',
+      clueLoadNotice: '一部の手掛かりを読み込めませんでした。',
+      missingClue: '見つからない手掛かり: {{id}}',
       clueKind: {
         slip: '伝票',
         sign: '掲示',

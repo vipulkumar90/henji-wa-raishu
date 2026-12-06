@@ -46,8 +46,6 @@ it('links from the keyboard, announces a wrong attempt, and persists successful 
   const log = button('受付簿', board());
   const submit = button('Try this link', board());
   expect(submit.disabled).toBe(true);
-  expect(board().queryByTestId('suggested-link')).toBeNull();
-  expect(board().queryByText(/suggested link/i)).toBeNull();
   expect(board().getByText('No links yet.')).toBeTruthy();
 
   await activate(user, ticket);
@@ -79,6 +77,73 @@ it('links from the keyboard, announces a wrong attempt, and persists successful 
   expect(JSON.parse(localStorage.getItem('kd-save-1')).app.board).toEqual([]);
 });
 
+it('leaves clues with a shared tag unpaired until the player makes a link', async () => {
+  const user = userEvent.setup();
+  const related = sampleClues
+    .filter(({ id }) => id !== '合鍵')
+    .map((clue) => ({ ...clue, tags: ['serial-seven'] }));
+  const tryLink = vi.fn();
+  render(
+    <Board
+      state={{ owned: related.map(({ id }) => id), links: [] }}
+      catalog={new Map(related.map((clue) => [clue.id, clue]))}
+      difficulty="guided"
+      tryLink={tryLink}
+      removeLink={vi.fn()}
+    />,
+  );
+  const region = screen.getByRole('region', { name: 'Board' });
+  const board = within(region);
+  const ticket = button('青色切符', board);
+  const log = button('受付簿', board);
+  const submit = button('Try this link', board);
+
+  expect(board.getAllByRole('button')).toEqual([ticket, log, submit]);
+  expect(board.getByText('No links yet.')).toBeTruthy();
+  expect(region.innerHTML).not.toMatch(/suggest|recommend/i);
+  expect(board.queryAllByRole('button', { pressed: true })).toEqual([]);
+  expect(submit.disabled).toBe(true);
+  await activate(user, ticket);
+  expect(board.getAllByRole('button', { pressed: true })).toEqual([ticket]);
+  expect(log.getAttribute('aria-pressed')).toBe('false');
+  expect(submit.disabled).toBe(true);
+  expect(board.getByText('No links yet.')).toBeTruthy();
+  expect(board.queryByText(/suggest|recommend|pair/i)).toBeNull();
+  expect(region.innerHTML).not.toMatch(/suggest|recommend/i);
+  expect(tryLink).not.toHaveBeenCalled();
+});
+
+it('reports unknown saved clues and skips their cards and links when continuing', async () => {
+  const user = userEvent.setup();
+  const view = render(<App />);
+  await collectTicketAndKey(user);
+  view.unmount();
+  const key = 'kd-save-1';
+  const save = JSON.parse(localStorage.getItem(key));
+  const checkpoint = JSON.parse(save.inkState);
+  checkpoint.clues.push('unknown-checkpoint-clue');
+  save.inkState = JSON.stringify(checkpoint);
+  save.app.clues.push('unknown-inventory-clue');
+  save.app.board.push(['青色切符', 'unknown-inventory-clue']);
+  localStorage.setItem(key, JSON.stringify(save));
+
+  render(<App />);
+  await activate(user, button('Continue', slot()));
+  const notice = screen.getByRole('status');
+  expect(notice.textContent).toContain('Missing clue: unknown-checkpoint-clue');
+  expect(notice.textContent).toContain('Missing clue: unknown-inventory-clue');
+  await activate(user, button('Board'));
+  const board = within(screen.getByRole('region', { name: 'Board' }));
+  expect(board.getAllByRole('button', { pressed: false }).map((card) => card.textContent)).toEqual([
+    '青色切符',
+    '合鍵',
+  ]);
+  expect(board.getByText('No links yet.')).toBeTruthy();
+  const restored = JSON.parse(localStorage.getItem(key));
+  expect(JSON.parse(restored.inkState).clues).not.toContain('unknown-checkpoint-clue');
+  expect(restored.app.clues).toEqual(['青色切符', '合鍵']);
+});
+
 it('presents owned evidence by keyboard and announces repeatable wrong and right Ink outcomes', async () => {
   const user = userEvent.setup();
   const view = render(<App />);
@@ -94,6 +159,9 @@ it('presents owned evidence by keyboard and announces repeatable wrong and right
   expect(live().textContent).toContain('店主は首をかしげた。');
   expect(screen.getByText('The owner tilts their head.')).toBeTruthy();
   expect(document.activeElement).toBe(button('青色切符', panel()));
+  expect(submission().disabled).toBe(true);
+  expect(panel().queryAllByRole('button', { pressed: true })).toEqual([]);
+  await activate(user, button('合鍵', panel()));
   await activate(user, submission());
   expect(live().textContent).toContain('店主は首をかしげた。');
   view.unmount();

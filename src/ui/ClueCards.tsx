@@ -74,11 +74,8 @@ export function ClueCards({
 }) {
   const { t } = useTranslation();
   const [openId, setOpenId] = useState<string>();
-  if (!owned.length) return <p>{t('noClues')}</p>;
-
-  const clues = owned.map(
-    (id): Clue => catalog.get(id) ?? { id, kind: 'note', titleJa: id, lines: [] },
-  );
+  const clues = owned.map((id) => catalog.get(id)).filter((clue) => clue !== undefined);
+  if (!clues.length) return <p>{t('noClues')}</p>;
 
   return (
     <ul>

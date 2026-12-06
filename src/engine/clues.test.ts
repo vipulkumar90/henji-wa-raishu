@@ -25,6 +25,8 @@ it('reports invalid documents, missing or unknown fields, and duplicate IDs', ()
     valid,
   ]);
   expect(errors).toHaveLength(8);
+  expect(errors).toContain('Invalid clue ID: ticket.');
+  expect(errors).toContain('Invalid clue at index 0.');
   expect(clues.get('ticket')).toBe(valid);
   for (const input of [null, '{}', '{']) {
     expect(loadClues(input).errors).toHaveLength(1);

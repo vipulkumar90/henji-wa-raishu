@@ -40,19 +40,21 @@ export function loadStory(json: string | Record<string, unknown>, externals: Ext
     const id = clueId(value);
     return id !== null && (externals.present?.(id) ?? false);
   };
-  const checkLink = (a: unknown, b: unknown) => {
-    if (typeof a !== 'string' || typeof b !== 'string' || !story.HasFunction('check_link')) {
-      return false;
-    }
+  const hasLinkRule = story.HasFunction('check_link');
+  let linkEvaluator: Story | undefined;
+  const checkLink = (a: string, b: string) => {
+    if (!hasLinkRule) return false;
     // Ink evaluates the rule against the current flags without moving the reader's story.
-    const evaluator = new InkStory(json);
-    evaluator.allowExternalFunctionFallbacks = true;
-    evaluator.BindExternalFunction('present', present);
-    evaluator.BindExternalFunction('grant_clue', () => {});
-    evaluator.state.LoadJson(story.state.ToJson());
-    return evaluator.EvaluateFunction('check_link', [a, b]) === true;
+    if (!linkEvaluator) {
+      linkEvaluator = new InkStory(json);
+      linkEvaluator.allowExternalFunctionFallbacks = true;
+      linkEvaluator.BindExternalFunction('present', present);
+      linkEvaluator.BindExternalFunction('grant_clue', () => {});
+    }
+    linkEvaluator.state.LoadJson(story.state.ToJson());
+    return linkEvaluator.EvaluateFunction('check_link', [a, b]) === true;
   };
-  story.BindExternalFunction('check_link', checkLink);
+  if (!hasLinkRule) story.BindExternalFunction('check_link', () => false);
   story.BindExternalFunction('present', present);
   story.BindExternalFunction('grant_clue', (value: unknown) => {
     const id = clueId(value);

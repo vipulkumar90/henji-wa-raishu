@@ -31,6 +31,19 @@ export default function App() {
         </p>
       )}
       {game.temporaryStorage && <p role="status">{t('saveError')}</p>}
+      {(game.catalogErrors.length > 0 || game.missingClues.length > 0) && (
+        <div role="status">
+          <p>{t('clueLoadNotice')}</p>
+          <ul>
+            {[...new Set(game.catalogErrors)].map((message) => (
+              <li key={`catalog-${message}`}>{message}</li>
+            ))}
+            {game.missingClues.map((id) => (
+              <li key={`missing-${id}`}>{t('missingClue', { id })}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </>
   );
 

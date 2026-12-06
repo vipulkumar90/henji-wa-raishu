@@ -1,0 +1,74 @@
+{
+ "out_dir": "docs/art/ch1",
+ "style": "STYLE: gentle storybook anime on a hand-painted gouache base: clean thin dark-brown outline on characters, flat colour fills, two-step cel shading, warm pastel palette, paper grain, grounded real-person proportions, slightly asymmetrical natural faces. Backgrounds painted with soft edges, visible paper grain, calm lower quarter. No glossy sheen, no glow.",
+ "avoid": "Avoid: any text, letters, kana, kanji, signage lettering or logos, glossy plastic skin, huge doll eyes, extra or fused fingers, bloom, watermark, copying any existing anime character or studio style. Keep a calm uncluttered lower quarter for a dialogue box.",
+ "templates": {
+  "bg": "16:9 background, no characters. LOCATION: {desc}. TIME: {time}. FOCAL AREA: {focal}. Correct perspective, lived-in details, any papers or boards left blank.\n{style}\n{avoid}",
+  "portrait": "Attach: model sheet of the character. Same character, same costume, same face as the sheet. Portrait, knee-up, 2:3 vertical, plain flat light-grey background, expression: {expr}, facing {angle}.\n{style}\nLight: soft morning interior light.\n{avoid}",
+  "cg": "16:9 key illustration. {desc}\n{style}\n{avoid}"
+ },
+ "items": [
+  {
+   "id": "bg_cafe_day",
+   "type": "bg",
+   "desc": "Six Saucers, a small old-style Japanese kissaten (fictional): wooden counter with a glass sugar bowl and a siphon coffee set, five stools, a cupboard of mismatched cups and saucers, plain cream wall, window onto a quiet harbour-town street in Wakamatsu, Kitakyushu",
+   "time": "bright morning",
+   "focal": "the counter with the sugar bowl"
+  },
+  {
+   "id": "bg_cafe_night",
+   "type": "bg",
+   "desc": "The same small old-style Japanese kissaten (fictional) counter, stools and cupboard of cups",
+   "time": "night, rain on the window, one warm lamp over the counter",
+   "focal": "lamp-lit counter"
+  },
+  {
+   "id": "bg_wakato_dusk",
+   "type": "bg",
+   "desc": "A walkway along a large red steel suspension bridge over a harbour in Wakamatsu, Kitakyushu, industrial cranes and moored fishing boats in the distance",
+   "time": "dusk, orange and blue sky",
+   "focal": "the bridge walkway receding into the distance"
+  },
+  {
+   "id": "cg_wet_hand",
+   "type": "cg",
+   "desc": "Close-up of a glass sugar bowl on a wooden counter. A small wet greenish webbed three-fingered hand reaches up out of the bowl and catches the rim of a white saucer that a woman's hands (only hands and forearms visible, cream sleeves, mustard apron edge) are pulling away. A few sugar grains spill across the counter. Warm morning light. No faces."
+  },
+  {
+   "id": "portrait_ito_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/ito.png"
+   ],
+   "expr": "neutral, attentive",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_naho_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/naho.png"
+   ],
+   "expr": "warm gentle smile",
+   "angle": "front"
+  },
+  {
+   "id": "portrait_riku_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/riku.png"
+   ],
+   "expr": "neutral, calm and polite",
+   "angle": "slightly right"
+  },
+  {
+   "id": "portrait_sumi_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/sumi.png"
+   ],
+   "expr": "serious, thinking",
+   "angle": "slightly left"
+  }
+ ]
+}

@@ -44,8 +44,10 @@ export function loadClues(json: unknown) {
   if (!Array.isArray(json)) return { clues, errors: ['Expected an array of clues.'] };
 
   for (const [index, entry] of json.entries()) {
-    if (!isClue(entry)) errors.push(`Invalid clue at index ${index}.`);
-    else if (clues.has(entry.id)) errors.push(`Duplicate clue ID: ${entry.id}.`);
+    if (!isClue(entry)) {
+      const id = entry?.id;
+      errors.push(nonempty(id) ? `Invalid clue ID: ${id}.` : `Invalid clue at index ${index}.`);
+    } else if (clues.has(entry.id)) errors.push(`Duplicate clue ID: ${entry.id}.`);
     else clues.set(entry.id, entry);
   }
   return { clues, errors };

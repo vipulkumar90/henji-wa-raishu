@@ -48,7 +48,7 @@ EXTERNAL grant_clue(id)
     expect(original).toMatchObject({ chapter: 'arrival' });
   });
 
-  it('uses the author function and current Ink flags when Ink calls the external', () => {
+  it('uses the Ink fallback and refreshes the link evaluator with current flags', () => {
     const engine = loadStory(
       compile(`
 EXTERNAL check_link(a, b)
@@ -63,6 +63,33 @@ VAR available = false
     );
     expect(engine.tryLinkViaStory('a', 'b')).toBe(false);
     expect(engine.next()).toMatchObject({ text: 'linked' });
+    expect(engine.tryLinkViaStory('a', 'b')).toBe(true);
+  });
+
+  it('rejects a stale present choice without changing story state', () => {
+    const engine = loadStory(compile(), { present: (id) => id === '青色切符' });
+    engine.next();
+    engine.choose(1);
+    const beat = engine.next();
+    if (beat.kind !== 'beat') throw new Error('Expected the contradiction beat');
+    const choice = beat.choices.find((entry) => tagValues(entry.tags, 'present').includes('s1'));
+    expect(choice).toBeDefined();
+    const checkpoint = engine.saveState();
+    expect(engine.presentViaStory('青色切符', 99)).toBe(false);
+    expect(engine.saveState()).toBe(checkpoint);
+    expect(engine.presentViaStory('青色切符', choice!.index)).toBe(true);
+    expect(engine.next()).toMatchObject({ tags: ['en: The owner saw the ticket and nodded.'] });
+    expect(engine.presentViaStory('青色切符', choice!.index)).toBe(false);
+  });
+
+  it('leaves a present choice available when submitted_clue is undeclared', () => {
+    const engine = loadStory(compile('A prompt.\n* [Present]\n    -> END'));
+    engine.next();
+    const checkpoint = engine.saveState();
+    expect(engine.presentViaStory('ticket', 0)).toBe(false);
+    expect(engine.saveState()).toBe(checkpoint);
+    engine.choose(0);
+    expect(engine.next()).toEqual({ kind: 'end' });
   });
 
   it('explores every choice and clue pickup, reaches every knot, and ends every branch', () => {

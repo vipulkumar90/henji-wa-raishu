@@ -1,6 +1,7 @@
 LIST clues = 青色切符, 合鍵, 受付簿
 EXTERNAL present(clue_id)
 EXTERNAL grant_clue(clue_id)
+// The same-name Ink fallback below supplies this rule when the host leaves it unbound.
 EXTERNAL check_link(a, b)
 VAR submitted_clue = ""
 -> arrival

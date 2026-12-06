@@ -28,11 +28,13 @@ function JapaneseText({
   ruby,
   clues,
   addClue,
+  catalog,
 }: {
   segments: Segment[];
   ruby: boolean;
   clues?: ReadonlySet<string>;
   addClue: Props['addClue'];
+  catalog?: ReadonlyMap<string, Clue>;
 }) {
   return (
     <span lang="ja">
@@ -45,7 +47,7 @@ function JapaneseText({
             </ruby>
           );
         }
-        if (segment.kind === 'clue') {
+        if (segment.kind === 'clue' && (!catalog || catalog.has(segment.base))) {
           return (
             <button
               className="clue-span"
@@ -147,6 +149,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
               ruby={showRuby}
               clues={clues}
               addClue={addClue}
+              catalog={evidence?.catalog}
             />
           </p>
         )}
@@ -186,6 +189,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
                 ruby={showRuby}
                 clues={clues}
                 addClue={addClue}
+                catalog={evidence?.catalog}
               />
             );
             const hasClue = choice.segments.some((segment) => segment.kind === 'clue');

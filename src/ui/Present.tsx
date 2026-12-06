@@ -32,7 +32,15 @@ export function Present({
         select={(id) => setSelected(id === selected ? undefined : id)}
         firstCard={firstCard}
       />
-      <button type="button" disabled={!selected} onClick={() => selected && submit(selected)}>
+      <button
+        type="button"
+        disabled={!selected || !owned.includes(selected) || !catalog.has(selected)}
+        onClick={() => {
+          if (!selected) return;
+          setSelected(undefined);
+          submit(selected);
+        }}
+      >
         {t('present')}
       </button>
     </section>

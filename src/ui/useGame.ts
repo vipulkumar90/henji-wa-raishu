@@ -18,7 +18,7 @@ import type { Beat, End } from '../engine/story';
 import sample from '../generated/sample.json';
 import sampleClues from '../../stories/sample.clues.json';
 
-const { clues: catalog } = loadClues(sampleClues);
+const { clues: catalog, errors: catalogErrors } = loadClues(sampleClues);
 type AppSave = Omit<Save['app'], 'clues' | 'board'>;
 type ActiveGame = {
   slot: Slot;
@@ -26,8 +26,19 @@ type ActiveGame = {
   board: BoardState;
   app: AppSave;
   checkpoint: string;
+  missingClues: Set<string>;
   current?: Beat | End;
 };
+
+function knownClue(id: string, missingClues: Set<string>) {
+  if (catalog.has(id)) return true;
+  missingClues.add(id);
+  return false;
+}
+
+function collectClue(game: ActiveGame, id: string) {
+  if (knownClue(id, game.missingClues)) game.board = grantClue(game.board, id);
+}
 
 // Replay the displayed beat with the inventory it originally read, even after a clue click.
 function readCheckpoint(checkpoint: string): { state: string; clues: string[] } {
@@ -47,7 +58,7 @@ function readCheckpoint(checkpoint: string): { state: string; clues: string[] } 
 }
 
 function applyTags(game: ActiveGame, tags: string[]) {
-  for (const id of tagValues(tags, 'clue')) game.board = grantClue(game.board, id);
+  for (const id of tagValues(tags, 'clue')) collectClue(game, id);
   const { yokai, notes } = game.app.casebook;
   game.app.casebook = {
     yokai: [...new Set([...yokai, ...tagValues(tags, 'yokai')])],
@@ -61,6 +72,7 @@ export function useGame(storage = browserStorage) {
   const [current, setCurrent] = useState<Beat | End | null>(null);
   const [board, setBoard] = useState<BoardState>({ owned: [], links: [] });
   const [error, setError] = useState<'loadError' | null>(null);
+  const [missingClues, setMissingClues] = useState<string[]>([]);
   const active = useRef<ActiveGame | null>(null);
 
   function updateSlot(slot: Slot, state: SlotState) {
@@ -75,6 +87,7 @@ export function useGame(storage = browserStorage) {
       app: { ...game.app, clues: game.board.owned, board: game.board.links },
     };
     setBoard(game.board);
+    setMissingClues([...game.missingClues]);
     writeSave(storage, game.slot, save);
     updateSlot(game.slot, { status: 'ok', save });
     setError(null);
@@ -85,9 +98,14 @@ export function useGame(storage = browserStorage) {
     const beat = game.engine.next();
     if (beat.kind === 'beat') {
       applyTags(game, beat.tags);
+      for (const line of [beat, ...beat.choices]) {
+        for (const segment of line.segments) {
+          if (segment.kind === 'clue') knownClue(segment.base, game.missingClues);
+        }
+      }
       if (beat.chapter) game.app.chapter = beat.chapter;
     }
-    for (const clue of restoredClues) game.board = grantClue(game.board, clue);
+    for (const clue of restoredClues) collectClue(game, clue);
     game.current = beat;
     setCurrent(beat);
     persist(game);
@@ -112,18 +130,27 @@ export function useGame(storage = browserStorage) {
     } = save?.app ?? {};
     try {
       const checkpoint = save && readCheckpoint(save.inkState);
+      const missingClues = new Set<string>();
       const engine = loadStory(sample, {
         present: (id) => game.board.owned.includes(id),
-        grantClue: (id) => {
-          game.board = grantClue(game.board, id);
-        },
+        grantClue: (id) => collectClue(game, id),
       });
       const game: ActiveGame = {
         slot,
         engine,
-        board: { owned: checkpoint ? checkpoint.clues : savedClues, links: board },
+        board: {
+          owned: (checkpoint ? checkpoint.clues : savedClues).filter((id) =>
+            knownClue(id, missingClues),
+          ),
+          links: board.filter(([a, b]) => {
+            const knownA = knownClue(a, missingClues);
+            const knownB = knownClue(b, missingClues);
+            return knownA && knownB;
+          }),
+        },
         app: { casebook, chapter },
         checkpoint: '',
+        missingClues,
       };
       if (checkpoint) engine.loadState(checkpoint.state);
       advance(game, savedClues);
@@ -151,7 +178,7 @@ export function useGame(storage = browserStorage) {
   function addClue(id: string) {
     const game = active.current;
     if (!game || game.board.owned.includes(id)) return;
-    game.board = grantClue(game.board, id);
+    collectClue(game, id);
     persist(game);
   }
 
@@ -205,6 +232,7 @@ export function useGame(storage = browserStorage) {
     setCurrent(null);
     setError(null);
     setBoard({ owned: [], links: [] });
+    setMissingClues([]);
   }
 
   return {
@@ -212,6 +240,8 @@ export function useGame(storage = browserStorage) {
     saves,
     current,
     error,
+    catalogErrors,
+    missingClues,
     temporaryStorage: storage.temporary,
     open,
     next,
