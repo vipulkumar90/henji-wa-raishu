@@ -12,7 +12,9 @@ const chapters = readdirSync(new URL('./vol1/', import.meta.url), { withFileType
 for (const name of ['sample.ink', ...chapters]) {
   const source = new URL(name, import.meta.url);
   const json = compileInk(readFileSync(source, 'utf8'), name);
-  const filepath = fileURLToPath(new URL(`../src/generated/${name.slice(0, -4)}.json`, import.meta.url));
+  const filepath = fileURLToPath(
+    new URL(`../src/generated/${name.slice(0, -4)}.json`, import.meta.url),
+  );
   mkdirSync(dirname(filepath), { recursive: true });
   const config = await resolveConfig(filepath);
   writeFileSync(filepath, await format(json, { ...config, filepath }));
