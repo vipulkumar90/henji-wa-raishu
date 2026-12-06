@@ -74,7 +74,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
   const [liveRegionReady, setLiveRegionReady] = useState(false);
   const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
-  const lastBg = useRef('cafe_day');
+  const [backdrop, setBackdrop] = useState('cafe_day');
   const primaryAction = useRef<HTMLButtonElement>(null);
   const firstEvidence = useRef<HTMLButtonElement>(null);
 
@@ -143,11 +143,11 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
   }
 
   const bgTag = tagValues(current.tags, 'bg').at(-1);
-  if (bgTag && backgrounds.has(bgTag)) lastBg.current = bgTag;
+  if (bgTag && backgrounds.has(bgTag) && bgTag !== backdrop) setBackdrop(bgTag);
   const portrait = speaker && portraits.has(speaker) ? speaker : null;
 
   return (
-    <div className="stage" style={{ backgroundImage: `url(/art/bg/${lastBg.current}.webp)` }}>
+    <div className="stage" style={{ backgroundImage: `url(/art/bg/${backdrop}.webp)` }}>
       {portrait && <img className="portrait" src={`/art/chars/${portrait}.webp`} alt="" />}
       <div className="dialogue">
         <h1 lang={speaker ? 'ja' : undefined}>{speaker ?? t('reader')}</h1>
