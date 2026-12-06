@@ -13,3 +13,4 @@ docs/style-frames/prompts/*.png
 .dev.vars*
 !.dev.vars.example
 !.env.example
+docs/art/sheets/*.png
