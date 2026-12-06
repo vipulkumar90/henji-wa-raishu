@@ -5,3 +5,4 @@ test-report.md
 node_modules/
 dist/
 .env*
+*.log
