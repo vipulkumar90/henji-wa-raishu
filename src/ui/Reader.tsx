@@ -66,6 +66,13 @@ function JapaneseText({
   );
 }
 
+const names: Record<string, string> = {
+  ito: '糸',
+  sumi: '澄',
+  naho: '奈保',
+  riku: '陸',
+  mame: 'まめ',
+};
 const portraits = new Set(['ito', 'sumi', 'naho', 'riku']);
 const backgrounds = new Set(['cafe_day', 'cafe_night', 'wakato_dusk', 'cg_wet_hand']);
 
@@ -150,7 +157,12 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
     <div className="stage" style={{ backgroundImage: `url(/art/bg/${backdrop}.webp)` }}>
       {portrait && <img className="portrait" src={`/art/chars/${portrait}.webp`} alt="" />}
       <div className="dialogue">
-        <h1 lang={speaker ? 'ja' : undefined}>{speaker ?? t('reader')}</h1>
+        <h1
+          lang={speaker ? 'ja' : undefined}
+          className={speaker === 'narrator' ? 'sr-only' : undefined}
+        >
+          {(speaker && names[speaker]) ?? speaker ?? t('reader')}
+        </h1>
         <div aria-live="polite" aria-atomic="true">
           {liveRegionReady && current.text && (
             <p>

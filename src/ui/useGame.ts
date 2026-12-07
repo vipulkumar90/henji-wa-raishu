@@ -16,9 +16,19 @@ import { browserStorage } from '../engine/storage';
 import { loadStory, tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import sample from '../generated/sample.json';
+import chapter1 from '../generated/vol1/ch01.json';
 import sampleClues from '../../stories/sample.clues.json';
+import chapter1Clues from '../../stories/vol1/ch01.clues.json';
 
-const { clues: catalog, errors: catalogErrors } = loadClues(sampleClues);
+// The shipped game plays Chapter 1. Tests use the small sample story; ?story=sample picks it in a browser.
+const useSample =
+  import.meta.env.MODE === 'test' ||
+  (typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).get('story') === 'sample');
+const storyJson = useSample ? sample : chapter1;
+const { clues: catalog, errors: catalogErrors } = loadClues(
+  useSample ? sampleClues : chapter1Clues,
+);
 type AppSave = Omit<Save['app'], 'clues' | 'board'>;
 type ActiveGame = {
   slot: Slot;
@@ -131,7 +141,7 @@ export function useGame(storage = browserStorage) {
     try {
       const checkpoint = save && readCheckpoint(save.inkState);
       const missingClues = new Set<string>();
-      const engine = loadStory(sample, {
+      const engine = loadStory(storyJson, {
         present: (id) => game.board.owned.includes(id),
         grantClue: (id) => collectClue(game, id),
       });
