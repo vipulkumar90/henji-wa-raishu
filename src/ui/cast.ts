@@ -10,6 +10,13 @@ export const speakers: Record<string, string> = {
   yae: '八重',
   towa: 'とわ',
   grandmother: '祖母',
+  sen: 'セン',
+  toki: 'トキ',
+  fusa: 'フサ',
+  aya: 'アヤ',
+  jin: 'ジン',
+  uta: 'ウタ',
+  maker: '工房の人',
 };
 
 /** The narrator has no display name. */

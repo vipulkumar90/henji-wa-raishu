@@ -1,0 +1,299 @@
+{
+ "out_dir": "docs/art/vol2",
+ "style": "STYLE: TV-anime clean noir: crisp near-black outline on characters, slightly thicker on the shadow side, flat colour fills, three-step cel shading with one deep blue-black shadow step, desaturated base palette with one saturated accent per scene and one warm practical light (lamp, projector beam, window), clean readable shapes, slightly stronger contrast, grounded real-person proportions, slightly asymmetrical natural faces. Backgrounds painted with soft clean edges and light paper grain, rain and wet reflections kept subtle, calm lower quarter. No glossy sheen, no glow or bloom.",
+ "avoid": "Avoid: any text, letters, kana, kanji, signage lettering or logos, glossy plastic skin, huge doll eyes, extra or fused fingers, bloom, watermark, copying any existing anime character or studio style. The painting fills the entire frame edge to edge: no borders, no panels, no text boxes, no speech or dialogue boxes, no blank bands, no frames.",
+ "templates": {
+  "bg": "16:9 background, no characters. LOCATION: {desc}. TIME: {time}. FOCAL AREA: {focal}.{extra} Correct perspective, lived-in details, any papers or boards left blank.\n{style}\n{avoid}",
+  "portrait": "Attach: model sheet of the character. Same character, same costume, same face as the sheet. Portrait, knee-up, 2:3 vertical, plain flat light-grey background, expression: {expr}, facing {angle}.\n{style}\nLight: moody interior light, one warm lamp from the side, cool blue shadow on the other side.\n{avoid}",
+  "cg": "16:9 key illustration. {desc}\n{style}\n{avoid}",
+  "sheet": "Character model sheet on a plain flat light-grey background: the same person shown three times side by side at full length: front view, three-quarter view, back view. CHARACTER: {desc}\n{style}\nLight: even soft light.\n{avoid}"
+ },
+ "items": [
+  {
+   "id": "sheet_sen",
+   "type": "sheet",
+   "desc": "Sen: a tired-warm man in his early forties, short thinning dark hair, broad build, a broad charcoal waistcoat over a rolled-sleeve white shirt, neat careful fingers that straighten envelope edges, a pen in the waistcoat pocket"
+  },
+  {
+   "id": "portrait_sen_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_sen.png"
+   ],
+   "expr": "neutral, polite and courteous",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_sen_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_sen.png"
+   ],
+   "expr": "serious, guarded",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_sen_embarrassed",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_sen.png"
+   ],
+   "expr": "embarrassed, apologetic, eyes lowered",
+   "angle": "slightly left"
+  },
+  {
+   "id": "sheet_toki",
+   "type": "sheet",
+   "desc": "Toki: a precise woman in her thirties, dark hair tied back with a plain cord, calm narrow face, a long flat left sleeve with a blade pocket sewn on the forearm, dark apron over a grey shirt, a thin craft knife in the pocket, paper dust on her cuff"
+  },
+  {
+   "id": "portrait_toki_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_toki.png"
+   ],
+   "expr": "neutral, focused",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_toki_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_toki.png"
+   ],
+   "expr": "serious, quiet, arms slightly folded",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_toki_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_toki.png"
+   ],
+   "expr": "small private smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "sheet_fusa",
+   "type": "sheet",
+   "desc": "Fusa: a composed woman in her fifties, silver-streaked hair pinned up, a half-moon shaped green visor on her forehead, a café apron over a dark blouse, a pencil resting across her open palm"
+  },
+  {
+   "id": "portrait_fusa_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_fusa.png"
+   ],
+   "expr": "neutral, courteous host",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_fusa_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_fusa.png"
+   ],
+   "expr": "gentle polite smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_fusa_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_fusa.png"
+   ],
+   "expr": "serious, exact, reading a term aloud",
+   "angle": "slightly left"
+  },
+  {
+   "id": "sheet_aya",
+   "type": "sheet",
+   "desc": "Aya: an expressive woman in her thirties, wavy shoulder-length brown hair, a mustard cardigan over a dark dress, a hooked-handle umbrella held high under one elbow, friendly sharp eyes"
+  },
+  {
+   "id": "portrait_aya_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_aya.png"
+   ],
+   "expr": "neutral, attentive",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_aya_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_aya.png"
+   ],
+   "expr": "warm smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_aya_surprised",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_aya.png"
+   ],
+   "expr": "surprised, relieved",
+   "angle": "slightly left"
+  },
+  {
+   "id": "sheet_jin",
+   "type": "sheet",
+   "desc": "Jin: a lean man in his thirties, slightly messy dark hair, round glasses, a long narrow olive raincoat worn open with one hand tucked inside the hem, a small shop-owner's lanyard card"
+  },
+  {
+   "id": "portrait_jin_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_jin.png"
+   ],
+   "expr": "neutral, measured",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_jin_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_jin.png"
+   ],
+   "expr": "serious, asking for a written receipt",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_jin_embarrassed",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_jin.png"
+   ],
+   "expr": "embarrassed, rubbing his neck",
+   "angle": "slightly left"
+  },
+  {
+   "id": "sheet_uta",
+   "type": "sheet",
+   "desc": "Uta: a brisk young woman in her early twenties, short ponytail, dark practical work clothes with sleeves cut above the elbow, a loop of black cable on each wrist, sneakers"
+  },
+  {
+   "id": "portrait_uta_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_uta.png"
+   ],
+   "expr": "neutral, brisk",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_uta_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_uta.png"
+   ],
+   "expr": "serious, defensive",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_uta_surprised",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_uta.png"
+   ],
+   "expr": "surprised, wide-eyed",
+   "angle": "slightly left"
+  },
+  {
+   "id": "sheet_maker",
+   "type": "sheet",
+   "desc": "The Osu workshop maker: a stout woman in her sixties, grey hair in a short bun, a wide square canvas bib apron over a brown sweater, a short pencil behind one ear, tape measure round her neck"
+  },
+  {
+   "id": "portrait_maker_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_maker.png"
+   ],
+   "expr": "neutral, practical",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_maker_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_maker.png"
+   ],
+   "expr": "friendly smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_maker_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol2/sheet_maker.png"
+   ],
+   "expr": "serious, reading a work order",
+   "angle": "slightly left"
+  },
+  {
+   "id": "bg_cafe_shadow_screen",
+   "type": "bg",
+   "desc": "The same small old-style Japanese kissaten (fictional) after closing, converted for a shadow-puppet evening: a white cloth screen stretched across the end of the wooden counter, a single projector lamp casting a bright rectangle of light, stools pushed back, the siphon coffee set in shadow",
+   "time": "night, rain on the window, the screen glowing warm white",
+   "focal": "the glowing cloth screen",
+   "extra": " IMPORTANT: this is the SAME room as the attached reference image (counter, stools, cupboard of cups, window), only converted and lit differently.",
+   "refs": [
+    "docs/art/ch1/bg_cafe_night.png"
+   ]
+  },
+  {
+   "id": "bg_hakata_supper_counter",
+   "type": "bg",
+   "desc": "A small open-front street-food stall (yatai) in Hakata at night: wooden counter with steaming bowls, hanging paper lanterns glowing amber, a few stools, a river reflecting lights beyond, blank unlettered curtain",
+   "time": "night, deep indigo sky, amber lantern light",
+   "focal": "the counter top with a cloth laid on it",
+   "extra": ""
+  },
+  {
+   "id": "bg_nagoya_frame_bench",
+   "type": "bg",
+   "desc": "A cluttered paper-and-frame workshop bench in Nagoya's Osu district: a wide wooden bench with a lamp, rolls of tracing paper, a steel ruler, stacked empty wooden picture frames of two different sizes, a high window with arcade lights",
+   "time": "late afternoon, one warm bench lamp",
+   "focal": "the bench under the lamp with two empty frames",
+   "extra": ""
+  },
+  {
+   "id": "cg_shadow_bow",
+   "type": "cg",
+   "desc": "A bright rectangle of projector light on a white cloth screen, inside it the black cut-paper silhouette of a small kappa with a hat, bowing, its crooked little finger bent. Dark room, no people visible, no text."
+  },
+  {
+   "id": "cg_shadow_crate",
+   "type": "cg",
+   "desc": "A wooden touring crate half-closed on a stone floor, two empty wooden picture frames lying face down inside, a folded blanket over the edge and a pair of knees in dark trousers crouching beside it. Moody single lamp. No faces, no text."
+  },
+  {
+   "id": "cg_shadow_supper",
+   "type": "cg",
+   "desc": "A folded banknote lying on a pale supper cloth beside a small stack of coins and a worn envelope, a bowl under a lid at the edge of the frame, the crease imprint of the note visible on the cloth. Warm lantern light. No people, no text."
+  },
+  {
+   "id": "cg_shadow_knock",
+   "type": "cg",
+   "desc": "Two hands on opposite sides of a closed wooden door, one raised to knock, the other flat against the wood, a thin line of warm light under the door. Dark corridor. Hands only, no faces, no text."
+  },
+  {
+   "id": "cg_shadow_aperture",
+   "type": "cg",
+   "desc": "An empty wooden picture frame laid flat across a pool of warm lamplight on a workshop bench, a pencil resting on its edge, a steel ruler beside it. No people, no text."
+  },
+  {
+   "id": "cg_shadow_payroll",
+   "type": "cg",
+   "desc": "A thin paper wage envelope rubbed shiny at both ends lying on a desk beside a closed ledger book and a pencil, cool grey window light from the side. No people, no text."
+  },
+  {
+   "id": "cg_shadow_program",
+   "type": "cg",
+   "desc": "A hand with black ink on the thumb pressing a freshly printed program sheet flat on a wooden counter, a pencil beside it, warm cafe lamp, one tiny paper kappa cutout standing on the counter. Hands only, no faces, no text."
+  }
+ ]
+}
