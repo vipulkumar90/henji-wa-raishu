@@ -2,6 +2,8 @@ import { expect, it, vi } from 'vitest';
 import { readSave } from '../engine/save';
 import { createSafeStorage } from '../engine/storage';
 import type { SafeStorage } from '../engine/storage';
+import sample from '../generated/sample.json';
+import sampleClues from '../../stories/sample.clues.json';
 import { useGame } from './useGame';
 
 const hooks = vi.hoisted(() => ({
@@ -30,11 +32,11 @@ vi.mock('react', () => ({
   },
 }));
 
-function mount(storage: SafeStorage) {
+function mount(storage: SafeStorage, list?: Parameters<typeof useGame>[1]) {
   hooks.cells = [];
   const renderHook = (hook: typeof useGame) => {
     hooks.cursor = 0;
-    return hook(storage);
+    return hook(storage, list);
   };
   return () => renderHook(useGame);
 }
@@ -165,4 +167,34 @@ it('refuses a save from another story without marking the slot corrupt', () => {
   expect(resume().error).toBe('loadError');
   expect(resume().saves[0].status).toBe('ok');
   expect(values.get('kd-save-1')).toBe(JSON.stringify(foreign));
+});
+
+it('moves to the next chapter at the end, keeping clues and saving the new chapter id', () => {
+  const storage = createSafeStorage(() => undefined);
+  const list = [
+    { id: 'ch01', json: sample as Record<string, unknown>, clues: sampleClues as unknown },
+    { id: 'ch02', json: sample as Record<string, unknown>, clues: sampleClues as unknown },
+  ];
+  const render = mount(storage, list);
+  render().open(1, 'new');
+  for (const id of render().catalog.keys()) render().addClue(id);
+  for (let step = 0; step < 300 && render().current?.kind !== 'end'; step++) {
+    const current = render().current;
+    if (current?.kind === 'beat' && current.contradiction) {
+      for (const id of render().board.owned) render().presentClue(id);
+      if (render().current === current) render().next(current.choices.at(-1)?.index);
+      continue;
+    }
+    render().next(current?.kind === 'beat' ? current.choices[0]?.index : undefined);
+  }
+  expect(render().current?.kind).toBe('end');
+  expect(render().hasNextChapter).toBe(true);
+  const owned = [...render().board.owned];
+
+  render().nextChapter();
+
+  expect(render().current?.kind).toBe('beat');
+  expect(render().board.owned).toEqual(owned);
+  const save = readSave(storage, 1);
+  expect(save.status === 'ok' && save.save.app.story).toBe('ch02');
 });

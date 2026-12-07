@@ -20,6 +20,7 @@ import sample from '../generated/sample.json';
 import sampleClues from '../../stories/sample.clues.json';
 
 type StoryJson = Record<string, unknown>;
+export type Chapter = { id: string; json: StoryJson; clues: unknown };
 const byName = <T>(files: Record<string, T>) =>
   Object.entries(files)
     .sort(([left], [right]) => left.localeCompare(right))
@@ -27,7 +28,7 @@ const byName = <T>(files: Record<string, T>) =>
 
 // The shipped game plays Vol.1 chapter by chapter; tests use the small sample story.
 const testMode = import.meta.env.MODE === 'test';
-const chapters = testMode
+const shipped = testMode
   ? [{ id: 'sample', json: sample as StoryJson, clues: sampleClues as unknown }]
   : (() => {
       const clueFiles = new Map(
@@ -47,7 +48,7 @@ const chapters = testMode
     })();
 const catalog = new Map<string, Clue>();
 const catalogErrors: string[] = [];
-for (const chapter of chapters) {
+for (const chapter of shipped) {
   const loaded = loadClues(chapter.clues);
   for (const [id, clue] of loaded.clues) catalog.set(id, clue);
   catalogErrors.push(...loaded.errors);
@@ -64,8 +65,8 @@ type ActiveGame = {
   current?: Beat | End;
 };
 
-function createEngine(game: ActiveGame, index: number) {
-  return loadStory(chapters[index].json, {
+function createEngine(game: ActiveGame, list: Chapter[], index: number) {
+  return loadStory(list[index].json, {
     present: (id) => game.board.owned.includes(id),
     grantClue: (id) => collectClue(game, id),
   });
@@ -107,7 +108,7 @@ function applyTags(game: ActiveGame, tags: string[]) {
   };
 }
 
-export function useGame(storage = browserStorage) {
+export function useGame(storage = browserStorage, chapters: Chapter[] = shipped) {
   const [settings, setSettings] = useState(() => readSettings(storage));
   const [saves, setSaves] = useState(() => slots.map((slot) => readSave(storage, slot)));
   const [current, setCurrent] = useState<Beat | End | null>(null);
@@ -203,7 +204,7 @@ export function useGame(storage = browserStorage) {
         checkpoint: '',
         missingClues,
       };
-      game.engine = createEngine(game, index);
+      game.engine = createEngine(game, chapters, index);
       if (checkpoint) game.engine.loadState(checkpoint.state);
       advance(game, savedClues);
       active.current = game;
@@ -232,7 +233,7 @@ export function useGame(storage = browserStorage) {
     if (!game || game.current?.kind !== 'end' || game.index + 1 >= chapters.length) return;
     const lead = game.engine.getVariable('lead') || game.app.lead;
     game.index += 1;
-    game.engine = createEngine(game, game.index);
+    game.engine = createEngine(game, chapters, game.index);
     if (lead) {
       game.engine.setVariable('lead', lead);
       game.app.lead = lead;
