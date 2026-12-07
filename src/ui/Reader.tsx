@@ -90,10 +90,6 @@ export function Reader({
   const firstEvidence = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    for (const id of backgrounds) new Image().src = `/art/bg/${id}.webp`;
-  }, []);
-
-  useEffect(() => {
     const announce = window.setTimeout(() => setLiveRegionReady(true), 0);
     return () => window.clearTimeout(announce);
   }, []);

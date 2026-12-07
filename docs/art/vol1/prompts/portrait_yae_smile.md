@@ -1,0 +1,4 @@
+Attach: model sheet of the character. Same character, same costume, same face as the sheet. Portrait, knee-up, 2:3 vertical, plain flat light-grey background, expression: smile, a small dry smile, facing slightly left.
+STYLE: gentle storybook anime on a hand-painted gouache base: clean thin dark-brown outline on characters, flat colour fills, two-step cel shading, warm pastel palette, paper grain, grounded real-person proportions, slightly asymmetrical natural faces. Backgrounds painted with soft edges, visible paper grain, calm lower quarter. No glossy sheen, no glow.
+Light: soft morning interior light.
+Avoid: any text, letters, kana, kanji, signage lettering or logos, glossy plastic skin, huge doll eyes, extra or fused fingers, bloom, watermark, copying any existing anime character or studio style. The painting fills the entire frame edge to edge: no borders, no panels, no text boxes, no speech or dialogue boxes, no blank bands, no frames.

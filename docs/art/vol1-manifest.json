@@ -1,0 +1,301 @@
+{
+ "out_dir": "docs/art/vol1",
+ "style": "STYLE: gentle storybook anime on a hand-painted gouache base: clean thin dark-brown outline on characters, flat colour fills, two-step cel shading, warm pastel palette, paper grain, grounded real-person proportions, slightly asymmetrical natural faces. Backgrounds painted with soft edges, visible paper grain, calm lower quarter. No glossy sheen, no glow.",
+ "avoid": "Avoid: any text, letters, kana, kanji, signage lettering or logos, glossy plastic skin, huge doll eyes, extra or fused fingers, bloom, watermark, copying any existing anime character or studio style. The painting fills the entire frame edge to edge: no borders, no panels, no text boxes, no speech or dialogue boxes, no blank bands, no frames.",
+ "templates": {
+  "bg": "16:9 background, no characters. LOCATION: {desc}. TIME: {time}. FOCAL AREA: {focal}.{extra} Correct perspective, lived-in details, any papers or boards left blank.\n{style}\n{avoid}",
+  "portrait": "Attach: model sheet of the character. Same character, same costume, same face as the sheet. Portrait, knee-up, 2:3 vertical, plain flat light-grey background, expression: {expr}, facing {angle}.\n{style}\nLight: soft morning interior light.\n{avoid}",
+  "cg": "16:9 key illustration. {desc}\n{style}\n{avoid}",
+  "sheet": "Character model sheet on a plain flat light-grey background: the same person shown three times side by side at full length: front view, three-quarter view, back view. CHARACTER: {desc}\n{style}\nLight: even soft light.\n{avoid}"
+ },
+ "items": [
+  {
+   "id": "sheet_ritsu",
+   "type": "sheet",
+   "desc": "Ritsu: a slim man in his early thirties, serious careful face, short neat dark hair under a peaked rain hood of dark green oilcloth pushed back, matching rain jacket over a grey shirt and a canvas apron, a pencil behind one ear, hurried posture, holds nothing"
+  },
+  {
+   "id": "portrait_ritsu_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_ritsu.png"
+   ],
+   "expr": "neutral, precise and careful",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_ritsu_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_ritsu.png"
+   ],
+   "expr": "serious, evasive glance aside",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_ritsu_embarrassed",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_ritsu.png"
+   ],
+   "expr": "embarrassed, hurried, rubbing the back of his neck",
+   "angle": "slightly left"
+  },
+  {
+   "id": "bg_kokura_market",
+   "type": "bg",
+   "desc": "A narrow covered riverside market lane in Kokura (Kitakyushu): wooden stalls, hanging lamps, crates of vegetables and dried fish, a river visible at the end, old tin roof, blank unlettered signs",
+   "time": "rainy morning",
+   "focal": "the lane receding toward the river",
+   "extra": ""
+  },
+  {
+   "id": "bg_kokura_counter",
+   "type": "bg",
+   "desc": "A small bean-and-tea pickup counter inside an old Kokura shop: wooden counter with two folded cloths laid out (one blue check, one plain cream), a brass till with a closed drawer, shelves of burlap coffee bags, a bell on the counter",
+   "time": "morning, soft window light",
+   "focal": "the empty counter top with the two cloths and the bell",
+   "extra": ""
+  },
+  {
+   "id": "cg_kokura_bags",
+   "type": "cg",
+   "desc": "Two identical cream burlap coffee bags lying side by side on two different folded cloths (one blue check, one plain cream) on a wooden counter, a small brass bell beside them, damp paper rings on the wood. No people, no text."
+  },
+  {
+   "id": "sheet_kayo",
+   "type": "sheet",
+   "desc": "Kayo: a warm woman in her forties, high knot of dark hair with a wooden pin, calm confident face, white chef's coat with rolled sleeves and a soft rose apron, a level cake server in one hand, flour on one cuff"
+  },
+  {
+   "id": "portrait_kayo_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_kayo.png"
+   ],
+   "expr": "neutral, calm and welcoming",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_kayo_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_kayo.png"
+   ],
+   "expr": "warm smile, pleased",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_kayo_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_kayo.png"
+   ],
+   "expr": "serious, concentrating on her work",
+   "angle": "slightly left"
+  },
+  {
+   "id": "bg_hakata_dessert",
+   "type": "bg",
+   "desc": "A borrowed small dessert kitchen and serving room in Hakata (Fukuoka): steel prep table with a runner's queue board left blank, a cabinet of clean cups and spoons, a repair box with a lid, a window with a view of a shrine's stone lantern",
+   "time": "afternoon",
+   "focal": "the prep table with the cabinet behind it",
+   "extra": ""
+  },
+  {
+   "id": "bg_hakata_shrine",
+   "type": "bg",
+   "desc": "The stone approach beside a Hakata shrine: a large stone lantern, a pine tree, an old wooden gate, a quiet street with a covered arcade beyond, no signs with lettering",
+   "time": "golden late afternoon",
+   "focal": "the lantern and gate",
+   "extra": ""
+  },
+  {
+   "id": "cg_hakata_spoons",
+   "type": "cg",
+   "desc": "A neat nest of silver spoons stacked inside each other on a pale linen cloth beside a slice of cake on a plate, and a small wooden repair box with its lid closed. Warm dessert-kitchen light. No people, no text."
+  },
+  {
+   "id": "sheet_yae",
+   "type": "sheet",
+   "desc": "Yae: a short compact woman in her fifties, grey-streaked short bob, strong calm face, long dark waistcoat over a white shirt, a ring of keys hanging at her knee, sensible shoes, arms folded"
+  },
+  {
+   "id": "portrait_yae_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_yae.png"
+   ],
+   "expr": "neutral, firm and complete",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_yae_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_yae.png"
+   ],
+   "expr": "serious, a flat refusal",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_yae_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_yae.png"
+   ],
+   "expr": "smile, a small dry smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "bg_osaka_table",
+   "type": "bg",
+   "desc": "A neat dispatch table inside a small old theatre in Osaka's Dotonbori district: wooden table with a runner's token, a cup tray and two pins on a blank corkboard map, a ringing call bell, posters left blank on the wall",
+   "time": "evening, warm theatre lamplight",
+   "focal": "the table top with the bell",
+   "extra": ""
+  },
+  {
+   "id": "bg_osaka_stage_door",
+   "type": "bg",
+   "desc": "A theatre stage door in a narrow Osaka alley: a heavy iron-latched side door slightly ajar, a bicycle against the wall, a lantern, wet cobbles, blank posters",
+   "time": "evening, after rain",
+   "focal": "the latch and half-open door",
+   "extra": ""
+  },
+  {
+   "id": "bg_osaka_dotonbori_night",
+   "type": "bg",
+   "desc": "A canal-side view of Osaka's Dotonbori at night: reflections in the water, crowds as soft silhouettes, glowing signboards painted as unreadable colour shapes with no lettering, a bridge",
+   "time": "night, light drizzle",
+   "focal": "the canal reflections",
+   "extra": ""
+  },
+  {
+   "id": "cg_osaka_latch",
+   "type": "cg",
+   "desc": "Close-up of a stage door latch held open by a paper cup lid slipped over a woman's little finger, her other hand holding a steaming paper cup. Warm backstage light. Hands only, no face, no text."
+  },
+  {
+   "id": "sheet_towa",
+   "type": "sheet",
+   "desc": "Towa: an energetic woman in her twenties, short windblown dark hair, bright tired eyes, a courier's reflective jacket over a sweatshirt, one trouser cuff clipped high with a metal clip, sturdy sneakers, a canvas courier bag across her chest"
+  },
+  {
+   "id": "portrait_towa_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_towa.png"
+   ],
+   "expr": "neutral, alert",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_towa_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_towa.png"
+   ],
+   "expr": "warm smile, relieved",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_towa_surprised",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_towa.png"
+   ],
+   "expr": "surprised, eyes wide",
+   "angle": "slightly left"
+  },
+  {
+   "id": "bg_nagoya_arcade",
+   "type": "bg",
+   "desc": "A long covered shopping arcade in Nagoya's Osu district: shopfronts of secondhand goods and snacks, hanging paper lanterns, tiled floor, a few soft shoppers in the distance, signs left as blank colour panels with no lettering",
+   "time": "bright afternoon",
+   "focal": "the long arcade perspective",
+   "extra": ""
+  },
+  {
+   "id": "bg_nagoya_greengrocer",
+   "type": "bg",
+   "desc": "A small greengrocer's stall at the edge of a Nagoya arcade: crates of cabbages and radishes, two covered baskets (one a bicycle basket with a cloth, one a woven market basket with an identical cloth), a bicycle leaning nearby",
+   "time": "late afternoon",
+   "focal": "the two covered baskets side by side",
+   "extra": ""
+  },
+  {
+   "id": "cg_nagoya_basket",
+   "type": "cg",
+   "desc": "A bicycle with a wire front basket at an arcade entrance, a long late-afternoon shadow of the bicycle on the paving, a small unwrapped white cup on the ground beside it with a cloth. No people, no text."
+  },
+  {
+   "id": "bg_tokyo_kappabashi",
+   "type": "bg",
+   "desc": "A street of kitchenware shops in Tokyo (Kappabashi): shop fronts with stacked pots, enamel pans, knives behind glass, plastic food-model displays of omelettes and noodles, an overcast sky, blank signs with no lettering",
+   "time": "overcast morning",
+   "focal": "the street receding with food-model windows",
+   "extra": ""
+  },
+  {
+   "id": "bg_tokyo_workbench",
+   "type": "bg",
+   "desc": "A tidy workbench in a Tokyo kitchenware workshop: a wooden bench with an empty serving tray, a saucer, a roll of kraft paper, glass jars of spoons, a high window with grey light",
+   "time": "overcast late morning",
+   "focal": "the empty tray on the bench",
+   "extra": ""
+  },
+  {
+   "id": "cg_tokyo_tray",
+   "type": "cg",
+   "desc": "An empty lacquer serving tray with one white saucer and one empty cup on a wooden bench, beside a sheet of paper with a neat line struck through in pencil (unreadable scribble, no real text). Soft grey light, no people."
+  },
+  {
+   "id": "sheet_grandmother",
+   "type": "sheet",
+   "desc": "Grandmother: an elderly Japanese woman in her seventies, small and kind, silver hair in a low bun, round reading glasses worn low on her nose, a soft grey cardigan over a blouse, a small glasses case in her pocket"
+  },
+  {
+   "id": "portrait_grandmother_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_grandmother.png"
+   ],
+   "expr": "neutral, reading over her glasses",
+   "angle": "front"
+  },
+  {
+   "id": "portrait_grandmother_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/vol1/sheet_grandmother.png"
+   ],
+   "expr": "warm smile",
+   "angle": "front"
+  },
+  {
+   "id": "bg_cafe_counter_guest",
+   "type": "bg",
+   "desc": "The small old-style Japanese kissaten (fictional) counter seen from a guest's seat height: wooden counter close in front, siphon coffee set, sugar bowl, cloth over the counter edge, stools beyond, window with harbour-town light. Same room as the attached reference.",
+   "time": "warm morning",
+   "focal": "the counter top in front of the seat",
+   "extra": " IMPORTANT: this is the SAME room as the attached reference image, seen from a guest's stool.",
+   "refs": [
+    "docs/art/ch1/bg_cafe_day.png"
+   ]
+  },
+  {
+   "id": "bg_harbour_wakamatsu",
+   "type": "bg",
+   "desc": "A quiet old harbour front in Wakamatsu (Kitakyushu): brick and timber historic warehouse buildings along the waterfront, moored small boats, a distant red bridge, calm water",
+   "time": "clear morning",
+   "focal": "the warehouse row along the water",
+   "extra": ""
+  },
+  {
+   "id": "cg_finale_cup",
+   "type": "cg",
+   "desc": "A chipped white coffee cup with a small chip on the rim, steam rising, on a saucer at a wooden breakfast counter, an older woman's hand around the handle and a cloth fallen beside it, a small silver spoon lying on the saucer, a tiny wet green webbed hand letting go of the spoon at the edge of the frame. Warm morning light. Hands only, no faces, no text."
+  }
+ ]
+}

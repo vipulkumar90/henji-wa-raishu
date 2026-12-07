@@ -68,7 +68,7 @@ VAR stamped = false
 上の紙をそっと取る。茶色の線はついたが、字はついていない。鉛筆で押した「あ」のへこみが指にわかる。 # speaker: narrator # expr: neutral # bg: cafe_day # en: The top sheet comes away with a brown line on it and no writing. Under a fingertip the dent from the pencil still makes the shape of an A.
 〖豆の控え〗を新しい紙ではさむ。折り目は閉じたまま。律が包みを持ち上げるまで、その手を下から支える。 # clue: 豆の控え # speaker: narrator # expr: neutral # bg: cafe_day # en: The folded bean carbon goes between clean sheets. The fold stays shut. A hand supports Ritsu's from below until he can lift the bundle away.
 あの控え、一枚。開かずに受け取りました。小倉で開く人が、同じ一枚だと確かめられるように、端のへこみも書きます。 # speaker: riku # expr: neutral # bg: cafe_day # en: One folded copy from lot A, received unopened. I'll record that little dent in the edge. Whoever opens it in Kokura should be able to tell it's the same sheet.
-陸が書いた時刻の横に、律が丸をつける。別の札は店に残す。〖豆の渡し先〗には「豆を店に渡す。受取人　奈保」。 # clue: 豆の渡し先 # speaker: narrator # expr: neutral # bg: cafe_day # en: Ritsu circles the time beside Riku's entry. A separate bean docket stays with the shop. Naho runs her finger down to her name, then files it.
+陸が書いた時刻の横に、律が丸をつける。別の札は店に残す。〖豆の渡し先〗には「豆を店に渡す。受取人　奈保」。 # clue: 豆の渡し先 # speaker: narrator # expr: neutral # bg: cafe_day # en: Ritsu circles the time beside Riku's entry. A separate bean docket is set aside. Naho runs her finger down to her name, then files it.
 この札は私の引き出し。あの控えは小倉。似た紙でも、帰る場所は別々よ。 # speaker: naho # expr: neutral # bg: cafe_day # en: This one goes in my drawer. The folded one goes to Kokura. Funny how two such similar pieces of paper can have quite different places to go home to.
 -> toast
 

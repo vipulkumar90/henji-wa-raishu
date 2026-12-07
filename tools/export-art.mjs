@@ -1,27 +1,23 @@
 // PNG art -> WebP in public/art. Portraits: flood-fill the flat grey backdrop from the border to alpha.
 import sharp from 'sharp';
-const SRC = 'docs/art/ch1/';
-const bgs = {
-  cafe_day: 'bg_cafe_day',
-  cafe_night: 'bg_cafe_night',
-  wakato_dusk: 'bg_wakato_dusk',
-  cg_wet_hand: 'cg_wet_hand',
-};
-for (const [id, f] of Object.entries(bgs))
-  await sharp(SRC + f + '.png')
-    .resize({ width: 1920 })
-    .webp({ quality: 82 })
-    .toFile(`public/art/bg/${id}.webp`);
 import { readdirSync } from 'node:fs';
-// Every docs/art/ch1/portrait_<character>_<expression>.png becomes public/art/chars/<character>_<expression>.webp
-const chars = Object.fromEntries(
-  readdirSync(SRC)
-    .map((f) => /^portrait_(\w+)\.png$/.exec(f))
-    .filter(Boolean)
-    .map((m) => [m[1], `portrait_${m[1]}`]),
-);
-for (const [id, f] of Object.entries(chars)) {
-  const { data, info } = await sharp(SRC + f + '.png')
+// Sources: docs/art/ch1 and docs/art/vol1. bg_<id>.png -> bg/<id>.webp, cg_<id>.png -> bg/cg_<id>.webp,
+// portrait_<character>_<expression>.png -> chars/<character>_<expression>.webp (grey backdrop cut out).
+const DIRS = ['docs/art/ch1/', 'docs/art/vol1/'];
+const chars = {};
+for (const dir of DIRS)
+  for (const f of readdirSync(dir)) {
+    const bg = /^(?:bg_(\w+)|(cg_\w+))\.png$/.exec(f);
+    if (bg)
+      await sharp(dir + f)
+        .resize({ width: 1920 })
+        .webp({ quality: 82 })
+        .toFile(`public/art/bg/${bg[1] ?? bg[2]}.webp`);
+    const portrait = /^portrait_([a-z]+_[a-z]+)\.png$/.exec(f);
+    if (portrait) chars[portrait[1]] = dir + f;
+  }
+for (const [id, file] of Object.entries(chars)) {
+  const { data, info } = await sharp(file)
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
