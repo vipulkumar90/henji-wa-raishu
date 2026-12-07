@@ -56,10 +56,13 @@ Keigo direction is correct: Sen uses humble 伺う and 頂戴 toward the custome
 
 Yes. Every row of the engine map (L173–181) uses sticky choices, one submission and a post-win `check_link`. Ch1 and Ch6 use `present` with `submitted_clue`, which already exist in src/engine/story.ts (Vol 1 tests ch01–07). The tags at L169 match Vol 1. 紙月出荷票 is granted on both Ch2 and Ch6 intake, so standalone replay is safe.
 
-## Must-fix (apply while scripting)
+## Must-fix (fix while scripting, non-blocking)
+
+This would have blocked in round 1, because it lets a player solve a chapter without its feature. It is a one-token change with no effect on design or plot, so under this round's rule it does not force a V4.
 
 1. **Ch5 二点 is killed by the Ch2 counter rule (L110, L112, L220).**
-   - **Problem.** Ch2 teaches, and grades on, 「薄い紙は紙の枚数で、完成品は商品の点数で記録する」, and the maker's dispatch obeys it. L112 claims 「二点 counts commissioned items of either kind」, but a player who learned Ch2 knows that two paper copies would be 二枚. So 二点 alone rules out rows 2+4 before 開口部 is read. This is exactly the v2 cross-chapter failure again.
+   - **Problem.** Ch2 teaches, and grades on, 「薄い紙は紙の枚数で、完成品は商品の点数で記録する」, and the maker's dispatch obeys it. L112 claims 「二点 counts commissioned items of either kind」.
+   - **Why the rule settles it.** Point 点 can count artworks, but the same maker's dispatch counted K-06 itself, a finished cut-paper figure, as 一枚. So a player who learned Ch2 knows that two paper copies from this maker would be 二枚. 二点 therefore rules out rows 2+4 before 開口部 is read. This is exactly the v2 cross-chapter failure again.
    - **Fix.** Make the order quantity counter-neutral: 「見本と同じ大きさの開口部がある額／数量 2」 (form style), or blank 二点 together with the noun phrase. Update L110, L112 ("数量 2 counts…") and the test string at L220.
 
 ## Nice-to-have

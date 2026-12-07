@@ -26,3 +26,8 @@ You write ONE chapter of Volume 2 (影だけ売約済み / The Shadow Is Sold) a
 - Shell: `</dev/null` on git/npm/npx; never a bare `cat`. Do not commit or push. Do not edit the engine, UI, other chapters, or `art.ts`/`cast.ts` (the maintainer does); you may append to `casebook.ts`.
 - Verify: `npm run ink`, `npx vitest run src/engine`, `npm run lint`, `npx tsc -b`, `npx prettier --write stories src`. All green except the expected art-id/speaker registration failures; list them.
 - Report (<=15 lines): lines/chars, stitches, clue ids, the verb mechanic and its unique solution, deviations from the bible and why, UNVERIFIED items refused.
+
+## Panel notes to apply while scripting (round-2 votes: READY, 19/20 each)
+- Ch5: do not print the order line as 「…額　二点」: Ch2 teaches that this maker counts paper in 枚, so 二点 rules out the paper-copy rows before 開口部 is read. Use 「見本と同じ大きさの開口部がある額／数量 2」 (or blank 二点 together with the noun phrase) and grade rows 1+3 exactly.
+- Ch1 stock key must not say K-06 is a single sheet (Ch2 owns that discovery). Add ruby to 再生. Ch6 has four surviving combinations under the mask, not two: make the text consistent with that.
+- Vol.1 clue ids are taken (grep `stories/vol1/*.clues.json`); use the bible's `紙月出荷票` for the Paper Moon dispatch slip.
