@@ -113,6 +113,10 @@ export function useGame(storage = browserStorage, chapters: Chapter[] = shipped)
   const [saves, setSaves] = useState(() => slots.map((slot) => readSave(storage, slot)));
   const [current, setCurrent] = useState<Beat | End | null>(null);
   const [chapterIndex, setChapterIndex] = useState(0);
+  const [casebook, setCasebook] = useState<{ yokai: string[]; notes: string[] }>({
+    yokai: [],
+    notes: [],
+  });
   const [board, setBoard] = useState<BoardState>({ owned: [], links: [] });
   const [error, setError] = useState<'loadError' | null>(null);
   const [missingClues, setMissingClues] = useState<string[]>([]);
@@ -130,6 +134,7 @@ export function useGame(storage = browserStorage, chapters: Chapter[] = shipped)
       app: { ...game.app, clues: game.board.owned, board: game.board.links },
     };
     setBoard(game.board);
+    setCasebook(game.app.casebook);
     setMissingClues([...game.missingClues]);
     writeSave(storage, game.slot, save);
     updateSlot(game.slot, { status: 'ok', save });
@@ -299,6 +304,7 @@ export function useGame(storage = browserStorage, chapters: Chapter[] = shipped)
     setCurrent(null);
     setError(null);
     setBoard({ owned: [], links: [] });
+    setCasebook({ yokai: [], notes: [] });
     setMissingClues([]);
   }
 
@@ -317,6 +323,8 @@ export function useGame(storage = browserStorage, chapters: Chapter[] = shipped)
     changeDifficulty,
     back,
     nextChapter,
+    chapter: chapterIndex,
+    casebook,
     hasNextChapter: current?.kind === 'end' && chapterIndex + 1 < chapters.length,
     clues: new Set(board.owned),
     catalog,

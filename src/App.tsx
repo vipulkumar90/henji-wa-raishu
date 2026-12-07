@@ -5,6 +5,8 @@ import { slots } from './engine/save';
 import type { Slot } from './engine/save';
 import { setLanguage } from './i18n';
 import { Board } from './ui/Board';
+import { Journal } from './ui/Journal';
+import { Route } from './ui/Route';
 import { Reader } from './ui/Reader';
 import { useGame } from './ui/useGame';
 
@@ -109,6 +111,7 @@ export default function App() {
         </div>
         {boardOpen && (
           <div className="board-wrap">
+            <Route chapter={game.chapter} />
             <Board
               state={game.board}
               catalog={game.catalog}
@@ -116,6 +119,7 @@ export default function App() {
               tryLink={game.linkClues}
               removeLink={game.unlinkClues}
             />
+            <Journal earned={game.casebook} difficulty={game.settings.difficulty} />
           </div>
         )}
       </main>

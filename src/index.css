@@ -349,3 +349,63 @@ rt {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.casebook ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+.casebook .card {
+  padding: 1rem 1.1rem;
+  background: var(--ink-2);
+  border-left: 2px solid var(--bridge);
+}
+.casebook .card h3 {
+  font-family: var(--serif);
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+.casebook .card p {
+  margin: 0 0 0.4rem;
+}
+.casebook .card p[lang='en'] {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.route ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+}
+.route li {
+  display: grid;
+  padding: 0.35rem 0.8rem 0.35rem 0;
+  color: var(--muted);
+}
+.route li + li::before {
+  content: '';
+}
+.route li[data-state='done'] {
+  color: var(--paper);
+}
+.route li[aria-current='step'] {
+  color: var(--paper);
+  border-bottom: 2px solid var(--bridge);
+}
+.route li span[lang='en'] {
+  font-size: 0.85rem;
+}
+.board-wrap .route {
+  margin-bottom: 2rem;
+}
+.board-wrap .route h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
