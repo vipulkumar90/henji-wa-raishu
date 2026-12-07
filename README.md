@@ -1,6 +1,6 @@
 # 返事は来週 / Reply Next Week
 
-A mystery visual novel that teaches Japanese. Three cases set around Hibikino and Wakamatsu in Kitakyushu, with trips to Kokura, Hakata, Osaka, Nagoya and Tokyo. Every deduction depends on reading a real Japanese clue: a particle, a receipt, a dialect ending.
+A mystery visual novel that teaches Japanese. Three planned cases set around Hibikino and Wakamatsu in Kitakyushu, with trips to Kokura, Hakata, Osaka, Nagoya and Tokyo. Every deduction depends on reading a real Japanese clue: a particle, a receipt, a dialect ending.
 
 ![The reader in Chapter 6: a Tokyo workshop, dialogue with furigana and English](docs/img/reader.png)
 
@@ -10,7 +10,7 @@ A mystery visual novel that teaches Japanese. Three cases set around Hibikino an
 - Three volumes, each with its own tone and anime art style: a cozy kappa mystery, a backstage fraud noir, and a hushed case about a recording that seems to answer back.
 - Fixed hand-written dialogue (written in Ink). No AI runs in the game.
 - A difficulty slider from English with furigana to Japanese only. Clue text always stays Japanese.
-- Evidence board, contradiction scenes, travel map and a yokai casebook.
+- Evidence board and contradiction scenes (travel map and a fuller yokai casebook are still to come).
 - Aimed at JLPT N3. Text-to-speech uses your browser's Japanese voice.
 
 ## Run locally
