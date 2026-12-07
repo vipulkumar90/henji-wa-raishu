@@ -7,7 +7,7 @@ import type { Segment } from '../engine/markup';
 import { tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import { findJapaneseVoice, speakableText } from '../engine/tts';
-import { portraitFor } from './art';
+import { backgroundIds, portraitFor } from './art';
 import { Present } from './Present';
 
 type Props = {
@@ -74,7 +74,7 @@ const names: Record<string, string> = {
   riku: '陸',
   mame: 'まめ',
 };
-const backgrounds = new Set(['cafe_day', 'cafe_night', 'wakato_dusk', 'cg_wet_hand']);
+const backgrounds = new Set<string>(backgroundIds);
 
 export function Reader({ current, difficulty, clues, addClue, next, back, evidence }: Props) {
   const { t } = useTranslation();

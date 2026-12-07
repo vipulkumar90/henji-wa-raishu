@@ -15,6 +15,8 @@ export const portraitFiles = [
   'sumi_smile',
 ] as const;
 
+export const backgroundIds = ['cafe_day', 'cafe_night', 'wakato_dusk', 'cg_wet_hand'] as const;
+
 const available = new Set<string>(portraitFiles);
 
 /** File id for a speaker and expression; falls back to neutral, then to the speaker's first file, else null. */

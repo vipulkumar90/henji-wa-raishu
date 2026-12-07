@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { portraitFiles, portraitFor } from './art';
+import ink from '../../stories/vol1/ch01.ink?raw';
+import { backgroundIds, portraitFiles, portraitFor } from './art';
 
 it('lists exactly the portraits shipped in public/art/chars', () => {
   const files = Object.keys(import.meta.glob('../../public/art/chars/*.webp')).map((path) =>
@@ -13,4 +14,12 @@ it('falls back from a missing expression to neutral, and to nothing for unknown 
   expect(portraitFor('riku', 'surprised')).toBe('riku_surprised');
   expect(portraitFor('narrator', 'neutral')).toBeNull();
   expect(portraitFor(undefined, undefined)).toBeNull();
+});
+
+it('ships every background and every # bg tag in Chapter 1 names one', () => {
+  const files = Object.keys(import.meta.glob('../../public/art/bg/*.webp')).map((path) =>
+    path.replace(/^.*\//, '').replace(/\.webp$/, ''),
+  );
+  expect([...backgroundIds].sort()).toEqual(files.sort());
+  for (const [, id] of ink.matchAll(/# bg: *(\w+)/g)) expect(backgroundIds).toContain(id);
 });

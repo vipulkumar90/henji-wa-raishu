@@ -4,7 +4,7 @@
   --ink-2: #1e212c;
   --paper: #ece8df;
   --muted: #a9a79f;
-  --bridge: #e0573b;
+  --bridge: #e96a4f;
   --hair: color-mix(in srgb, var(--paper) 16%, transparent);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --serif: 'Shippori Mincho', 'Yu Mincho', 'Noto Serif JP', serif;
@@ -305,7 +305,7 @@ rt {
   background: color-mix(in srgb, var(--ink) 90%, transparent);
 }
 .dialogue {
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 4.5rem);
   overflow-y: auto;
 }
 
