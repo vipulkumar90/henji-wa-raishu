@@ -8,6 +8,7 @@ import { tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import { findJapaneseVoice, speakableText } from '../engine/tts';
 import { backgroundIds, portraitFor } from './art';
+import { speakers as names } from './cast';
 import { Present } from './Present';
 
 type Props = {
@@ -68,13 +69,6 @@ function JapaneseText({
   );
 }
 
-const names: Record<string, string> = {
-  ito: '糸',
-  sumi: '澄',
-  naho: '奈保',
-  riku: '陸',
-  mame: 'まめ',
-};
 const backgrounds = new Set<string>(backgroundIds);
 
 export function Reader({
