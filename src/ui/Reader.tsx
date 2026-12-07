@@ -86,6 +86,10 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
   const firstEvidence = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    for (const id of backgrounds) new Image().src = `/art/bg/${id}.webp`;
+  }, []);
+
+  useEffect(() => {
     const announce = window.setTimeout(() => setLiveRegionReady(true), 0);
     return () => window.clearTimeout(announce);
   }, []);
@@ -158,10 +162,10 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
       {portrait && <img className="portrait" src={`/art/chars/${portrait}.webp`} alt="" />}
       <div className="dialogue">
         <h1
-          lang={speaker ? 'ja' : undefined}
-          className={speaker === 'narrator' ? 'sr-only' : undefined}
+          lang={speaker && speaker in names ? 'ja' : undefined}
+          className={speaker && !(speaker in names) ? 'sr-only' : undefined}
         >
-          {(speaker && names[speaker]) ?? speaker ?? t('reader')}
+          {(speaker && names[speaker]) ?? t('reader')}
         </h1>
         <div aria-live="polite" aria-atomic="true">
           {liveRegionReady && current.text && (

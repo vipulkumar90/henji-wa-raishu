@@ -29,6 +29,7 @@ const storyJson = useSample ? sample : chapter1;
 const { clues: catalog, errors: catalogErrors } = loadClues(
   useSample ? sampleClues : chapter1Clues,
 );
+const storyId = useSample ? 'sample' : 'ch01';
 type AppSave = Omit<Save['app'], 'clues' | 'board'>;
 type ActiveGame = {
   slot: Slot;
@@ -132,6 +133,11 @@ export function useGame(storage = browserStorage) {
       }
     }
     const save = action === 'continue' && entry.status === 'ok' ? entry.save : null;
+    // A save from another story cannot be replayed here; refuse without marking it corrupt.
+    if (save && (save.app.story ?? 'sample') !== storyId) {
+      setError('loadError');
+      return 'loadError';
+    }
     const {
       clues: savedClues = [],
       board = [],
@@ -158,7 +164,7 @@ export function useGame(storage = browserStorage) {
             return knownA && knownB;
           }),
         },
-        app: { casebook, chapter },
+        app: { casebook, chapter, story: storyId },
         checkpoint: '',
         missingClues,
       };

@@ -1,0 +1,93 @@
+{
+ "out_dir": "docs/art/ch1",
+ "style": "STYLE: gentle storybook anime on a hand-painted gouache base: clean thin dark-brown outline on characters, flat colour fills, two-step cel shading, warm pastel palette, paper grain, grounded real-person proportions, slightly asymmetrical natural faces. Backgrounds painted with soft edges, visible paper grain, calm lower quarter. No glossy sheen, no glow.",
+ "avoid": "Avoid: any text, letters, kana, kanji, signage lettering or logos, glossy plastic skin, huge doll eyes, extra or fused fingers, bloom, watermark, copying any existing anime character or studio style. Keep a calm uncluttered lower quarter for a dialogue box.",
+ "templates": {
+  "bg": "16:9 background, no characters. LOCATION: {desc}. TIME: {time}. FOCAL AREA: {focal}. Correct perspective, lived-in details, any papers or boards left blank.\n{style}\n{avoid}",
+  "portrait": "Attach: model sheet of the character. Same character, same costume, same face as the sheet. Portrait, knee-up, 2:3 vertical, plain flat light-grey background, expression: {expr}, facing {angle}.\n{style}\nLight: soft morning interior light.\n{avoid}",
+  "cg": "16:9 key illustration. {desc}\n{style}\n{avoid}"
+ },
+ "items": [
+  {
+   "id": "portrait_ito_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/ito.png"
+   ],
+   "expr": "warm gentle smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_ito_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/ito.png"
+   ],
+   "expr": "serious, focused",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_naho_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/naho.png"
+   ],
+   "expr": "neutral, attentive",
+   "angle": "front"
+  },
+  {
+   "id": "portrait_riku_embarrassed",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/riku.png"
+   ],
+   "expr": "embarrassed, looking slightly away, faint blush",
+   "angle": "slightly right"
+  },
+  {
+   "id": "portrait_riku_serious",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/riku.png"
+   ],
+   "expr": "serious, focused",
+   "angle": "slightly right"
+  },
+  {
+   "id": "portrait_riku_surprised",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/riku.png"
+   ],
+   "expr": "surprised, eyes wide, brows raised",
+   "angle": "slightly right"
+  },
+  {
+   "id": "portrait_sumi_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/sumi.png"
+   ],
+   "expr": "neutral, attentive",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_sumi_smile",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/sumi.png"
+   ],
+   "expr": "warm gentle smile",
+   "angle": "slightly left"
+  },
+  {
+   "id": "portrait_mame_neutral",
+   "type": "portrait",
+   "refs": [
+    "docs/art/sheets/mame.png"
+   ],
+   "expr": "alert and curious (small silent kappa, not a human)",
+   "angle": "front"
+  }
+ ]
+}

@@ -146,3 +146,23 @@ it('clears a load error when backing out', () => {
 
   expect(resume().error).toBeNull();
 });
+
+it('refuses a save from another story without marking the slot corrupt', () => {
+  const values = new Map<string, string>();
+  const storage = createSafeStorage(() => ({
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  }));
+  const render = mount(storage);
+  render().open(1, 'new');
+  const foreign = JSON.parse(values.get('kd-save-1')!);
+  foreign.app.story = 'ch01';
+  values.set('kd-save-1', JSON.stringify(foreign));
+
+  const resume = mount(storage);
+  expect(resume().open(1, 'continue')).toBe('loadError');
+  expect(resume().error).toBe('loadError');
+  expect(resume().saves[0].status).toBe('ok');
+  expect(values.get('kd-save-1')).toBe(JSON.stringify(foreign));
+});
