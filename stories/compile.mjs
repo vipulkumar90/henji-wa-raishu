@@ -4,10 +4,16 @@ import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { compileInk } from './compile-ink.mjs';
 
-const chapters = readdirSync(new URL('./vol1/', import.meta.url), { withFileTypes: true })
-  .filter((entry) => entry.isFile() && entry.name.endsWith('.ink'))
-  .map((entry) => `vol1/${entry.name}`)
+const volumes = readdirSync(new URL('./', import.meta.url), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && /^vol\d+$/.test(entry.name))
+  .map((entry) => entry.name)
   .sort();
+const chapters = volumes.flatMap((volume) =>
+  readdirSync(new URL(`./${volume}/`, import.meta.url), { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.ink'))
+    .map((entry) => `${volume}/${entry.name}`)
+    .sort(),
+);
 
 for (const name of ['sample.ink', ...chapters]) {
   const source = new URL(name, import.meta.url);

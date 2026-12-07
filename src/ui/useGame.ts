@@ -16,6 +16,7 @@ import type { Save, Slot, SlotState } from '../engine/save';
 import { browserStorage } from '../engine/storage';
 import { loadStory, tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
+import { chapterId, volumeOf } from '../engine/chapterId';
 import sample from '../generated/sample.json';
 import sampleClues from '../../stories/sample.clues.json';
 
@@ -24,7 +25,7 @@ export type Chapter = { id: string; json: StoryJson; clues: unknown };
 const byName = <T>(files: Record<string, T>) =>
   Object.entries(files)
     .sort(([left], [right]) => left.localeCompare(right))
-    .map(([path, value]) => ({ id: /(ch\d+)/.exec(path)?.[1] ?? path, value }));
+    .map(([path, value]) => ({ id: chapterId(path), value }));
 
 // The shipped game plays Vol.1 chapter by chapter; tests use the small sample story.
 const testMode = import.meta.env.MODE === 'test';
@@ -33,14 +34,14 @@ const shipped = testMode
   : (() => {
       const clueFiles = new Map(
         byName(
-          import.meta.glob<unknown>('../../stories/vol1/*.clues.json', {
+          import.meta.glob<unknown>('../../stories/vol*/*.clues.json', {
             eager: true,
             import: 'default',
           }),
         ).map(({ id, value }) => [id, value]),
       );
       return byName(
-        import.meta.glob<StoryJson>('../generated/vol1/ch*.json', {
+        import.meta.glob<StoryJson>('../generated/vol*/ch*.json', {
           eager: true,
           import: 'default',
         }),
@@ -236,13 +237,14 @@ export function useGame(storage = browserStorage, chapters: Chapter[] = shipped)
   function nextChapter() {
     const game = active.current;
     if (!game || game.current?.kind !== 'end' || game.index + 1 >= chapters.length) return;
-    const lead = game.engine.getVariable('lead') || game.app.lead;
+    const sameVolume = volumeOf(chapters[game.index].id) === volumeOf(chapters[game.index + 1].id);
+    const lead = sameVolume ? game.engine.getVariable('lead') || game.app.lead : undefined;
     game.index += 1;
     game.engine = createEngine(game, chapters, game.index);
     if (lead) {
       game.engine.setVariable('lead', lead);
       game.app.lead = lead;
-    }
+    } else delete game.app.lead;
     game.app.story = chapters[game.index].id;
     advance(game);
   }

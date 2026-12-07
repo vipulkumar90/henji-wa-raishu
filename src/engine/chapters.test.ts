@@ -3,24 +3,25 @@ import { compileInk } from '../../stories/compile-ink.mjs';
 import { backgroundIds, portraitFiles, portraitFor } from '../ui/art';
 import { expressions, narrator, speakers } from '../ui/cast';
 import { noteIds, yokaiIds } from '../ui/casebook';
+import { chapterId } from './chapterId';
 import { loadClues } from './clues';
 import { tagValues } from './story';
 import { declaredNames, walkChapter } from './walk';
 
-const sources = import.meta.glob<string>('../../stories/vol1/ch*.ink', {
+const sources = import.meta.glob<string>('../../stories/vol*/ch*.ink', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
-const catalogs = import.meta.glob<unknown>('../../stories/vol1/ch*.clues.json', {
+const catalogs = import.meta.glob<unknown>('../../stories/vol*/ch*.clues.json', {
   import: 'default',
   eager: true,
 });
 const metas = import.meta.glob<{ decisive?: string[]; silent?: string[] }>(
-  '../../stories/vol1/ch*.meta.json',
+  '../../stories/vol*/ch*.meta.json',
   { import: 'default', eager: true },
 );
-const generated = import.meta.glob<unknown>('../generated/vol1/ch*.json', {
+const generated = import.meta.glob<unknown>('../generated/vol*/ch*.json', {
   import: 'default',
   eager: true,
 });
@@ -34,28 +35,34 @@ const notes = new Set<string>(noteIds);
 const portraits = new Set<string>(portraitFiles);
 
 const chapters = Object.entries(sources)
-  .map(([path, source]) => ({ id: /(ch\d+)\.ink$/.exec(path)![1], source }))
+  .map(([path, source]) => ({ id: chapterId(path), path, source }))
   .sort((a, b) => a.id.localeCompare(b.id));
 
-const find = <T>(table: Record<string, T>, id: string, suffix: string) =>
-  Object.entries(table).find(([path]) => path.endsWith(`/${id}${suffix}`))?.[1];
+const find = <T>(table: Record<string, T>, path: string, suffix: string) =>
+  table[path.replace(/\.ink$/, suffix)];
 
 it('finds the chapter sources', () => {
   expect(chapters.length).toBeGreaterThan(0);
 });
 
-describe.each(chapters)('$id', ({ id, source }) => {
-  const json = compileInk(source, `vol1/${id}.ink`);
-  const catalog = loadClues(find(catalogs, id, '.clues.json'));
-  const meta = find(metas, id, '.meta.json');
+describe.each(chapters)('$id', ({ id, path, source }) => {
+  const json = compileInk(source, path.replace(/^.*stories\//, ''));
+  const catalog = loadClues(find(catalogs, path, '.clues.json'));
+  const meta = find(metas, path, '.meta.json');
   const walk = walkChapter({ json, source });
   const contentLines = walk.lines.filter((line) => line.text);
   const everyTag = [...contentLines, ...walk.choiceTags].flatMap((entry) => entry.tags);
   const where = (text: string) => `"${text}"`;
 
   it('matches the generated JSON', () => {
-    const file = find(generated, id, '.json');
-    expect(file, `src/generated/vol1/${id}.json (run npm run ink)`).toBeDefined();
+    const file =
+      generated[
+        path
+          .replace('stories/', 'src/generated/')
+          .replace(/^(\.\.\/\.\.\/)src\/generated\//, '../generated/')
+          .replace(/\.ink$/, '.json')
+      ];
+    expect(file, `${id} generated json (run npm run ink)`).toBeDefined();
     expect(JSON.stringify(file)).toBe(JSON.stringify(JSON.parse(json)));
   });
 

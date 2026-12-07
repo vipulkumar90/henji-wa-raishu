@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest';
-import ink from '../../stories/vol1/ch01.ink?raw';
 import { backgroundIds, portraitFiles, portraitFor } from './art';
 
 it('lists exactly the portraits shipped in public/art/chars', () => {
@@ -16,10 +15,17 @@ it('falls back from a missing expression to neutral, and to nothing for unknown 
   expect(portraitFor(undefined, undefined)).toBeNull();
 });
 
-it('ships every background and every # bg tag in Chapter 1 names one', () => {
+const inks = import.meta.glob<string>('../../stories/vol*/ch*.ink', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+it('ships every background and every # bg tag in every chapter names one', () => {
   const files = Object.keys(import.meta.glob('../../public/art/bg/*.webp')).map((path) =>
     path.replace(/^.*\//, '').replace(/\.webp$/, ''),
   );
   expect([...backgroundIds].sort()).toEqual(files.sort());
-  for (const [, id] of ink.matchAll(/# bg: *(\w+)/g)) expect(backgroundIds).toContain(id);
+  for (const ink of Object.values(inks))
+    for (const [, id] of ink.matchAll(/# bg: *(\w+)/g)) expect(backgroundIds).toContain(id);
 });
