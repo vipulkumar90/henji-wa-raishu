@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { grantClue, removeLink, tryLink } from '../engine/board';
 import type { BoardState, LinkResult } from '../engine/board';
 import { loadClues } from '../engine/clues';
+import type { Clue } from '../engine/clues';
 import { isDifficulty } from '../engine/difficulty';
 import {
   deleteSave,
@@ -16,23 +17,45 @@ import { browserStorage } from '../engine/storage';
 import { loadStory, tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import sample from '../generated/sample.json';
-import chapter1 from '../generated/vol1/ch01.json';
 import sampleClues from '../../stories/sample.clues.json';
-import chapter1Clues from '../../stories/vol1/ch01.clues.json';
 
-// The shipped game plays Chapter 1. Tests use the small sample story; ?story=sample picks it in a browser.
-const useSample =
-  import.meta.env.MODE === 'test' ||
-  (typeof location !== 'undefined' &&
-    new URLSearchParams(location.search).get('story') === 'sample');
-const storyJson = useSample ? sample : chapter1;
-const { clues: catalog, errors: catalogErrors } = loadClues(
-  useSample ? sampleClues : chapter1Clues,
-);
-const storyId = useSample ? 'sample' : 'ch01';
+type StoryJson = Record<string, unknown>;
+const byName = <T>(files: Record<string, T>) =>
+  Object.entries(files)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([path, value]) => ({ id: /(ch\d+)/.exec(path)?.[1] ?? path, value }));
+
+// The shipped game plays Vol.1 chapter by chapter; tests use the small sample story.
+const testMode = import.meta.env.MODE === 'test';
+const chapters = testMode
+  ? [{ id: 'sample', json: sample as StoryJson, clues: sampleClues as unknown }]
+  : (() => {
+      const clueFiles = new Map(
+        byName(
+          import.meta.glob<unknown>('../../stories/vol1/*.clues.json', {
+            eager: true,
+            import: 'default',
+          }),
+        ).map(({ id, value }) => [id, value]),
+      );
+      return byName(
+        import.meta.glob<StoryJson>('../generated/vol1/ch*.json', {
+          eager: true,
+          import: 'default',
+        }),
+      ).map(({ id, value }) => ({ id, json: value, clues: clueFiles.get(id) ?? [] }));
+    })();
+const catalog = new Map<string, Clue>();
+const catalogErrors: string[] = [];
+for (const chapter of chapters) {
+  const loaded = loadClues(chapter.clues);
+  for (const [id, clue] of loaded.clues) catalog.set(id, clue);
+  catalogErrors.push(...loaded.errors);
+}
 type AppSave = Omit<Save['app'], 'clues' | 'board'>;
 type ActiveGame = {
   slot: Slot;
+  index: number;
   engine: ReturnType<typeof loadStory>;
   board: BoardState;
   app: AppSave;
@@ -40,6 +63,13 @@ type ActiveGame = {
   missingClues: Set<string>;
   current?: Beat | End;
 };
+
+function createEngine(game: ActiveGame, index: number) {
+  return loadStory(chapters[index].json, {
+    present: (id) => game.board.owned.includes(id),
+    grantClue: (id) => collectClue(game, id),
+  });
+}
 
 function knownClue(id: string, missingClues: Set<string>) {
   if (catalog.has(id)) return true;
@@ -81,6 +111,7 @@ export function useGame(storage = browserStorage) {
   const [settings, setSettings] = useState(() => readSettings(storage));
   const [saves, setSaves] = useState(() => slots.map((slot) => readSave(storage, slot)));
   const [current, setCurrent] = useState<Beat | End | null>(null);
+  const [chapterIndex, setChapterIndex] = useState(0);
   const [board, setBoard] = useState<BoardState>({ owned: [], links: [] });
   const [error, setError] = useState<'loadError' | null>(null);
   const [missingClues, setMissingClues] = useState<string[]>([]);
@@ -119,6 +150,7 @@ export function useGame(storage = browserStorage) {
     for (const clue of restoredClues) collectClue(game, clue);
     game.current = beat;
     setCurrent(beat);
+    setChapterIndex(game.index);
     persist(game);
   }
 
@@ -133,8 +165,9 @@ export function useGame(storage = browserStorage) {
       }
     }
     const save = action === 'continue' && entry.status === 'ok' ? entry.save : null;
-    // A save from another story cannot be replayed here; refuse without marking it corrupt.
-    if (save && (save.app.story ?? 'sample') !== storyId) {
+    // A save from a story this build does not ship cannot be replayed; refuse without marking it corrupt.
+    const index = save ? chapters.findIndex(({ id }) => id === (save.app.story ?? 'sample')) : 0;
+    if (index < 0) {
       setError('loadError');
       return 'loadError';
     }
@@ -147,13 +180,10 @@ export function useGame(storage = browserStorage) {
     try {
       const checkpoint = save && readCheckpoint(save.inkState);
       const missingClues = new Set<string>();
-      const engine = loadStory(storyJson, {
-        present: (id) => game.board.owned.includes(id),
-        grantClue: (id) => collectClue(game, id),
-      });
       const game: ActiveGame = {
         slot,
-        engine,
+        index,
+        engine: undefined as unknown as ActiveGame['engine'],
         board: {
           owned: (checkpoint ? checkpoint.clues : savedClues).filter((id) =>
             knownClue(id, missingClues),
@@ -164,11 +194,17 @@ export function useGame(storage = browserStorage) {
             return knownA && knownB;
           }),
         },
-        app: { casebook, chapter, story: storyId },
+        app: {
+          casebook,
+          chapter,
+          story: chapters[index].id,
+          ...(save?.app.lead ? { lead: save.app.lead } : {}),
+        },
         checkpoint: '',
         missingClues,
       };
-      if (checkpoint) engine.loadState(checkpoint.state);
+      game.engine = createEngine(game, index);
+      if (checkpoint) game.engine.loadState(checkpoint.state);
       advance(game, savedClues);
       active.current = game;
     } catch {
@@ -188,6 +224,20 @@ export function useGame(storage = browserStorage) {
       game.engine.choose(choiceIndex);
       applyTags(game, choice.tags);
     }
+    advance(game);
+  }
+
+  function nextChapter() {
+    const game = active.current;
+    if (!game || game.current?.kind !== 'end' || game.index + 1 >= chapters.length) return;
+    const lead = game.engine.getVariable('lead') || game.app.lead;
+    game.index += 1;
+    game.engine = createEngine(game, game.index);
+    if (lead) {
+      game.engine.setVariable('lead', lead);
+      game.app.lead = lead;
+    }
+    game.app.story = chapters[game.index].id;
     advance(game);
   }
 
@@ -265,6 +315,8 @@ export function useGame(storage = browserStorage) {
     remove,
     changeDifficulty,
     back,
+    nextChapter,
+    hasNextChapter: current?.kind === 'end' && chapterIndex + 1 < chapters.length,
     clues: new Set(board.owned),
     catalog,
     board,

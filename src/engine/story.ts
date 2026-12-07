@@ -108,6 +108,13 @@ export function loadStory(json: string | Record<string, unknown>, externals: Ext
       story.ChooseChoiceIndex(choiceIndex);
       return true;
     },
+    getVariable(name: string) {
+      const value: unknown = story.variablesState.$(name);
+      return typeof value === 'string' ? value : undefined;
+    },
+    setVariable(name: string, value: string) {
+      if (typeof story.variablesState.$(name) === 'string') story.variablesState.$(name, value);
+    },
     saveState() {
       return story.state.ToJson();
     },

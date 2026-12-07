@@ -17,6 +17,7 @@ type Props = {
   addClue: (id: string) => void;
   next: (choice?: number) => void;
   back: () => void;
+  nextChapter?: () => void;
   evidence?: {
     owned: readonly string[];
     catalog: ReadonlyMap<string, Clue>;
@@ -76,7 +77,16 @@ const names: Record<string, string> = {
 };
 const backgrounds = new Set<string>(backgroundIds);
 
-export function Reader({ current, difficulty, clues, addClue, next, back, evidence }: Props) {
+export function Reader({
+  current,
+  difficulty,
+  clues,
+  addClue,
+  next,
+  back,
+  nextChapter,
+  evidence,
+}: Props) {
   const { t } = useTranslation();
   const [liveRegionReady, setLiveRegionReady] = useState(false);
   const [revealedBeat, setRevealedBeat] = useState<Beat | null>(null);
@@ -116,7 +126,12 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
       <>
         <h1>{t('end')}</h1>
         <div aria-live="polite" aria-atomic="true" />
-        <button ref={primaryAction} type="button" onClick={back}>
+        {nextChapter && (
+          <button ref={primaryAction} type="button" onClick={nextChapter}>
+            {t('nextChapter')}
+          </button>
+        )}{' '}
+        <button ref={nextChapter ? undefined : primaryAction} type="button" onClick={back}>
           {t('back')}
         </button>
       </>

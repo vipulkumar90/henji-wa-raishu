@@ -103,6 +103,7 @@ export default function App() {
             addClue={game.addClue}
             next={game.next}
             back={game.back}
+            nextChapter={game.hasNextChapter ? game.nextChapter : undefined}
             evidence={{ owned: game.board.owned, catalog: game.catalog, submit: game.presentClue }}
           />
         </div>

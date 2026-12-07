@@ -17,6 +17,7 @@ export type Save = {
     casebook: { yokai: string[]; notes: string[] };
     chapter: string;
     story?: string;
+    lead?: string;
   };
 };
 export type SlotState = { status: 'empty' | 'corrupt' | 'old' } | { status: 'ok'; save: Save };
@@ -49,7 +50,7 @@ function readLink(value: unknown): Link | null {
 function parseSave(value: unknown): Save | null {
   if (!isRecord(value) || value.version !== 1 || typeof value.savedAt !== 'string') return null;
   if (typeof value.inkState !== 'string' || !isRecord(value.app)) return null;
-  const { clues, board, casebook, chapter, story } = value.app;
+  const { clues, board, casebook, chapter, story, lead } = value.app;
   if (
     !isStrings(clues) ||
     !Array.isArray(board) ||
@@ -76,6 +77,7 @@ function parseSave(value: unknown): Save | null {
       casebook: { yokai: casebook.yokai, notes: casebook.notes },
       chapter,
       ...(typeof story === 'string' ? { story } : {}),
+      ...(typeof lead === 'string' ? { lead } : {}),
     },
   };
 }
