@@ -6,7 +6,7 @@
 
 **What it teaches.** The relative clause fixes who wrote the order Naho copied (the daughters), so 母 is read from their side (= Naho); にも adds a recipient to the person who ordered, and the grandmother's chit stays a separate promise (Thursday).
 
-**Last service (after the win).** `accepted` > `service` (lead says お席へどうぞ / 母さん、今日はここに座って; the other sister pours; Riku 「お届けします」; Naho's shoulder cloth falls; she takes the handle and waits for Riku to let go; Mame drops the sixth spoon; 「まだ熱いね。」; chipped rim) > `thursday` (grandmother tucks her chit behind her glasses; Riku sets five seats) > `harbour` (card 10, note `harbour`, "Six Saucers" label peeled) > `epilogue` (Fusa's pencil 「ペーパームーンの晩、ここで。」 on the wall calendar; Riku will lend the claim book on) > `chapter_end` (Vol.1 end beat, then -> END).
+**Last service (after the win).** `accepted` > `service` (lead says お席へどうぞ / 母さん、今日はここに座って; the other sister pours; Riku 「お届けします」; Naho's shoulder cloth falls; she takes the handle and waits for Riku to let go; Mame drops the sixth spoon; 「まだ熱いね。」; chipped rim) > `thursday` (grandmother tucks her chit behind her glasses; Riku sets six seats: Ritsu is invited too) > `harbour` (card 10, note `harbour`, "Six Saucers" label peeled) > `epilogue` (Fusa's pencil 「ペーパームーンの晩、ここで。」 on the wall calendar; Riku will lend the claim book on) > `chapter_end` (Vol.1 end beat, then -> END).
 
 **check_link.** After `served`: (娘たちが自分で書いた注文, 糸と澄より), (六枚目の注文票, 糸と澄より).
 

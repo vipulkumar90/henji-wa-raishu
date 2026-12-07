@@ -16,7 +16,7 @@ VAR served = false
 -> arrive
 
 = arrive
-店の｜扉《とびら》の｜鈴《すず》が鳴る。旅の箱を持った四人が、｜朝《あさ》の店へ帰ってくる。雨は、もう上がっている。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: The bell over the café door rings. Four travellers carry the case back into the morning café. The rain has stopped.
+店の｜扉《とびら》の｜鈴《すず》が鳴る。旅の箱を持った三人と、まめが、｜朝《あさ》の店へ帰ってくる。雨は、もう上がっている。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: The bell over the café door rings. Three travellers and Mame carry the case back into the morning café. The rain has stopped.
 お客の高さで、｜台《だい》を見る。いつもの｜喫茶店《きっさてん》が、少しちがって見える。カップも、さじも、今日は目の前だ。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: From a guest's height, you look at the counter. The familiar café looks a little different. Cups and spoons are right in front of you today.
 おかえりなさい。……と、私が言うのも変ね。ここは私の店やけど、今日は、客の席から見ようかしら。 # speaker: naho # expr: smile # bg: cafe_counter_guest # en: Welcome back. Though it's odd for me to say it. It's my café, but today I think I'll look at it from the guests' side.
 奈保が、台の外の｜椅子《いす》を引く。肩にかけた布が、片方だけ下がっている。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Naho pulls out a stool on the guests' side of the counter. The cloth over her shoulder hangs lower on one side.
@@ -25,7 +25,7 @@ VAR served = false
 ｜陸《りく》が、帳面を台に置く。｜今週《こんしゅう》の欄に、新しい日付が一つ、読める字で入っている。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Riku sets the claim book on the counter. In this week's column a fresh date is written in a clear hand.
 六号の日付は、直しました。次回の字には、線を引いただけです。元の字は、読めるまま残してあります。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: I've corrected the date on number six. I only drew a line through the word for next time. The original writing is still legible.
 奈保さんに、お電話でもお話ししました。本当に、申し訳ありませんでした。 # speaker: riku # expr: embarrassed # bg: cafe_counter_guest # en: I explained it to Naho by phone as well. I'm truly sorry.
-聞いたよ。もう謝らんでいいけん、木曜の朝ごはんの数だけ、先に教えてね。 # speaker: naho # expr: smile # bg: cafe_counter_guest # en: I heard. No more apologies needed. Just tell me in advance how many breakfasts you want on Thursday.
+聞いたよ。もう謝らんでいいけ、木曜の朝ごはんの数だけ、先に教えてね。 # speaker: naho # expr: smile # bg: cafe_counter_guest # en: I heard. No more apologies needed. Just tell me in advance how many breakfasts you want on Thursday.
 {lead == "ito":
     母さん、台の上は、私が片づけるけ。先にお茶でも飲んどって。……ううん、お茶は、あとやね。 # speaker: ito # expr: smile # bg: cafe_counter_guest # en: Mum, I'll tidy the counter, so have some tea first. No, wait. Tea comes after, doesn't it.
 - else:
@@ -40,7 +40,7 @@ VAR served = false
 どちらの券にも、「今回」とは書かれていません。この旅の注文とは、別の約束ですね。 # speaker: sumi # expr: neutral # bg: cafe_counter_guest # en: Neither slip says this run. These are separate promises from the trip's orders.
 そこは、まめ君が決める店のきまりやね。書いた名前の人に、一杯。……まめ、お願いね。 # speaker: ito # expr: smile # bg: cafe_counter_guest # en: That's down to Mame's house rule. One cup for the person whose name is written. Mame, over to you.
 砂糖つぼのふちに、まめが腰かける。ぬれた手が、スプーン巻きの最後の一本を、ぽんとたたく。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Mame perches on the rim of the sugar bowl. A wet hand pats the last spoon in the spoon roll.
-名前を書いたカップは、その人のものです。持ち手をにぎる手と、渡す手がはなれる時で、受け取りになります。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: A cup with a name written on it belongs to that person. It counts as received when the guest takes the handle and the server's hand lets go.
+名前を書いたカップは、その人のものです。お客様が持ち手をにぎって、渡す手がはなれた時に、受け取りになります。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: A cup with a name written on it belongs to that person. It counts as received when the guest takes the handle and the server's hand lets go.
 どちらの券も、別の約束です。六杯目は、六枚目の紙の言葉どおりに、お出しします。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: Both chits are separate promises. The sixth cup is served exactly as the sixth leaf says.
 -> messages
 
@@ -55,7 +55,7 @@ VAR served = false
 - else:
     皆さん、お元気ですね。律さんには、木曜の朝ごはんに来てくださいと、返事を書きます。 # speaker: sumi # expr: smile # bg: cafe_counter_guest # en: Everyone sounds well. I'll write back to Ritsu and ask him to come to Thursday's breakfast.
 }
-奈保が、店の封筒《ふうとう》から、折ったままの紙を出す。六枚目は、封筒の中で、旅の間もずっと待っていた。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Naho takes a folded paper from the café's service envelope. The sixth leaf has waited in there unopened for the whole trip.
+奈保が、店の｜封筒《ふうとう》から、折ったままの紙を出す。六枚目は、封筒の中で、旅の間もずっと待っていた。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Naho takes a folded paper from the café's service envelope. The sixth leaf has waited in there unopened for the whole trip.
 帰ったら、ここで開けようって、言ったよね。……糸、澄、あんたたちの手で、開けて。 # speaker: naho # expr: neutral # bg: cafe_counter_guest # en: I said we'd open it right here once we got home. Ito, Sumi, you two open it.
 -> exhibits
 
@@ -76,13 +76,13 @@ VAR served = false
 {lead == "ito":
     開けるね。……母さん、手が震えとらん？　私が先に読むけ。 # speaker: ito # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 - else:
-    私が開けます。三つに折ってある紙を、角から、一枚ずつ。 # speaker: sumi # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
+    私が開けます。二つに折ってある紙を、角から、そっと。 # speaker: sumi # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 }
 〖六枚目の注文票〗。旅に出る前、封筒に入れてから、一度も開けていない。 # clue: 六枚目の注文票 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 ｜表《おもて》には、「注文主　奈保」。ふたつ折りの中に、小さな字が一行。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 「母にも一杯。」 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 名前は、どこにも書いてありません。「母」と書いてあるだけです。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
-注文主は、奈保。だから、奈保の母のことかしら、とも読める。……でも、ちょっと待って。 # speaker: sumi # expr: serious # bg: cafe_counter_guest # en: Read the note and both books.
+注文主は、母さん。だから、「母」は、母さんの母、おばあちゃんのことかしら、とも読める。……でも、ちょっと待って。 # speaker: sumi # expr: serious # bg: cafe_counter_guest # en: Read the note and both books.
 ~ saw_leaf = true
 + [台に戻す # en: Inspect]
     -> exhibits
@@ -94,7 +94,7 @@ VAR served = false
 ほかのページには、注文の行は、一つもない。この一行だけだ。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 ページの上での場所は、六枚目の紙と同じ。字の黒さも、同じインクに見える。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 {lead == "ito":
-    小さい頃の奈保さんが、おばあさんにこれを書いたんやね。……母さんの字、昔から、角ばっとる。 # speaker: ito # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
+    小さい頃の母さんが、おばあちゃんにこれを書いたんやね。……字が、昔から、角ばっとる。 # speaker: ito # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 - else:
     小さい頃の母さんが、おばあちゃんに書いた帳面ですね。字が、思ったより角ばっています。 # speaker: sumi # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 }
@@ -104,8 +104,8 @@ VAR served = false
 
 = sumi_book
 糸と澄の帳面は、台所の棚に、ずっとあった。ページのすみが、ジャムでよごれている。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
-見返しの上の方に、二人の字。「母へ　〖糸と澄より〗」 # clue: 糸と澄より # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
-その下に、えんぴつの線が引かれて、一行。「母にも一杯。」 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
+｜見返《みかえ》しの上の方に、二人の字。「母へ　〖糸と澄より〗」 # clue: 糸と澄より # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
+その下に、鉛筆の線が引かれて、一行。「母にも一杯。」 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 こちらにも、注文の行は、ほかにない。この一行だけだ。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 ページの上での場所は、六枚目の紙と同じ。字の黒さも、同じインクに見える。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 二冊とも、同じ場所に、同じ色で、同じ一行。どちらの帳面でも、六枚目の紙と、見分けはつかない。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
@@ -128,7 +128,7 @@ VAR served = false
     -> exhibits
 
 = link
-机の上に、鉛筆と、赤い糸。メモの〖娘たちが自分で書いた注文〗を、見返しの一つへ、結ぶ。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
+台の上に、鉛筆と、赤い糸。メモの〖娘たちが自分で書いた注文〗を、見返しの一つへ、結ぶ。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 「娘たちが自分で書いた注文」。どの見返しの、字と結ぶ？ # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Read the note and both books.
 + [「母へ　奈保より」の見返し # en: Link]
     ~ w_link = "奈保より"
@@ -181,7 +181,7 @@ VAR served = false
 = retry
 湯気が少しだけ立って、すぐに消える。二人の手は、台の上から、動かない。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Both guests wait while you read again.
 時計を見ると、八分たっている。やかんのお湯が、少しぬるくなった。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Both guests wait while you read again.
-「急がんでよかよ。ゆっくり、読み直し。」祖母が、ゆっくり、メニューのページをめくる。 # speaker: grandmother # expr: neutral # bg: cafe_counter_guest # en: Both guests wait while you read again.
+「急がんでよかよ。ゆっくり、読み直し。」祖母が、メニューのページを、そっとめくる。 # speaker: grandmother # expr: neutral # bg: cafe_counter_guest # en: Both guests wait while you read again.
 結んだ糸は、全部ほどけた。もう一度、台から。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Both guests wait while you read again.
 + [台からやり直す # en: Inspect]
     -> exhibits
@@ -195,8 +195,8 @@ VAR served = false
     私たちの「母」は、母さんです。注文主が母さんでも、頼んだ私たちには、母さんが「母」なんですね。 # speaker: sumi # expr: surprised # bg: cafe_counter_guest # en: Our "Mum" is you, Mum. Even though you're the orderer, to us who asked, you are the one called Mum.
 }
 「にも」は、もう一人、足す言葉です。おばあさまの券は、別の約束のままです。六杯目は、奈保さんの分です。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: The word for "also" adds one more person. Your grandmother's chit stays a separate promise. The sixth cup is Naho's.
-私の分？　……ああ、そうか。注文したのは私でも、書いたのは、あんたたち。あんたたちが、私に、一杯。 # speaker: naho # expr: surprised # bg: cafe_counter_guest # en: Mine? I ordered it for myself. No. You two ordered it for me.
-わたしの番は、またの朝よ。木曜に、この券を使うけね。今日は、奈保の番ちゃ。 # speaker: grandmother # expr: smile # bg: cafe_counter_guest # en: Your grandmother's turn comes another morning, with her chit. But today it's your turn.
+私の分？　……ああ、そうか。注文したのは私でも、書いたのは、あんたたち。あんたたちが、私に、一杯。 # speaker: naho # expr: surprised # bg: cafe_counter_guest # en: Mine? ...Oh, I see. I placed the order, but you two wrote it. A cup from you two, for me.
+わたしの番は、またの朝よ。木曜に、この券を使うけね。今日は、奈保の番よ。 # speaker: grandmother # expr: smile # bg: cafe_counter_guest # en: My turn is another morning. I'll use this chit on Thursday. Today it's Naho's turn.
 -> memory
 
 = memory
@@ -207,7 +207,7 @@ VAR served = false
 - else:
     忘れていました。小さい私が、母さんに一杯と書いたこと。……母さん、ずっと取っておいたんですか。 # speaker: sumi # expr: embarrassed # bg: cafe_counter_guest # en: I'd forgotten. That my little self wrote down a cup for Mum. Mum, did you keep it all this time?
 }
-奈保さんの帳面の一行は、わたしが、昔、ちゃんと飲んだけね。あの時の湯のみは、まだ戸棚にあるばい。 # speaker: grandmother # expr: smile # bg: cafe_counter_guest # en: As for the line in Naho's book, I drank that one long ago, properly. The cup from that day is still in the cupboard.
+奈保の帳面の一行は、わたしが、昔、ちゃんと飲んだけね。あの時の湯のみは、まだ｜戸棚《とだな》にあるっちゃ。 # speaker: grandmother # expr: smile # bg: cafe_counter_guest # en: As for the line in Naho's book, I drank that one long ago, properly. The cup from that day is still in the cupboard.
 一冊は、昔の一杯。もう一冊は、今日の一杯。二つの世代の帳面が、同じ一行で、つながっていたんですね。 # speaker: riku # expr: smile # bg: cafe_counter_guest # en: One book holds an old cup and the other holds today's cup. Two generations of books joined by the same single line.
 -> service
 
@@ -222,9 +222,9 @@ VAR served = false
 奈保が、客の側の席に、ゆっくり座る。肩にかけていた布が、そっとすべって、台の下に落ちる。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Naho sits slowly on the guests' side. The cloth over her shoulder slips off quietly and falls beneath the counter.
 拾わない。拾う手は、今日は、お客の手だから。 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: She doesn't pick it up. Today her hands are guest's hands.
 お待たせしました。六杯目を、お届けします。 # speaker: riku # expr: neutral # bg: cafe_counter_guest # en: Thank you for waiting. I'll bring you the sixth cup.
-陸が、カップを両手で運ぶ。持ち手が、奈保の方を向く。縁に、小さな欠けが一つ。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: Riku carries the cup in both hands. The handle turns towards Naho. There is one small chip on the rim.
+陸が、カップを両手で運ぶ。持ち手が、奈保の方を向く。｜縁《ふち》に、小さな｜欠《か》けが一つ。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: Riku carries the cup in both hands. The handle turns towards Naho. There is one small chip on the rim.
 奈保の手が、持ち手を、そっとにぎる。陸の指は、まだ離れていない。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: Naho's hand closes gently round the handle. Riku's fingers have not let go yet.
-奈保は、待つ。急がない。台の上で、時計が、一分だけ進む。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: Naho waits. She doesn't hurry. On the shelf the clock moves ahead by a minute.
+奈保は、待つ。急がない。台の上で、時計が、一分だけ進む。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: Naho waits. She doesn't hurry. On the counter the clock moves ahead by a minute.
 陸の指が、持ち手から、そっとほどける。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: Riku's fingers gently loosen from the handle.
 持ち手をにぎる手と、渡す手の、はなれる音。まめが、スプーンを一本、受け皿へ落とす。ちりん。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: The sound of one hand holding the handle and the other letting go. Mame drops a spoon onto the saucer. Ting.
 スプーン巻きの最後の穴が、からっぽになる。六つの丸い跡は、もう乾いている。 # speaker: narrator # expr: neutral # bg: cg_finale_cup # en: The last slot in the spoon roll is empty. The six round marks have dried.
@@ -239,8 +239,8 @@ VAR served = false
 
 = thursday
 祖母が、自分の券を、眼鏡のつるにはさむ。「これは、木曜の朝ごはんにな。」 # speaker: narrator # expr: neutral # bg: cafe_counter_guest # en: Grandmother tucks her own chit behind the arm of her glasses. "This is for Thursday's breakfast."
-奈保は、カップから目を上げずに、言う。「私の券も、木曜。五人分、先に数えておくね。」 # speaker: naho # expr: neutral # bg: cafe_counter_guest # en: Without lifting her eyes from the cup, Naho says, "Mine's for Thursday too. I'll count out five settings ahead of time."
-五人。……では、四人ではなくて、五人分、お席をご用意します。 # speaker: riku # expr: smile # bg: cafe_counter_guest # en: Five. Then it's not four. I'll set out seats for five.
+奈保は、カップから目を上げずに、言う。「私の券も、木曜。六人分、先に数えておくね。」 # speaker: naho # expr: neutral # bg: cafe_counter_guest # en: Without lifting her eyes from the cup, Naho says, "Mine's for Thursday too. I'll count out six settings ahead of time."
+六人。……では、四人ではなくて、六人分、お席をご用意します。 # speaker: riku # expr: smile # bg: cafe_counter_guest # en: Six. Then it's not four. I'll set out seats for six.
 木曜も、ちゃんと帰ってくるけね。あの紙の日付は、もう直してもろうたけ。 # speaker: ito # expr: smile # bg: cafe_counter_guest # en: We'll be here on Thursday properly. You've already fixed the date on that paper.
 -> harbour
 
@@ -253,7 +253,7 @@ VAR served = false
 - else:
     一番遠くまで行って、一番近くの人に出しました。遠回りして、よかったです。 # speaker: sumi # expr: smile # bg: harbour_wakamatsu # en: We went the furthest we could, and served the person nearest to us. It was worth the detour.
 }
-十枚目のカード。若松は、筑豊の石炭を船で積み出した港。いまも、水辺には、古い商いの建物が残っている。 # note: harbour # speaker: narrator # expr: neutral # bg: harbour_wakamatsu # en: The tenth casebook card. Wakamatsu was a port that shipped coal from Chikuhō. Historic commercial buildings still stand along the waterfront.
+十枚目のカード。｜若松《わかまつ》は、｜筑豊《ちくほう》の石炭を船で積み出した港。いまも、水辺には、古い｜商《あきな》いの建物が残っている。 # note: harbour # speaker: narrator # expr: neutral # bg: harbour_wakamatsu # en: The tenth casebook card. Wakamatsu was a port that shipped coal from Chikuhō. Historic commercial buildings still stand along the waterfront.
 まめが、ポケットから顔を出して、水の上の船を見る。ぬれた指が、一本だけ、波の方を指す。 # speaker: narrator # expr: neutral # bg: harbour_wakamatsu # en: Mame peeks out of a pocket and looks at the boats on the water. One wet finger points towards the waves.
 -> epilogue
 
@@ -262,14 +262,14 @@ VAR served = false
 壁のこよみに、鉛筆の字が一行、増えている。近所のフサが、帰りぎわに、書いていったらしい。 # speaker: narrator # expr: neutral # bg: cafe_night # en: A new line of pencil has appeared on the wall calendar. It seems Fusa from next door wrote it on her way home.
 「ペーパームーンの晩、ここで。」 # speaker: narrator # expr: neutral # bg: cafe_night # en: "Paper Moon evening, here."
 いい字ね。……まあ、消しゴムで消せるように、鉛筆なんでしょうけど。 # speaker: naho # expr: smile # bg: cafe_night # en: Nice handwriting. Though I suppose she used pencil so it could be rubbed out.
-消さなくて、いいと思います。晩は、私がコーヒーを淹れます。 # speaker: riku # expr: smile # bg: cafe_night # en: I don't think we need to erase it. I'll make the coffee that evening.
+消さなくて、いいと思います。晩は、私がコーヒーを｜淹《い》れます。 # speaker: riku # expr: smile # bg: cafe_night # en: I don't think we need to erase it. I'll make the coffee that evening.
 陸が、帳面を閉じて、台の端にのせる。「この帳面は、次の旅の人にも、貸します。」 # speaker: narrator # expr: neutral # bg: cafe_night # en: Riku closes the claim book and rests it on the edge of the counter. "I'll lend this book to someone on the next trip as well."
 読んだ人が、また、誰かに一杯、出すかもしれませんね。 # speaker: sumi # expr: smile # bg: cafe_night # en: Whoever reads it might go on to pour a cup for somebody else.
 -> chapter_end
 
 = chapter_end
 旅の箱は、戸口で、朝を待つ。ラベルのはがれたふたの上に、スプーンは、もう一本もない。 # speaker: narrator # expr: neutral # bg: cafe_night # en: The case waits at the door for morning. On its lid, where the label was peeled away, there is not a single spoon left.
-でも、中から、小さな音がする。まめが、空っぽの箱の中で、次の旅の拍子を、ひとりで、とっている。 # speaker: narrator # expr: neutral # bg: cafe_night # en: Yet a small sound comes from inside. In the empty case Mame is quietly tapping out the beat of the next journey, all alone.
+でも、中から、小さな音がする。まめが、空っぽの箱の中で、次の旅の｜拍子《ひょうし》を、ひとりで、とっている。 # speaker: narrator # expr: neutral # bg: cafe_night # en: Yet a small sound comes from inside. In the empty case Mame is quietly tapping out the beat of the next journey, all alone.
 第一巻　六杯目は誰に。おわり。 # speaker: narrator # expr: neutral # bg: cafe_night # en: Volume 1, Who Gets the Sixth Cup? The end.
 -> END
 

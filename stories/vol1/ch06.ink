@@ -34,7 +34,7 @@ VAR restored = false
 僕は、帰りに、お店用のトレーを一枚買います。軽くて、手になじむのがいいな。 # speaker: riku # expr: neutral # bg: tokyo_workbench # en: On the way back I'll buy a tray for the café. A light one that sits well in the hand would be nice.
 まめが砂糖つぼから出て、トレーのふちを、指でこんこんとたたく。いい音がする。 # speaker: mame # expr: neutral # bg: tokyo_workbench # en: Mame climbs out of the sugar bowl and raps the rim of the tray with a finger. It rings nicely.
 ここで、あの朝の紙を開けます。ずっと、折ったままにしていました。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Here is where I open that morning's paper. I've kept it folded all this time.
-澄が、東京行きの書類から、折った紙を一枚出す。広げると、表に、六号・朝番の印。その下に、短い行がいくつか。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Sumi takes a folded sheet from the papers bound for Tokyo. As she opens it, the Number Six, morning shift seal shows on the front, and under it a few short lines of writing.
+澄が、東京行きの｜書類《しょるい》から、折った紙を一枚出す。広げると、表に、六号・朝番の｜印《しるし》。その下に、短い行がいくつか。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Sumi takes a folded sheet from the papers bound for Tokyo. As she opens it, the Number Six, morning shift seal shows on the front, and under it a few short lines of writing.
 声に出して読みます。声も、速さも、どの行も同じにします。どちらの人の言葉か、先に決めてしまわないために。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: I'll read it aloud. The same voice and the same speed for every line, so that I don't decide in advance whose words are whose.
 ええ、そうしてください。僕も、ここで聞きます。 # speaker: riku # expr: neutral # bg: tokyo_workbench # en: Yes, please do. I'll listen here too.
 {lead == "ito":
@@ -76,7 +76,7 @@ VAR restored = false
     -> exhibits
 
 = card
-箱の底から、別に｜印刷《いんさつ》した｜札《ふだ》が出てくる。「お｜客様《きゃくさま》の札」。①も②も、番号は書いていない。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
+箱の底から、別に｜印刷《いんさつ》した｜札《ふだ》が出てくる。「お｜客様《きゃくさま》の札」。①や②のような、発言の番号は、書いていない。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 最後に、お客様が〖お受け取りになります〗。 # clue: お受け取りになります # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 どちらの人の言葉かは、この札からは、わからない。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 ~ saw_card = true
@@ -179,7 +179,7 @@ VAR restored = false
 二枚の札の、運ぶ言い方と、確かめる言い方の上に、白い紙を貼る。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 ①　では、最後の一杯を＿＿ね。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 ②　では、最後の一杯を＿＿ね。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
-同じに読めます。「＿＿ね」は、決める前にも、決めたあとにも、言えます。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
+どちらも、同じように読めます。「＿＿ね」は、決める前にも、決めたあとにも、言えます。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 台のはしに、〖陸の当番表〗。木曜の｜欄《らん》に、朝ごはんの丸が、｜鉛筆《えんぴつ》で四つ。 # clue: 陸の当番表 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 受付の引き出しの前で、鍵を探していたのは、律。当番表を持っているのは、陸。名前だけでは、二人とも、疑えてしまいます。 # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 まめが、白い紙の前で、首をかしげる。 # speaker: mame # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
@@ -199,7 +199,7 @@ VAR restored = false
 = match
 澄が、四枚の紙を、台に並べる。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 六号の見出し。六号の出席票。振替の控え。それから、〖発送控え〗。 # clue: 発送控え # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
-発送控えの、配達の日の欄は、「次回」。原票は、「今回」のままだ。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
+発送控えの、配達の日の欄は、「次回」。｜原票《げんぴょう》は、「今回」のままだ。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 どの紙にも、六号・朝番の印。同じ朝の、同じ机から出た、四枚。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 見出し、出席票、振替の控え、発送控え。四枚を重ねると、〖六号の突き合わせ〗が、できます。 # clue: 六号の突き合わせ # speaker: sumi # expr: neutral # bg: tokyo_workbench # en: Read each part aloud before assigning it.
 ~ matched = true
@@ -293,15 +293,15 @@ VAR restored = false
 -> confess
 
 = confess
-陸は、胸のポケットから、折った当番表を出して、台にひらく。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Riku takes the folded rota from his breast pocket and spreads it on the bench.
-朝ごはんの席の札を、四枚、台に並べる。しばらく見て、そのうちの三枚を、ポケットに戻した。手に残ったのは、一枚。奈保の席の札だ。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: He sets four breakfast place cards in a row. After a while he puts three of them back into his pocket. One stays in his hand: Naho's.
+陸は、胸のポケットから、朝ごはんの席の札を四枚出して、当番表の横に並べる。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: Riku takes four breakfast place cards from his breast pocket and lays them in a row beside the rota.
+しばらく見て、そのうちの三枚を、ポケットに戻した。手に残ったのは、一枚。奈保の席の札だ。 # speaker: narrator # expr: neutral # bg: tokyo_workbench # en: After a while he puts three of them back into his pocket. One stays in his hand: Naho's.
 木曜も、四人で食べたかったんです。 # speaker: riku # expr: embarrassed # bg: tokyo_workbench # en: I wanted us to eat together on Thursday too, all four of us.
-六号の一杯が、今回の便に入っていれば、旅は、そこで終わる。「次回」なら、木曜の朝まで、続けられると思いました。 # speaker: riku # expr: embarrassed # bg: tokyo_workbench # en: If the sixth cup went out on this run, the tour would end there. With the next run, I thought, it could go on until Thursday morning.
+六号の一杯が、今回の｜便《びん》に入っていれば、旅は、そこで終わる。「次回」なら、木曜の朝まで、続けられると思いました。 # speaker: riku # expr: embarrassed # bg: tokyo_workbench # en: If the sixth cup went out on this run, the tour would end there. With the next run, I thought, it could go on until Thursday morning.
 中の受取人の紙は、開けていません。誰の一杯かも、見ないまま、日だけを変えました。 # speaker: riku # expr: embarrassed # bg: tokyo_workbench # en: I didn't open the recipient sheet inside. I changed only the date, without even looking at whose cup it was.
 {lead == "ito":
-    六号の便は、来んかったんよ。奈保さん、雨の中、待っとったはずやん。 # speaker: ito # expr: serious # bg: tokyo_workbench # en: The sixth pickup never came. Naho must have been out waiting in the rain.
+    六号の便は、来んかったんよ。母さん、雨の中、待っとったはずやん。 # speaker: ito # expr: serious # bg: tokyo_workbench # en: The sixth pickup never came. Mum must have been out waiting in the rain.
 - else:
-    六号の便は、来ませんでした。奈保さんは、雨の中で待っていたはずです。 # speaker: sumi # expr: serious # bg: tokyo_workbench # en: The sixth pickup never came. Naho must have been out waiting in the rain.
+    六号の便は、来ませんでした。母は、雨の中で待っていたはずです。 # speaker: sumi # expr: serious # bg: tokyo_workbench # en: The sixth pickup never came. My mother must have been out waiting in the rain.
 }
 はい。それは、僕が、直さなければいけません。 # speaker: riku # expr: neutral # bg: tokyo_workbench # en: Yes. That is for me to put right.
 -> restore_date
@@ -309,7 +309,7 @@ VAR restored = false
 = restore_date
 陸は、発送控えを、台に出す。ペンを持つ手が、一度だけ、止まる。 # speaker: narrator # expr: neutral # bg: cg_tokyo_tray # en: Riku lays out the dispatch copy. The hand holding the pen stops, just once.
 「次回」の上に、｜定規《じょうぎ》を当てて、細い線を、一本だけ引く。字は、まだ、はっきり読める。 # speaker: narrator # expr: neutral # bg: cg_tokyo_tray # en: He lays a ruler across the word for next time and draws one thin line through it. The word is still perfectly legible.
-その横に、「今回」。その下に、訂正の日付と、自分の名前。〖訂正済みの控え〗は、元の字も、直した字も、両方読める。 # clue: 訂正済みの控え # speaker: narrator # expr: neutral # bg: cg_tokyo_tray # en: Beside it he writes this time, and under that the date of the correction and his own name. On the corrected copy both the old word and the new one can be read.
+その横に、「今回」。その下に、｜訂正《ていせい》の日付と、自分の名前。〖訂正済みの控え〗は、元の字も、直した字も、両方読める。 # clue: 訂正済みの控え # speaker: narrator # expr: neutral # bg: cg_tokyo_tray # en: Beside it he writes this time, and under that the date of the correction and his own name. On the corrected copy both the old word and the new one can be read.
 ~ restored = true
 {lead == "ito":
     消さんで、線を引くだけなんやね。あとから見ても、何を直したか、わかるけ。 # speaker: ito # expr: smile # bg: cg_tokyo_tray # en: You don't erase it, just draw a line. Even afterwards, anyone can see what was fixed.
@@ -331,9 +331,9 @@ VAR restored = false
 合羽橋は、台所の道具の店が集まる町です。食べ物の見本も、売っています。 # speaker: sumi # expr: neutral # bg: tokyo_kappabashi # en: Kappabashi is a town where kitchen-tool shops gather. They sell food models too.
 八枚目のカード。合羽橋は、台所の道具を売る店が集まる町。本物そっくりの食べ物の見本も、売っている。 # note: kitchen_street # speaker: narrator # expr: neutral # bg: tokyo_kappabashi # en: The eighth casebook card. Kappabashi is a town of shops selling kitchenware. They also sell realistic food models.
 陸が、もう一枚、絵はがきを買って、ペンを出す。「お話を、一つ、思い出したんです。」 # speaker: narrator # expr: neutral # bg: tokyo_kappabashi # en: Riku buys another postcard and takes out his pen. "I've remembered a story."
-本所に、置いてけ堀、というお話があります。つりをしていると、姿の見えない声が、「置いてけ」と言う。つった魚を、置いていけ、という声です。 # speaker: riku # expr: neutral # bg: tokyo_kappabashi # en: In Honjo there is a tale called the Moat of Leave-It-Behind. While people are fishing, an unseen voice tells them to leave their catch behind.
+｜本所《ほんじょ》に、置いてけ｜堀《ぼり》、というお話があります。つりをしていると、｜姿《すがた》の見えない声が、「置いてけ」と言う。つった魚を、置いていけ、という声です。 # speaker: riku # expr: neutral # bg: tokyo_kappabashi # en: In Honjo there is a tale called the Moat of Leave-It-Behind. While people are fishing, an unseen voice tells them to leave their catch behind.
 そのお話では、魚は、消えてしまいます。僕は、自分で、一杯を置いていくところでした。 # speaker: riku # expr: neutral # bg: tokyo_kappabashi # en: In that tale the fish disappear. I was about to leave a cup behind myself.
-九枚目のカード。置いてけ堀。本所のお話。つり人は、声に「置いてけ」と言われる。魚は、消える。 # yokai: okiteke_hori # speaker: narrator # expr: neutral # bg: tokyo_kappabashi # en: The ninth casebook card. Okiteke Bori, a Honjo tale. An unseen voice tells the anglers to leave their catch behind, and their fish disappear.
+九枚目のカード。置いてけ｜堀《ぼり》。｜本所《ほんじょ》のお話。つり人は、声に「置いてけ」と言われる。魚は、消える。 # yokai: okiteke_hori # speaker: narrator # expr: neutral # bg: tokyo_kappabashi # en: The ninth casebook card. Okiteke Bori, a Honjo tale. An unseen voice tells the anglers to leave their catch behind, and their fish disappear.
 まめが、絵はがきの上に、小さな丸を作る。トレーの上の、直した控えを、指でさす。 # speaker: mame # expr: neutral # bg: tokyo_kappabashi # en: Mame makes a small circle on the postcard and points at the corrected copy on the tray.
 澄の電話が鳴る。奈保から、短い知らせだ。 # speaker: narrator # expr: neutral # bg: tokyo_kappabashi # en: Sumi's phone buzzes. A short message from Naho.
 靴下はもう乾いたよ。帰ったら、トーストを半分こしよう。 # speaker: naho # expr: smile # bg: tokyo_kappabashi # en: My socks are already dry. When you're home, let's share a piece of toast.
