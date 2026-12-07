@@ -7,6 +7,7 @@ import type { Segment } from '../engine/markup';
 import { tagValues } from '../engine/story';
 import type { Beat, End } from '../engine/story';
 import { findJapaneseVoice, speakableText } from '../engine/tts';
+import { portraitFor } from './art';
 import { Present } from './Present';
 
 type Props = {
@@ -73,7 +74,6 @@ const names: Record<string, string> = {
   riku: '陸',
   mame: 'まめ',
 };
-const portraits = new Set(['ito', 'sumi', 'naho', 'riku']);
 const backgrounds = new Set(['cafe_day', 'cafe_night', 'wakato_dusk', 'cg_wet_hand']);
 
 export function Reader({ current, difficulty, clues, addClue, next, back, evidence }: Props) {
@@ -155,7 +155,7 @@ export function Reader({ current, difficulty, clues, addClue, next, back, eviden
 
   const bgTag = tagValues(current.tags, 'bg').at(-1);
   if (bgTag && backgrounds.has(bgTag) && bgTag !== backdrop) setBackdrop(bgTag);
-  const portrait = speaker && portraits.has(speaker) ? speaker : null;
+  const portrait = portraitFor(speaker, tagValues(current.tags, 'expr').at(-1));
 
   return (
     <div className="stage" style={{ backgroundImage: `url(/art/bg/${backdrop}.webp)` }}>

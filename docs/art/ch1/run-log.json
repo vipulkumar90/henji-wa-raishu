@@ -1,14 +1,38 @@
 [
  {
-  "id": "bg_cafe_day",
+  "id": "portrait_ito_smile",
   "ok": true
  },
  {
-  "id": "bg_cafe_night",
+  "id": "portrait_ito_serious",
   "ok": true
  },
  {
-  "id": "bg_wakato_dusk",
+  "id": "portrait_naho_neutral",
+  "ok": true
+ },
+ {
+  "id": "portrait_riku_embarrassed",
+  "ok": true
+ },
+ {
+  "id": "portrait_riku_serious",
+  "ok": true
+ },
+ {
+  "id": "portrait_riku_surprised",
+  "ok": true
+ },
+ {
+  "id": "portrait_sumi_neutral",
+  "ok": true
+ },
+ {
+  "id": "portrait_sumi_smile",
+  "ok": true
+ },
+ {
+  "id": "portrait_mame_neutral",
   "ok": true
  }
 ]

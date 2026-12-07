@@ -12,12 +12,14 @@ for (const [id, f] of Object.entries(bgs))
     .resize({ width: 1920 })
     .webp({ quality: 82 })
     .toFile(`public/art/bg/${id}.webp`);
-const chars = {
-  ito: 'portrait_ito_neutral',
-  naho: 'portrait_naho_smile',
-  riku: 'portrait_riku_neutral',
-  sumi: 'portrait_sumi_serious',
-};
+import { readdirSync } from 'node:fs';
+// Every docs/art/ch1/portrait_<character>_<expression>.png becomes public/art/chars/<character>_<expression>.webp
+const chars = Object.fromEntries(
+  readdirSync(SRC)
+    .map((f) => /^portrait_(\w+)\.png$/.exec(f))
+    .filter(Boolean)
+    .map((m) => [m[1], `portrait_${m[1]}`]),
+);
 for (const [id, f] of Object.entries(chars)) {
   const { data, info } = await sharp(SRC + f + '.png')
     .ensureAlpha()
