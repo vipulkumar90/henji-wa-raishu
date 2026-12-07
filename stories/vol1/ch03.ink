@@ -206,7 +206,7 @@ VAR deferral_found = false
     -> pocket
 
 = origin
-〖原票の日付〗。六号の｜原票《げんぴょう》の、外側の日付欄。 # clue: 原票の日付 # speaker: narrator # expr: neutral # bg: hakata_dessert # en: Read the entries before sending the runner.
+〖原票の日付〗。六号の｜原票《げんぴょう》の、外側の日付欄を写した切れ端。 # clue: 原票の日付 # speaker: narrator # expr: neutral # bg: hakata_dessert # en: Read the entries before sending the runner.
 そこには、まだ「今回」と書いてある。消した跡も、破れた跡もない。 # speaker: narrator # expr: neutral # bg: hakata_dessert # en: Read the entries before sending the runner.
 ~ saw_orig = true
 + [机に戻す # en: Inspect]
@@ -220,7 +220,7 @@ VAR deferral_found = false
     -> pocket
 
 = request
-律の当番願いの控えが、綴じ袋のすみに重なって入っていた。 # speaker: narrator # expr: neutral # bg: hakata_dessert # en: Read the entries before sending the runner.
+律の当番願いの控えが、持ってきた書類入れのすみに重なって入っていた。 # speaker: narrator # expr: neutral # bg: hakata_dessert # en: Read the entries before sending the runner.
 〖木曜の希望票〗。「次の木曜　朝番　もう一度入りたい　律」。 # clue: 木曜の希望票 # speaker: narrator # expr: neutral # bg: hakata_dessert # en: Read the entries before sending the runner.
 ~ saw_request = true
 + [机に戻す # en: Inspect]

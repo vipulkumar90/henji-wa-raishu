@@ -2,7 +2,9 @@
 
 A mystery visual novel that teaches Japanese. Three cases set around Hibikino and Wakamatsu in Kitakyushu, with trips to Kokura, Hakata, Osaka, Nagoya and Tokyo. Every deduction depends on reading a real Japanese clue: a particle, a receipt, a dialect ending.
 
-**Live:** https://henji-wa-raishu.career-bloom.workers.dev (hello-world build with a sample story). **Status:** in development, engine core done, Volume 1 story in writing.
+![The reader in Chapter 6: a Tokyo workshop, dialogue with furigana and English](docs/img/reader.png)
+
+**Live:** https://henji-wa-raishu.career-bloom.workers.dev. **Status:** Volume 1 (*Who Gets the Sixth Cup?*, seven chapters from Hibikino to Tokyo and back) is playable end to end. Volumes 2 and 3 are planned.
 
 ## What it is
 - Three volumes, each with its own tone and anime art style: a cozy kappa mystery, a backstage fraud noir, and a hushed case about a recording that seems to answer back.

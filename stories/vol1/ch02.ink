@@ -44,7 +44,7 @@ VAR rung = false
 - else:
     その二つは、いつここに来たんですか。律さんが受け取った時のことを、聞いてもいいですか。 # speaker: sumi # expr: neutral # bg: kokura_counter # en: When did the two of them come in? May I ask about the day you received them, Ritsu?
 }
-どちらも、前の巡業の時に僕が受け取りました。そのあとは、台の上と｜棚《たな》の上で、並んで待っていました。 # speaker: ritsu # expr: neutral # bg: kokura_counter # en: I received both of them on the previous tour. After that they waited side by side, on the counter and on the shelf.
+どちらも、前の巡業の時に僕が受け取りました。そのあとは、台の上と｜棚《たな》の上で、並んで待っていました。控えだけは、巡業に連れて出ましたけど。 # speaker: ritsu # expr: neutral # bg: kokura_counter # en: I received both of them on the previous tour. After that the bags waited side by side, on the counter and on the shelf. Only the carbons went out on tour with me.
 受け取った日、僕もその場で控えを書きました。二枚とも、同じ書き方です。 # speaker: riku # expr: neutral # bg: kokura_counter # en: I wrote my own copy on the spot the day they came in. Both are written the same way.
 {lead == "ito":
     二杯目の人は、律さんやね。その一杯を、どっちの二袋でいれるかっちことやね。 # speaker: ito # expr: neutral # bg: kokura_counter # en: The second cup is for you, Ritsu. So the question is which pair of bags we brew it from.
@@ -180,7 +180,7 @@ VAR rung = false
 }
 ちょっと待って。そこは僕が開けるから。……｜鍵《かぎ》、鍵。 # speaker: ritsu # expr: embarrassed # bg: kokura_counter # en: Wait a moment. I'll open that myself. Where's the key, where's the key?
 律は引き出しを手のひらの幅だけ引いて、すぐに閉めた。中に、とじた紙の袋が見えた。その横に、細い字の紙が一枚。 # speaker: narrator # expr: neutral # bg: kokura_counter # en: Ritsu pulls the drawer out a hand's width and shuts it again. Inside you glimpse a stitched paper sleeve, and beside it a sheet in thin handwriting.
-鍵がない。さっきまで、首にかけていたのに。……上着かな。ちょっと探してきます。 # speaker: ritsu # expr: neutral # bg: kokura_counter # en: The key's gone. I had it round my neck a minute ago. Maybe it's in my jacket. I'll go and look.
+鍵がない。さっきまで、胸のポケットにあったのに。……上着かな。ちょっと探してきます。 # speaker: ritsu # expr: neutral # bg: kokura_counter # en: The key's gone. It was in my breast pocket a minute ago. Maybe it's in my jacket. I'll go and look.
 律が奥へ行ってしまう。鈴の紐だけが、まだ小さくゆれている。しばらく、誰も何も言わない。 # speaker: narrator # expr: neutral # bg: kokura_counter # en: Ritsu disappears into the back. Only the cord of the bell is still swaying a little. For a while nobody says anything.
 時計の針が進む。陸が二つの｜束《たば》を台の真ん中に戻し、布の｜札《ふだ》をそろえ直した。お茶は、すっかりぬるくなった。 # speaker: narrator # expr: neutral # bg: kokura_counter # en: The clock hand creeps on. Riku slides both bundles back to the middle of the counter and squares up the cloth tags. The tea has gone lukewarm.
 陸の手が、袋の口の結び目をそっとなでる。誰も、ひもには触っていない。 # speaker: narrator # expr: neutral # bg: kokura_counter # en: Riku strokes the knot at the neck of a bag. Nobody has touched the cords.
