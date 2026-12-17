@@ -198,3 +198,29 @@ it('moves to the next chapter at the end, keeping clues and saving the new chapt
   const save = readSave(storage, 1);
   expect(save.status === 'ok' && save.save.app.story).toBe('ch02');
 });
+
+it('crossing into the next volume drops the carried lead but keeps clues', () => {
+  const storage = createSafeStorage(() => undefined);
+  const list = [
+    { id: 'ch07', json: sample as Record<string, unknown>, clues: sampleClues as unknown },
+    { id: 'v2ch01', json: sample as Record<string, unknown>, clues: sampleClues as unknown },
+  ];
+  const render = mount(storage, list);
+  render().open(1, 'new');
+  for (const id of render().catalog.keys()) render().addClue(id);
+  for (let step = 0; step < 300 && render().current?.kind !== 'end'; step++) {
+    const current = render().current;
+    if (current?.kind === 'beat' && current.contradiction) {
+      for (const id of render().board.owned) render().presentClue(id);
+      if (render().current === current) render().next(current.choices.at(-1)?.index);
+      continue;
+    }
+    render().next(current?.kind === 'beat' ? current.choices[0]?.index : undefined);
+  }
+  const owned = [...render().board.owned];
+  render().nextChapter();
+  const save = readSave(storage, 1);
+  expect(save.status === 'ok' && save.save.app.story).toBe('v2ch01');
+  expect(save.status === 'ok' && save.save.app.lead).toBeUndefined();
+  expect(render().board.owned).toEqual(owned);
+});
