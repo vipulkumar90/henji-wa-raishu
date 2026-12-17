@@ -10,7 +10,7 @@
 - New catalog IDs: `十八号の入金控え`, `二十三号の入金控え`; grants only after win. `check_link` recognizes this unordered pair only after `won`.
 - Shared `紙月出荷票` remains declared once in Ch2's LIST/catalog, not redeclared here; Ch6 grants/references it by literal string. Ch6 LIST matches its two new local catalog entries; global uniqueness is retained.
 - Reveal preserves exact policy, formulas, wage posting, proof and refund promise. Sen's original archive clears Fusa; workers keep wages; actual cash counting/refund and Uta's credit correction remain Ch7.
-- 123 tagged lines, 13 stitches (silent: `derive`, `check_book`); 4,428 Japanese characters excluding ruby and metadata. English-equivalent text is below the 3,100-word aspirational table; actual line/character budget follows the writer brief.
+- 123 tagged lines, 13 stitches (silent: `derive`, `check_book`); Japanese design review adds ruby without changing displayed exhibit wording.
 - Uses registered art `cg_shadow_payroll`; casebook id below needs maintainer registration. No UI/art/cast files edited. All people, business procedures and cash handling are fictional.
 - UNVERIFIED specifics excluded: train services/fares/platforms, regional-frequency claims, dialect TTS, silhouette equivalence. The postcard travels from Honjo; no geographical claim places that tale at Kappabashi.
 
@@ -30,19 +30,10 @@ shadow_pond: {
 
 Fact basis: `docs/story/vol2-factcheck.md`, L120/L154 verified row (Sumida Ward, Kinshibori Park). Award `# yokai: shadow_pond` after reconciliation only.
 
-## REPORT (fallback: protected .agents report destination rejected)
+## Japanese and design review
 
-SUMMARY
-status: partial (chapter done; required report path blocked by workspace permissions).
-files changed: stories/vol2/ch06.{ink,clues.json,meta.json}; src/engine/v2ch06.test.ts; docs/story/v2ch06-notes.md.
-verified: own Vitest 6/6; npm run ink; npm run lint; npx tsc -b; scoped Prettier passed.
-open questions: none; maintainer merges CASEBOOK and copies this report to .agents/work/vol2/reports/ch6.md.
----
-Script: ch06.ink:14 v2_tokyo; 235 source lines, 123 tagged lines, 4,428 Japanese characters excluding ruby/metadata, 13 stitches. Both leads reach chapter_end.
-Mechanic: ch06.ink:126 derives pairs; :153 grades all four marks plus owned 紙月出荷票. Unique win false/true/true/false (い・う); :167 resets all fields after tea; :234 gates unordered board links after won.
-Reveal: ch06.ink:175 authenticates receipts, clears Fusa, preserves pinned wage/proof/refund strings and crew wages; :219 awards Honjo postcard. Refund counting/credit repair remain Ch7.
-Catalog: ch06.clues.json:1 registers 十八号の入金控え and 二十三号の入金控え. 紙月出荷票 registered once in Ch2, granted locally at ch06.ink:55. Global scan: one occurrence per ID. Meta :2 decisive forms; :10 silent stitches.
-Tests: v2ch06.test.ts:26 all 16 drafts/both leads; :59 exhibit/ownership/board; :88 H/G/C/R; :109 save/reload; :132 four masked pairs; :152 pinned strings/catalog/card.
-Commands (Bash, stdin /dev/null): npx vitest run src/engine/v2ch06.test.ts => 6 passed; npm run ink, npm run lint, npx tsc -b => exit 0. Scoped Prettier passed. Compilation emitted src/generated/vol2/ch06.json; no other chapters hand-edited.
-Deviation: English text below 3,100-word table; brief's 120–135-line/3,300–4,500-character budget met. Dispatch not redeclared, preserving global uniqueness. CASEBOOK in notes:22 per override. UI unchanged; no commit/push/publication.
-UNVERIFIED train specifics, dialect frequency/TTS and silhouette equivalence omitted. Maintainer merges shadow_pond; cg_shadow_payroll already registered. Required .agents report write and escalated retry both rejected by permissions; report preserved here.
+- Added readings to advanced scene, retail, workshop and custody terms, including dense evidence and editable choices. Clue IDs and `〖clue〗` contents stay literal.
+- Protected English retains the bible H/G/C/R copy sheet; exact Japanese assertions now compare ruby-stripped display text.
+- Quoted the four kana labels, identified the tea writer without implying a sale, fixed the short table leg, repaired yen symbols, and dated the shortfall to opening night.
+- Complete-draft failures still spend their story beat and clear every move field. Authenticated leaves, wages, refund counting and credit restoration retain their scheduled reveals.
+- Full review and current verification: `review-v2-ch05 ch06 ch07.md`. No new factual claims or UNVERIFIED assertions.

@@ -2,9 +2,12 @@
   {
     "id": "保管の掲示",
     "kind": "sign",
-    "titleJa": "開演前からの掲示",
+    "titleJa": "｜開演《かいえん》前からの｜掲示《けいじ》",
     "titleEn": "The posted notice",
-    "lines": ["K-06の｜原画《げんが》についての決まり。", "引き渡すまで、保管は制作側"],
+    "lines": [
+      "K-06の｜原画《げんが》についての決まり。",
+      "｜引き渡す《ひきわたす》まで、｜保管《ほかん》は｜制作側《せいさくがわ》"
+    ],
     "enLines": ["Read the notice beside the program."]
   }
 ]

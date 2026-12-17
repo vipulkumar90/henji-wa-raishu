@@ -283,7 +283,7 @@ describe('Volume 2 Chapter 2 Ink', () => {
     expect(
       contentLines.some((line) => plain(line.text).includes('店の鍵も、わたしが持ってた')),
     ).toBe(true);
-    expect(contentLines.some((line) => line.text.includes('博多で、晩ごはん'))).toBe(true);
+    expect(contentLines.some((line) => plain(line.text).includes('博多で、晩ごはん'))).toBe(true);
   });
 
   it('never prints a decisive Japanese form in English text', () => {

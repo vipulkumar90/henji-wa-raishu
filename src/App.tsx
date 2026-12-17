@@ -111,7 +111,7 @@ export default function App() {
         </div>
         {boardOpen && (
           <div className="board-wrap">
-            <Route chapter={game.chapter} />
+            <Route chapter={game.chapter % 7} />
             <Board
               state={game.board}
               catalog={game.catalog}

@@ -5,8 +5,11 @@ import dispatch from '../../stories/vol2/ch02.clues.json';
 import local from '../../stories/vol2/ch06.clues.json';
 import source from '../../stories/vol2/ch06.ink?raw';
 import meta from '../../stories/vol2/ch06.meta.json';
+import { parseLine } from './markup';
 import { tagValues } from './story';
 import { declaredNames, walkChapter } from './walk';
+
+const plain = (text: string) => text.replace(/｜([^《]+)《[^》]+》/g, '$1');
 
 const stock = '紙月出荷票';
 const pair = ['十八号の入金控え', '二十三号の入金控え'];
@@ -72,7 +75,7 @@ describe('Volume 2 Chapter 6: reconcile', () => {
           expect(story.variablesState.$('proposed_pair')).toBe('い・う');
           story.variablesState.$('submitted_clue', clue);
           story.ChooseChoiceIndex(
-            story.currentChoices.find((c) => c.text === '紙を添えて、本を閉じる')!.index,
+            story.currentChoices.find((c) => plain(c.text) === '紙を添えて、本を閉じる')!.index,
           );
           while (story.canContinue) story.Continue();
           const won = clue === stock && owned;
@@ -102,6 +105,10 @@ describe('Volume 2 Chapter 6: reconcile', () => {
       for (const line of walk.lines.filter((l) => l.text)) {
         for (const key of ['speaker', 'expr', 'bg'])
           expect(tagValues(line.tags, key)).toHaveLength(1);
+        for (const segment of parseLine(line.text)) {
+          if (segment.kind === 'text') expect(segment.base).not.toMatch(/[｜《》〖〗]/);
+          if (segment.kind === 'ruby') expect(segment.reading).toMatch(/^[ぁ-ゖァ-ヺー]+$/);
+        }
       }
     }
   });
@@ -136,7 +143,7 @@ describe('Volume 2 Chapter 6: reconcile', () => {
       );
       expect(leaves).toHaveLength(4);
       const mask = (text: string) =>
-        text
+        plain(text)
           .slice(2)
           .replace(/代金八千円(?:を頂戴しました|の品をお取り置きします)/g, '代金八千円＿＿');
       expect(mask(leaves[0].text)).toBe(mask(leaves[1].text));
@@ -158,10 +165,10 @@ describe('Volume 2 Chapter 6: reconcile', () => {
       '一枚しかないK-06の代金を、センはアヤさんとジンさんの二人から頂戴したと書いた。',
       '今、僕が立て替えて返します。来週の制作料で穴埋めします。',
     ])
-      expect(source).toContain(text);
+      expect(plain(source)).toContain(text);
     expect(source.indexOf('# yokai: shadow_pond')).toBeGreaterThan(source.indexOf('= reconcile'));
     expect(local.map((c) => c.id)).toEqual(pair);
     expect(dispatch.some((c) => c.id === stock)).toBe(true);
-    expect(source).not.toContain('??');
+    expect(plain(source)).not.toContain('??');
   });
 });

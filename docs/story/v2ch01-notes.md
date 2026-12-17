@@ -29,11 +29,11 @@ Maintainer: append `paper_kappa` to `noteIds` and add the object below to `cards
 ```json
 {
   "paper_kappa": {
-  "kind": "note",
-  "titleJa": "トキの紙の小指",
-  "titleEn": "Toki's Paper Finger",
-  "ja": "火野葦平の『石と釘』では、山伏が二組の河童を高塔山の下に閉じこめる。この曲がった紙の小指は、架空の影絵の会「ペーパームーン」のためにトキが作った絵。前の河童のカードにはさむ、創作の付録。",
-  "en": "In Hino Ashihei's Stone and Nail, a mountain ascetic seals two rival bands of kappa beneath Takatōyama. This crooked paper finger is Toki's fictional illustration for Paper Moon, inserted beside the earlier kappa card. It is not a detail from the older tale."
+    "kind": "note",
+    "titleJa": "トキの紙の小指",
+    "titleEn": "Toki's Paper Finger",
+    "ja": "火野葦平の『石と釘』では、山伏が二組の河童を高塔山の下に閉じこめる。この曲がった紙の小指は、架空の影絵の会「ペーパームーン」のためにトキが作った絵。前の河童のカードにはさむ、創作の付録。",
+    "en": "In Hino Ashihei's Stone and Nail, a mountain ascetic seals two rival bands of kappa beneath Takatōyama. This crooked paper finger is Toki's fictional illustration for Paper Moon, inserted beside the earlier kappa card. It is not a detail from the older tale."
   }
 }
 ```
@@ -61,6 +61,7 @@ Files changed: stories/vol2/ch01.{ink,clues.json,meta.json}, src/engine/v2ch01.t
 Verified: own Vitest file 10/10; npm run ink; npm run lint; npx tsc -b; scoped Prettier.
 Open: maintainer card/art registration and copying this report into the protected destination.
 ---
+
 stories/vol2/ch01.ink:14–109 stages exact lead choice, common testimony, terms, unrelated lessons, credit and 20:00 complaint. 130 tagged lines; 3,682 Japanese characters excluding ruby; approximately 2,500 English words.
 stories/vol2/ch01.ink:111–175 implements freeze/mark/present. Unique win: live hat + recorded bow + owned 進行表. Failed attempts reset both marks and attachment after a scene beat. Fifteen stitches, one silent.
 stories/vol2/ch01.ink:177–228 withdraws bow as presence evidence, then opens booth directions, grants paper_kappa and ends both leads at chapter_end. Unordered board link is false before commitment and true afterward.
@@ -69,3 +70,9 @@ src/engine/v2ch01.test.ts:32: 10 tests pass, including all 18 drafts/attachments
 docs/story/v2ch01-notes.md:25 supplies CASEBOOK objects. No UI edits. English is below the approximate route allowance; Japanese density meets the brief. Windows <NUL replaces Bash </dev/null.
 Ink compilation, lint, TypeScript and scoped Prettier passed. Required compilation regenerated available chapter JSON; none was manually edited or reverted.
 Remaining: protected report copy, art/cast/card registration and audience-seat production check. Drawing fallback specified; no unverified stage-match, timetable or dialect-audio claims. No commit, push or publication.
+
+## Japanese/design review · 2026-12-18
+
+Clarified the demonstration as a practice puppet; K-06 stays absent. Jin remembers papers left at his shop, consistent with Ch4 forwarding. Added first-use and catalog readings outside clue spans; literal cues/terms stay intact. Corrected report tense, book-spine wording and small translation mismatches.
+
+The full review is in `docs/story/review-v2-ch01 ch02 ch03 ch04.md`. Both leads retain the same whole-draft retries and protected evidence. Live deduction/retry English intentionally follows bible H/G/C/R, rather than translating decisive Japanese.

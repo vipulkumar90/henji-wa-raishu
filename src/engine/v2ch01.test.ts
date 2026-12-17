@@ -149,7 +149,14 @@ describe('Volume 2 Chapter 1', () => {
         /hat (?:was |as )?live|bow (?:was |as )?playback|only the bow|shutter|operator stands clear|lamp is cut/i,
       );
     }
-    expect(lines.find((line) => line.text.includes('投影の口は閉める'))?.stitch).toBe('booth');
+    expect(
+      lines.find((line) =>
+        parseLine(line.text)
+          .map((part) => part.base)
+          .join('')
+          .includes('投影の口は閉める'),
+      )?.stitch,
+    ).toBe('booth');
     expect(lines.find((line) => line.text.includes('その灯りを切る'))?.stitch).toBe('booth');
     expect(source).toContain('白黒の図');
   });

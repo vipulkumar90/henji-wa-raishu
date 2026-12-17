@@ -23,3 +23,9 @@ shadow_minoh_sketch: {
   en: 'At an October festival in Minoh, a tengu carries bamboo. This illustration is fiction from Paper Moon’s touring sketchbook, opened indoors in an Osaka rehearsal room.',
 },
 ```
+
+## Japanese/design review · 2026-12-18
+
+Replaced 電話帳 (a directory) with 電話の帳面 (the call book), made the job-index copy arrive before it is read, and smoothed the drying line. Added first-use/catalog readings; promised walk and signed actual transfer remain separate.
+
+The full review is in `docs/story/review-v2-ch01 ch02 ch03 ch04.md`. Both leads retain the same whole-draft retries and protected evidence. Live deduction/retry English intentionally follows bible H/G/C/R, rather than translating decisive Japanese.

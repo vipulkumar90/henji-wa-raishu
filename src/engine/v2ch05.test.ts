@@ -9,6 +9,8 @@ import { parseLine } from './markup';
 import { tagValues } from './story';
 import { declaredNames, walkChapter } from './walk';
 
+const plain = (text: string) => text.replace(/｜([^《]+)《[^》]+》/g, '$1');
+
 const H = "Read the maker's order before authorizing work.";
 const G = '工房 = workshop';
 const C = 'Inspect / Mark / Revise / Authorize';
@@ -75,7 +77,7 @@ describe('Volume 2 Chapter 5: authorize the Nagoya order', () => {
         if (story.variablesState.$('won')) {
           winners.push(mask);
           expect(story.currentChoices).toHaveLength(0);
-          expect(lines.some((line) => line.text.includes('額だけだがね。'))).toBe(true);
+          expect(lines.some((line) => plain(line.text).includes('額だけだがね。'))).toBe(true);
         } else {
           expect(lines.some((line) => tagValues(line.tags, 'en').includes(R))).toBe(true);
           expect(fields.map((name) => story.variablesState.$(name))).toEqual([
@@ -85,7 +87,7 @@ describe('Volume 2 Chapter 5: authorize the Nagoya order', () => {
             true,
           ]);
           expect(
-            story.currentChoices.filter((choice) => choice.text.includes('この案')),
+            story.currentChoices.filter((choice) => plain(choice.text).includes('この案')),
           ).toHaveLength(1);
           expect(
             lines.some((line) =>
@@ -102,7 +104,7 @@ describe('Volume 2 Chapter 5: authorize the Nagoya order', () => {
     const story = fresh();
     settle(story);
     const choose = (part: string) => {
-      const choice = story.currentChoices.find((entry) => entry.text.includes(part));
+      const choice = story.currentChoices.find((entry) => plain(entry.text).includes(part));
       expect(choice, part).toBeDefined();
       story.ChooseChoiceIndex(choice!.index);
       settle(story);
@@ -122,7 +124,7 @@ describe('Volume 2 Chapter 5: authorize the Nagoya order', () => {
     ]);
     expect(restored.variablesState.$('won')).toBe(false);
     expect(restored.EvaluateFunction('check_link', pair)).toBe(false);
-    const submit = restored.currentChoices.find((choice) => choice.text.includes('この案'))!;
+    const submit = restored.currentChoices.find((choice) => plain(choice.text).includes('この案'))!;
     restored.ChooseChoiceIndex(submit.index);
     settle(restored);
     expect(restored.variablesState.$('won')).toBe(true);
@@ -155,7 +157,7 @@ describe('Volume 2 Chapter 5: authorize the Nagoya order', () => {
           expect(
             line.tags.some((tag) => /bg: (cg_shadow_aperture|nagoya_frame_bench)/.test(tag)),
           ).toBe(false);
-          expect(line.text).not.toContain('額だけだがね。');
+          expect(plain(line.text)).not.toContain('額だけだがね。');
         }
       }
       for (const text of [H, G, C, R])
@@ -169,23 +171,23 @@ describe('Volume 2 Chapter 5: authorize the Nagoya order', () => {
 
   it('uses the counter-neutral order and preserves the prescribed row order and closed-job literals', () => {
     const order = '見本と同じ大きさの開口部がある額／数量 2';
-    expect(source).toContain(order);
-    expect(source).not.toContain('額　二点');
-    expect(catalogJson[0].lines).toContain(order);
+    expect(plain(source)).toContain(order);
+    expect(plain(source)).not.toContain('額　二点');
+    expect(catalogJson[0].lines.map(plain)).toContain(order);
     const rows = [
       '見本を使って枠を組む',
       '見本を使って輪郭をなぞる',
       '見本を使って内側の幅と高さをそろえる',
       '見本を使って線に沿って紙を切り抜く',
     ];
-    expect(rows.map((row) => source.indexOf(row))).toEqual(
-      rows.map((row) => source.indexOf(row)).sort((a, b) => a - b),
+    expect(rows.map((row) => plain(source).indexOf(row))).toEqual(
+      rows.map((row) => plain(source).indexOf(row)).sort((a, b) => a - b),
     );
     for (const literal of ['開演前日 K-06 返送', 'K-06受領（返却品）', '額だけだがね。'])
-      expect(source).toContain(literal);
+      expect(plain(source)).toContain(literal);
     // Mask the entire noun phrase, including its reading; the surviving quantity has no counter.
     expect(order.replace(meta.decisive[0], '＿＿')).toBe('＿＿／数量 2');
-    expect(source).toContain('紙の人形を作る案');
+    expect(plain(source)).toContain('紙の人形を作る案');
   });
 
   it('grants exactly two unique catalog clues, well-formed markup and the card on either lead', () => {

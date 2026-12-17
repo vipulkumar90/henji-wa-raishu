@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-// One stop per Vol.1 chapter, in play order.
+// One stop per chapter, in play order; every volume has seven chapters on this same route.
 const stops = [
   { ja: '響野・若松', en: 'Hibikino · Wakamatsu' },
   { ja: '小倉', en: 'Kokura' },

@@ -1,5 +1,6 @@
 # V2 Ch5 — Nagoya (`v2_nagoya`)
-122 tagged lines; 3,597 Japanese characters excluding ruby readings (4,319 text characters with punctuation/spaces); 14 stitches.
+
+122 tagged lines; 14 stitches. Japanese design review adds ruby without changing displayed exhibit wording.
 Clues: `注文書`, `返却品の受領控え`; both granted at intake for standalone replay; no other chapter's catalog is redeclared.
 Verb: redline. Four persistent boolean fields `frame, edge, size, shape`; true means retain. All begin true.
 Only true/false/true/false (rows 1+3) sets `won`; all other 15 drafts reset all four fields to true after the tracing-paper/closing-time beat.
@@ -19,7 +20,15 @@ Maintainer: register `nagoya_frame_bench`, `cg_shadow_aperture`, maker/Vol2 spea
 CASEBOOK
 `yokaiIds`: append `shadow_roof_stencil`; grant uses `# yokai: shadow_roof_stencil`.
 `cards` object: `{ id: 'shadow_roof_stencil', titleJa: '工房の屋根の型紙', titleEn: 'The Workshop Roof Stencil', ja: '名古屋城の屋根の鯱は、水を呼び、火を防ぐと考えられていた。雨糸工房の型紙は、この物語の中の作り物。', en: "Nagoya Castle's roof creatures were believed to summon water against fire. Rainthread Workshop's stencil is fictional." }`
-Verification: own Vitest 7/7; lint passed. `npm run ink` compiled Ch5 then failed on Ch6 line 1 malformed identifiers; `npx tsc -b` failed only in `src/engine/v2ch04.test.ts` (TS2591, TS7006).
+Verification after Japanese/design review: 280 engine tests pass; Ink compilation, lint and TypeScript build pass. See `review-v2-ch05 ch06 ch07.md`.
 Formatting limited to own TS/JSON files. Required compile emits generated artifacts; no generated, UI, engine implementation or other chapter source was manually edited.
 No new clue IDs or mystery changes. Ch1 notes template `docs/story/ch01-notes.md` is absent; Ch2/Ch7 notes supplied conventions instead.
 Report destination `.agents/work/vol2/reports/ch5.md` could not be written: normal write and escalation both returned `approval request failed`; final response contains the report for the maintainer.
+
+## Japanese and design review
+
+- Added readings to advanced scene, retail, workshop and custody terms, including dense evidence and editable choices. Clue IDs and `〖clue〗` contents stay literal.
+- Protected English retains the bible H/G/C/R copy sheet; exact Japanese assertions now compare ruby-stripped display text.
+- Clarified Riku numbering copied papers, the slipped wrist loop, the maker lifting the cloth, and the English reference to each paper. The counter-neutral `数量 2` order remains the pre-existing panel exception.
+- Complete-draft failures still spend their story beat and clear every move field. Authenticated leaves, wages, refund counting and credit restoration retain their scheduled reveals.
+- Full review and current verification: `review-v2-ch05 ch06 ch07.md`. No new factual claims or UNVERIFIED assertions.

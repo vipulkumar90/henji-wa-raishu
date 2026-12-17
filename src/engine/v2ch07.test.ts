@@ -9,6 +9,8 @@ import { parseLine } from './markup';
 import { tagValues } from './story';
 import { declaredNames, walkChapter } from './walk';
 
+const plain = (text: string) => text.replace(/｜([^《]+)《[^》]+》/g, '$1');
+
 const H = 'Read the notice beside the program.';
 const G = '鉛筆 = pencil';
 const R = 'Fusa sets the page again.';
@@ -91,10 +93,10 @@ describe('Volume 2 Chapter 7', () => {
               if (story.variablesState.$('won')) {
                 wins++;
                 expect([credit, before, after, recipient]).toEqual([true, true, false, 'sen']);
-                expect(text).toContain('第二巻');
+                expect(plain(text)).toContain('第二巻');
               } else {
-                expect(text).toContain('最初の｜番組《ばんぐみ》の山');
-                expect(story.currentChoices.map((choice) => choice.text)).toEqual([
+                expect(plain(text)).toContain('最初の番組の山');
+                expect(story.currentChoices.map((choice) => plain(choice.text))).toEqual([
                   '台からやり直す',
                 ]);
                 expect(
@@ -142,7 +144,7 @@ describe('Volume 2 Chapter 7', () => {
       loaded.state.LoadJson(saved);
       expect(loaded.variablesState.$('after')).toBe(after);
       expect(loaded.variablesState.$('won')).toBe(false);
-      expect(loaded.currentChoices.map((choice) => choice.text)).toEqual([
+      expect(loaded.currentChoices.map((choice) => plain(choice.text))).toEqual([
         'この案を印刷する',
         '書く場所へ戻る',
         '紙を見直す',
@@ -157,7 +159,7 @@ describe('Volume 2 Chapter 7', () => {
       expect(loaded.variablesState.$('won')).toBe(!after);
     }
     // The only precommitment endpoint is the original notice; there is no Japanese paraphrase.
-    const protectedText = source.split('= accepted')[0];
+    const protectedText = plain(source.split('= accepted')[0]);
     expect(protectedText.match(/引き渡すまで/g)).toHaveLength(1);
     expect(protectedText).not.toMatch(/そこで.*終わ|十七時.*責任.*ない/);
   });
@@ -165,7 +167,7 @@ describe('Volume 2 Chapter 7', () => {
   it('locally grants the shared handover without duplicating its global catalog entry', () => {
     expect(catalog.errors).toEqual([]);
     expect([...catalog.clues.keys()]).toEqual(['保管の掲示']);
-    expect(source).toContain('LIST clues = 保管の掲示');
+    expect(plain(source)).toContain('LIST clues = 保管の掲示');
     for (const { walk } of runs)
       expect([...walk.grants].sort()).toEqual(['保管の掲示', '受渡記録']);
     for (const pinned of [
@@ -175,7 +177,7 @@ describe('Volume 2 Chapter 7', () => {
       '十七時。制作の台。空の額あり。点検用',
       '販売と返金：制作、セン',
     ])
-      expect(source).toContain(pinned);
+      expect(plain(source)).toContain(pinned);
   });
 
   it('allows only the unordered custody link after printing and keeps it pure', () => {
@@ -199,7 +201,7 @@ describe('Volume 2 Chapter 7', () => {
   it('keeps the refund, wages, permission, full credit and later-volume boundary on stage', () => {
     for (const { walk } of runs) {
       expect(walk.tagsSeen).toContain('note: shadow_last_bow');
-      const text = walk.lines.map((line) => line.text).join('');
+      const text = walk.lines.map((line) => plain(line.text)).join('');
       for (const beat of [
         '七、八。八千円',
         'みんなに払った分は、返してもらいません',
@@ -209,7 +211,7 @@ describe('Volume 2 Chapter 7', () => {
       ]) {
         expect(text).toContain(beat);
       }
-      expect(source).toContain('# bg: cg_shadow_program');
+      expect(plain(source)).toContain('# bg: cg_shadow_program');
       expect(text).not.toMatch(/豆の伝票|封じた封筒|宛名の写真/);
     }
   });
