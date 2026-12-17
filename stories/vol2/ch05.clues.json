@@ -1,0 +1,18 @@
+[
+  {
+    "id": "注文書",
+    "kind": "slip",
+    "titleJa": "二番の紙",
+    "titleEn": "Inspect",
+    "lines": ["二番／トキの署名／受け取り前", "見本と同じ大きさの開口部がある額／数量 2"],
+    "enLines": ["Read the maker's order before authorizing work."]
+  },
+  {
+    "id": "返却品の受領控え",
+    "kind": "slip",
+    "titleJa": "一番の紙",
+    "titleEn": "Inspect",
+    "lines": ["一番／終了／トキの署名", "開演前日 K-06 返送", "K-06受領（返却品）／会社の署名"],
+    "enLines": ["Inspect"]
+  }
+]

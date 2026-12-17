@@ -75,8 +75,11 @@ describe.each(chapters)('$id', ({ id, path, source }) => {
     expect(listed, 'LIST clues').toBeDefined();
     const catalogIds = [...catalog.clues.keys()];
     expect([...(listed ?? [])].sort()).toEqual([...catalogIds].sort());
-    for (const clue of tagValues(everyTag, 'clue'))
-      expect(catalogIds, `clue ${clue}`).toContain(clue);
+    // A clue granted again in a later chapter (carried over) lives in an earlier chapter's catalog.
+    const anyId = new Set(
+      (Object.values(catalogs) as { id: string }[][]).flatMap((c) => c.map((x) => x.id)),
+    );
+    for (const clue of tagValues(everyTag, 'clue')) expect(anyId, `clue ${clue}`).toContain(clue);
   });
 
   it('uses only known speakers, expressions, backgrounds and casebook ids', () => {

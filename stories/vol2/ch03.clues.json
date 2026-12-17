@@ -1,0 +1,21 @@
+[
+  {
+    "id": "十八号のレシート",
+    "kind": "slip",
+    "titleJa": "十八号のレシート",
+    "lines": ["十八号。アヤが夕食に持ってきた紙。", "お預り一万円／お釣二千円"],
+    "titleEn": "Slip eighteen",
+    "enLines": ["Use the slip Aya brought to supper."]
+  },
+  {
+    "id": "料金表",
+    "kind": "sign",
+    "titleJa": "料金表",
+    "lines": [
+      "代金（税込） 八千円／予約金 二千円（代金の一部）",
+      "取り置きのみ。ご入金は別途記録します。"
+    ],
+    "titleEn": "Posted terms",
+    "enLines": ["Use the slip Aya brought to supper."]
+  }
+]

@@ -5,6 +5,10 @@ export const yokaiIds = [
   'painted_clay',
   'castle_shachi',
   'okiteke_hori',
+  'shadow_fox_bell',
+  'shadow_minoh_sketch',
+  'shadow_roof_stencil',
+  'shadow_pond',
 ] as const;
 
 export const noteIds = [
@@ -13,6 +17,9 @@ export const noteIds = [
   'dotonbori',
   'kitchen_street',
   'harbour',
+  'paper_kappa',
+  'shadow_hakata_clay',
+  'shadow_last_bow',
 ] as const;
 
 export type Card = {
@@ -94,5 +101,54 @@ export const cards: Record<string, Card> = {
     titleEn: 'Harbour',
     ja: '若松は、筑豊の石炭を積み出した港。海沿いには、古い商業の建物が残っている。',
     en: 'Wakamatsu shipped coal from Chikuhō. Historic commercial buildings survive along the waterfront.',
+  },
+  paper_kappa: {
+    kind: 'note',
+    titleJa: 'トキの紙の小指',
+    titleEn: "Toki's Paper Finger",
+    ja: '火野葦平の『石と釘』では、山伏が二組の河童を高塔山の下に閉じこめる。この曲がった紙の小指は、架空の影絵の会「ペーパームーン」のためにトキが作った絵。前の河童のカードにはさむ、創作の付録。',
+    en: "In Hino Ashihei's Stone and Nail, a mountain ascetic seals two rival bands of kappa beneath Takatōyama. This crooked paper finger is Toki's fictional illustration for Paper Moon, inserted beside the earlier kappa card. It is not a detail from the older tale.",
+  },
+  shadow_fox_bell: {
+    kind: 'yokai',
+    titleJa: '包み紙の白いきつね',
+    titleEn: 'A white fox in wrapping paper',
+    ja: '小倉三鈴の土鈴の一つは、地元の歌舞伎「小笠原騒動」の白い狐をかたどっている。トキが残りの包み紙で切った狐は、紙月の創作。',
+    en: 'One of the Kokura Misuzu clay bells depicts the white fox from the local kabuki play Ogasawara Sōdō. Toki’s fox cut from leftover wrapping paper is fictional, made for Paper Moon.',
+  },
+  shadow_hakata_clay: {
+    kind: 'note',
+    titleJa: '夕食の布と博多人形',
+    titleEn: 'Supper cloth and painted clay',
+    ja: '博多人形は、素焼きのあとで色をつける。色の前に、白い下地を塗ることもある。アヤの絵はがきと夕食の布の絵は、この物語のための創作。',
+    en: "Hakata dolls are painted after unglazed firing. A white ground may be applied before the colour. Aya's postcard and the supper-cloth illustration are fiction made for this story.",
+  },
+  shadow_minoh_sketch: {
+    kind: 'yokai',
+    titleJa: '旅の絵帳の天狗',
+    titleEn: 'Tengu in the Touring Sketchbook',
+    ja: '箕面では、十月の祭りに竹を持つ天狗が出る。この絵は、ペーパームーン一座の作り話。大阪の稽古部屋で開いた旅の絵帳の一枚。',
+    en: 'At an October festival in Minoh, a tengu carries bamboo. This illustration is fiction from Paper Moon’s touring sketchbook, opened indoors in an Osaka rehearsal room.',
+  },
+  shadow_roof_stencil: {
+    kind: 'yokai',
+    titleJa: '工房の屋根の型紙',
+    titleEn: 'The Workshop Roof Stencil',
+    ja: '名古屋城の屋根の鯱は、水を呼び、火を防ぐと考えられていた。雨糸工房の型紙は、この物語の中の作り物。',
+    en: "Nagoya Castle's roof creatures were believed to summon water against fire. Rainthread Workshop's stencil is fictional.",
+  },
+  shadow_pond: {
+    kind: 'yokai',
+    titleJa: '本所の置いてけ堀',
+    titleEn: 'The Honjo pond tale',
+    ja: '本所の「置いてけ堀」の話では、魚をつった人に、魚を置いていけという声がする。空のかごは、紙月の旅でトキが描き足した架空の絵。',
+    en: 'In Honjo’s Leave-it-behind Moat tale, anglers hear a demand to leave their catch. Toki’s empty basket is a fictional addition from Paper Moon’s trip.',
+  },
+  shadow_last_bow: {
+    kind: 'note',
+    titleJa: '最後のおじぎ',
+    titleEn: 'The Last Bow',
+    ja: '【創作】ペーパームーンでは、最後のおじぎに紙人形を使う前に、持ち主に聞く。アヤの開いた手の上へ、原画が戻る。この物語の一座だけの決まりで、土地の伝承ではない。',
+    en: "Fiction: Paper Moon asks the owner before using the cut-paper figure for the final bow. The master returns to Aya's open palm. This is a private custom of the fictional troupe, not a local tradition.",
   },
 };

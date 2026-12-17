@@ -1,0 +1,50 @@
+[
+ {
+  "id": "portrait_maker_smile",
+  "ok": true
+ },
+ {
+  "id": "portrait_maker_serious",
+  "ok": true
+ },
+ {
+  "id": "bg_cafe_shadow_screen",
+  "ok": true
+ },
+ {
+  "id": "bg_hakata_supper_counter",
+  "ok": true
+ },
+ {
+  "id": "bg_nagoya_frame_bench",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_bow",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_crate",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_supper",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_knock",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_aperture",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_payroll",
+  "ok": true
+ },
+ {
+  "id": "cg_shadow_program",
+  "ok": true
+ }
+]

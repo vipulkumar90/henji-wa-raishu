@@ -1,0 +1,26 @@
+[
+  {
+    "id": "十八号の入金控え",
+    "kind": "slip",
+    "titleJa": "十八号の入金控え",
+    "lines": [
+      "〖十八号の入金控え〗",
+      "十八号／アヤ／セン／K-06原画／税込八千円",
+      "代金八千円を頂戴しました",
+      "署名：セン。元の紙と照合済み。"
+    ],
+    "enLines": ["An authenticated seller acknowledgment, filed after reconciliation."]
+  },
+  {
+    "id": "二十三号の入金控え",
+    "kind": "slip",
+    "titleJa": "二十三号の入金控え",
+    "lines": [
+      "〖二十三号の入金控え〗",
+      "二十三号／ジン／セン／K-06原画／税込八千円",
+      "代金八千円を頂戴しました",
+      "署名：セン。元の紙と照合済み。"
+    ],
+    "enLines": ["An authenticated seller acknowledgment, filed after reconciliation."]
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "保管の掲示",
+    "kind": "sign",
+    "titleJa": "開演前からの掲示",
+    "titleEn": "The posted notice",
+    "lines": ["K-06の｜原画《げんが》についての決まり。", "引き渡すまで、保管は制作側"],
+    "enLines": ["Read the notice beside the program."]
+  }
+]

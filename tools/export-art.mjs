@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { readdirSync } from 'node:fs';
 // Sources: docs/art/ch1 and docs/art/vol1. bg_<id>.png -> bg/<id>.webp, cg_<id>.png -> bg/cg_<id>.webp,
 // portrait_<character>_<expression>.png -> chars/<character>_<expression>.webp (grey backdrop cut out).
-const DIRS = ['docs/art/ch1/', 'docs/art/vol1/'];
+const DIRS = ['docs/art/ch1/', 'docs/art/vol1/', 'docs/art/vol2/'];
 const chars = {};
 for (const dir of DIRS)
   for (const f of readdirSync(dir)) {

@@ -1,7 +1,7 @@
-// Contact sheet of docs/art/vol1 art (bg, cg, portraits) -> docs/shots/vol1-contact.jpg. Optional arg: regex on file name.
+// Contact sheet of docs/art/vol1 art (bg, cg, portraits) -> docs/shots/vol2-contact.jpg. Optional arg: regex on file name.
 import sharp from 'sharp';
 import { readdirSync } from 'node:fs';
-const dir = 'docs/art/vol1/';
+const dir = 'docs/art/vol2/';
 const only = process.argv[2] ? new RegExp(process.argv[2]) : null;
 const files = readdirSync(dir).filter(
   (f) => /^(bg_|cg_|portrait_[a-z]+_[a-z]+\.png)/.test(f) && (!only || only.test(f)),
@@ -29,5 +29,5 @@ await sharp({
 })
   .composite(tiles)
   .jpeg({ quality: 70 })
-  .toFile('docs/shots/vol1-contact.jpg');
+  .toFile('docs/shots/vol2-contact.jpg');
 console.log(files.join(' '));
