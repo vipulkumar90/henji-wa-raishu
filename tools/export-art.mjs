@@ -53,7 +53,23 @@ for (const [id, file] of Object.entries(chars)) {
     push(x, y + 1);
     push(x, y - 1);
   }
-  for (let k = 0; k < w * h; k++) if (seen[k]) data[k * 4 + 3] = 0;
+  // Backdrop enclosed by the figure (between arm and body): only large, near-flat patches of the backdrop colour.
+  for (let start = 0; start < w * h; start++) {
+    if (seen[start] || dist(start * 4) > 9) continue;
+    const patch = [start];
+    seen[start] = 2;
+    for (let n = 0; n < patch.length; n++) {
+      const k = patch[n];
+      const x = k % w;
+      for (const next of [x + 1 < w ? k + 1 : -1, x ? k - 1 : -1, k + w, k - w])
+        if (next >= 0 && next < w * h && !seen[next] && dist(next * 4) <= 14) {
+          seen[next] = 2;
+          patch.push(next);
+        }
+    }
+    if (patch.length > (w * h) / 6000) for (const k of patch) seen[k] = 1;
+  }
+  for (let k = 0; k < w * h; k++) if (seen[k] === 1) data[k * 4 + 3] = 0;
   // 1px feather on the cut edge
   const a = Uint8Array.from({ length: w * h }, (_, k) => data[k * 4 + 3]);
   for (let y = 1; y < h - 1; y++)

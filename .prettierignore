@@ -3,3 +3,4 @@ node_modules
 .agents
 docs/*.md
 *.md
+src/generated/case1/words.json

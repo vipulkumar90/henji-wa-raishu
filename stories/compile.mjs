@@ -15,7 +15,7 @@ const chapters = volumes.flatMap((volume) =>
     .sort(),
 );
 
-for (const name of ['sample.ink', ...chapters]) {
+for (const name of ['sample.ink', 'case1/case1.ink', ...chapters]) {
   const source = new URL(name, import.meta.url);
   const json = compileInk(readFileSync(source, 'utf8'), name);
   const filepath = fileURLToPath(

@@ -1,0 +1,60 @@
+{
+  "genpyo": {
+    "title": "原票",
+    "en": "Original order",
+    "lines": [
+      ["genpyo1", "六号　水曜日　朝の受付"],
+      ["genpyo2", "注文主　奈保"],
+      ["genpyo3", "今回の便でお願いします。次回には回さないでください。"]
+    ]
+  },
+  "furikae": {
+    "title": "振替票",
+    "en": "Transfer slip",
+    "lines": [
+      ["furikae1", "六号　水曜日　朝の受付"],
+      ["furikae2", "今回から次回へ振替。原票はそのまま。"],
+      ["furikae3", "記入　配達を引き受けた本人"],
+      ["furikae4", "記録係確認　本人が書きました。"]
+    ]
+  },
+  "kimari": {
+    "title": "受付の決まり",
+    "en": "Rules for the desk",
+    "lines": [
+      ["kimari1", "受付には、配達を引き受ける人と、立会人の二人がいること。"],
+      [
+        "kimari2",
+        "配達日を変更する場合は、配達を引き受けた本人が振替票に記入する。立会人は記入しない。"
+      ],
+      ["kimari3", "受付が終わったら、担当を交代することはできない。"]
+    ]
+  },
+  "kiroku": {
+    "title": "会話の記録",
+    "en": "Record of the conversation",
+    "lines": [
+      ["kiroku1", "六号　水曜日　朝の受付"],
+      ["kiroku2", "発言①「では、六号をお届けします。」"],
+      ["kiroku3", "発言②「はい。私は受付に立ち会います。」"]
+    ]
+  },
+  "shusseki": {
+    "title": "出席票",
+    "en": "Attendance slip",
+    "lines": [
+      ["shusseki1", "六号　水曜日　朝の受付"],
+      ["shusseki2", "発言①　陸"],
+      ["shusseki3", "発言②　律"],
+      ["shusseki4", "記録係　とわ"]
+    ]
+  },
+  "todoke": {
+    "title": "届け先",
+    "en": "Deliver to",
+    "lines": [
+      ["todoke1", "六号　渡し場にて"],
+      ["todoke2", "受取人　この一杯を届けに来た人"]
+    ]
+  }
+}
