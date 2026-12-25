@@ -227,8 +227,9 @@
   background: var(--rule);
 }
 .case rt {
-  font-size: 0.5em;
-  font-weight: 400;
+  font-size: 0.55em;
+  font-weight: 500;
+  color: inherit;
 }
 .case .choices {
   display: grid;
