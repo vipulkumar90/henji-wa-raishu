@@ -1,6 +1,9 @@
 import { Howl } from 'howler';
 import { findJapaneseVoice } from '../engine/tts';
 
+// Browsers load voices late; asking once early makes the first Listen work.
+globalThis.speechSynthesis?.getVoices();
+
 const music = ['day', 'night', 'truth', 'warm'];
 const loops = ['rain', 'room'];
 const loud: Record<string, number> = {
@@ -19,9 +22,8 @@ function sound(id: string) {
   if (!howl) {
     const looped = music.includes(id) || loops.includes(id);
     howl = new Howl({
-      src: [`/audio/${id}.${music.includes(id) ? 'mp3' : 'ogg'}`],
+      src: [`/audio/${id}.${music.includes(id) ? 'mp3' : 'm4a'}`],
       loop: looped,
-      html5: music.includes(id),
     });
     cache.set(id, howl);
   }
@@ -39,13 +41,14 @@ function channel(name: 'music' | 'amb', id: string | null) {
   const old = playing[name] && sound(playing[name]);
   if (old) {
     old.fade(old.volume(), 0, 900);
-    old.once('fade', () => old.stop());
+    // Decoded music is large, so free it once it is silent.
+    cache.delete(playing[name]!);
+    setTimeout(() => old.unload(), 1000);
   }
   playing[name] = id;
   if (!id) return;
   const next = sound(id);
-  next.off('fade');
-  if (!next.playing()) next.play();
+  next.play();
   next.fade(0, level(name), 1200);
 }
 

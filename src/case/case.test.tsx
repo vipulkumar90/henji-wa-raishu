@@ -44,7 +44,7 @@ const wrongServe: Record<string, string> = {
   naho: 'naho,kayo,ito',
   riku: 'iced,sugar,none',
 };
-const files = Object.keys(import.meta.glob('/public/**/*.{webp,ogg,mp3}'));
+const files = Object.keys(import.meta.glob('/public/**/*.{webp,m4a,mp3}'));
 const exists = (path: string) => files.includes(`/public/${path}`);
 const tag = (beat: { tags: string[] }, name: string) => tagValues(beat.tags, name)[0];
 
@@ -107,8 +107,8 @@ describe('case 1 story', () => {
           expect(portraitFor(who, look), `${who} ${look}`).toBeTruthy();
       }
       for (const [name, type] of [
-        ['sfx', 'ogg'],
-        ['amb', 'ogg'],
+        ['sfx', 'm4a'],
+        ['amb', 'm4a'],
         ['music', 'mp3'],
       ])
         for (const id of tagValues(beat.tags, name))

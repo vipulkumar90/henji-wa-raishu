@@ -167,7 +167,13 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
             {confirming ? (
               <div role="group" aria-label={t('case.confirmRestart')}>
                 <p>{t('case.confirmRestart')}</p>
-                <button type="button" onClick={game.start}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirming(false);
+                    game.start();
+                  }}
+                >
                   {t('case.restart')}
                 </button>{' '}
                 <button type="button" onClick={() => setConfirming(false)}>
@@ -411,6 +417,10 @@ function WordCard({
 }) {
   const { t } = useTranslation();
   const word = words[id];
+  useEffect(() => {
+    // The note takes room, so bring the tapped word back into view.
+    document.querySelector('.word[aria-pressed="true"]')?.scrollIntoView?.({ block: 'nearest' });
+  }, [id, story]);
   return (
     <aside
       className="word-card"
@@ -422,14 +432,20 @@ function WordCard({
         <b>{word.word}</b> {word.reading !== word.word && word.reading}
       </p>
       <p lang="en">{word.meaning}</p>
-      <p className="word-example">
-        <span lang="ja">{word.example?.[0] ?? story}</span>
-        {word.example ? (
+      {word.example ? (
+        <p className="word-example">
+          <span lang="ja">{word.example[0]}</span>
           <small lang="en">{word.example[1]}</small>
-        ) : (
-          <small>{t('case.fromStory')}</small>
-        )}
-      </p>
+        </p>
+      ) : (
+        /* A title that is only the word itself is not an example. */
+        story.length > word.word.length + 3 && (
+          <p className="word-example">
+            <span lang="ja">{story}</span>
+            <small>{t('case.fromStory')}</small>
+          </p>
+        )
+      )}
       <div>
         <button type="button" className="plain" onClick={() => speak(word.reading)}>
           {t('case.listen')}
