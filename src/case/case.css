@@ -331,7 +331,10 @@
 .case .proofs {
   position: relative;
   flex: none;
-  width: 11rem;
+  align-self: flex-start;
+  overflow-y: auto;
+  width: 14rem;
+  max-height: 100%;
   display: grid;
   gap: 0.9rem;
   padding-left: 1.6rem;
@@ -670,10 +673,48 @@
   font-size: clamp(2.75rem, 6vw, 4rem);
   line-height: 1.2;
 }
-.case .title-case {
+.case .title-cases {
+  display: grid;
+  margin-block: 0.25rem 0.5rem;
+}
+.case button.title-case {
+  justify-content: flex-start;
+  padding: 0.25rem 0.6rem;
   font-family: var(--hand);
   font-size: 1.375rem;
+  color: var(--pencil-soft);
+  border: 0;
+  border-left: 3px solid var(--rule);
+  border-radius: 0;
+}
+.case button.title-case[aria-pressed='true'] {
   color: var(--enamel);
+  border-left-color: currentColor;
+}
+.case .chosen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--hand);
+}
+.case .chosen li {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--enamel);
+}
+.case .chosen li + li {
+  margin-top: 0.25rem;
+}
+.case .chosen small {
+  margin-right: 0.5rem;
+  color: var(--pencil-soft);
+}
+/* The full text is in the papers above, so a phone keeps one row per line. */
+@media (max-width: 639px) {
+  .case .chosen li {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
 }
 .case .title-actions {
   display: grid;

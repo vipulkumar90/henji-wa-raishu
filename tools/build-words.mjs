@@ -1,11 +1,11 @@
-// Builds src/generated/case1/words.json: every case line split into tappable words with readings, meanings and an example.
+// Builds src/generated/words.json: every case line split into tappable words with readings, meanings and an example.
 // Usage: node tools/build-words.mjs <path to jmdict-examples-eng-*.json>
 // Data: JMdict (EDRDG, CC BY-SA 4.0) and Tatoeba (CC BY 2.0 FR), via https://github.com/scriptin/jmdict-simplified/releases
 import { readFileSync, writeFileSync } from 'node:fs';
 import kuromoji from 'kuromoji';
-import { caseTexts } from '../stories/case1/texts.mjs';
+import { caseTexts } from '../stories/texts.mjs';
 
-const dir = new URL('../stories/case1/', import.meta.url);
+const dir = new URL('../stories/', import.meta.url);
 const overrides = JSON.parse(readFileSync(new URL('words-overrides.json', dir), 'utf8'));
 const { words } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const byId = new Map(words.map((w) => [w.id, w]));
@@ -178,7 +178,7 @@ for (const text of caseTexts()) {
 
 if (problems.size) throw new Error([...problems].join('\n'));
 writeFileSync(
-  new URL('../src/generated/case1/words.json', import.meta.url),
+  new URL('../src/generated/words.json', import.meta.url),
   JSON.stringify({ entries, lines }),
 );
 console.log(

@@ -1,0 +1,72 @@
+{
+  "program": {
+    "title": "今夜のプログラム",
+    "en": "Tonight’s programme",
+    "lines": [
+      ["program1", "影絵「かっぱの帽子」　木曜日　午後七時"],
+      ["program2", "切り絵　トキ"],
+      ["program3", "制作　セン"],
+      ["program4", "保管　ウタ"],
+      ["program5", "受付　フサ"]
+    ]
+  },
+  "shinko": {
+    "title": "進行表",
+    "en": "Running order",
+    "lines": [
+      ["shinko1", "帽子の場面　稽古用の人形を、幕の裏で動かす。"],
+      ["shinko2", "最後の一礼　ここだけ、録画を流す。"]
+    ]
+  },
+  "okite": {
+    "title": "一座の決まり",
+    "en": "Rules of the troupe",
+    "lines": [
+      ["okite1", "原画を買った人に引き渡すまで、保管は担当者の責任とする。"],
+      ["okite2", "番号は、原画一枚に一つ。写しには、番号を付けない。"],
+      ["okite3", "受付で受けるのは、取り置きだけとする。お金は受け取らない。"],
+      ["okite4", "書類に「制作」と書けるのは、制作の担当者本人だけとする。"]
+    ]
+  },
+  "gaku": {
+    "title": "額の注文書",
+    "en": "Order for frames",
+    "lines": [
+      ["gaku1", "注文した人　トキ"],
+      ["gaku2", "額　二点　大きさは見本と同じ"]
+    ]
+  },
+  "desk": {
+    "title": "受付の控え",
+    "en": "Front desk copy",
+    "lines": [
+      ["desk1", "アヤ様　原画六番　お取り置き"],
+      ["desk2", "ジン様　原画六番　お取り置き"]
+    ]
+  },
+  "ayaslip": {
+    "title": "アヤさんの領収書",
+    "en": "Aya’s receipt",
+    "lines": [
+      ["ayaslip1", "水曜日　受け取った者　制作"],
+      ["ayaslip2", "原画六番の代金として、八千円を頂戴しました。"],
+      ["ayaslip3", "お預かり　一万円　お釣り　二千円"]
+    ]
+  },
+  "handover": {
+    "title": "引き渡しの記録",
+    "en": "Handover record",
+    "lines": [
+      ["handover1", "木曜日　十六時　渡した者　制作"],
+      ["handover2", "原画六番を、アヤ様に引き渡しました。"]
+    ]
+  },
+  "jinslip": {
+    "title": "ジンさんの領収書",
+    "en": "Jin’s receipt",
+    "lines": [
+      ["jinslip1", "木曜日　十七時半　受け取った者　制作"],
+      ["jinslip2", "原画六番の代金として、八千円を頂戴しました。"]
+    ]
+  }
+}

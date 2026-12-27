@@ -28,20 +28,21 @@ const byName = <T>(files: Record<string, T>) =>
     .map(([path, value]) => ({ id: chapterId(path), value }));
 
 // The shipped game plays Vol.1 chapter by chapter; tests use the small sample story.
+// Vol.2 stays out: Case 2 retells its mystery, so its chapters would give the answer away.
 const testMode = import.meta.env.MODE === 'test';
 const shipped = testMode
   ? [{ id: 'sample', json: sample as StoryJson, clues: sampleClues as unknown }]
   : (() => {
       const clueFiles = new Map(
         byName(
-          import.meta.glob<unknown>('../../stories/vol*/*.clues.json', {
+          import.meta.glob<unknown>('../../stories/vol1/*.clues.json', {
             eager: true,
             import: 'default',
           }),
         ).map(({ id, value }) => [id, value]),
       );
       return byName(
-        import.meta.glob<StoryJson>('../generated/vol*/ch*.json', {
+        import.meta.glob<StoryJson>('../generated/vol1/ch*.json', {
           eager: true,
           import: 'default',
         }),

@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
 import story1 from '../generated/case1/case1.json';
+import story2 from '../generated/case2/case2.json';
 import { loadStory, tagValues } from '../engine/story';
 import type { Beat } from '../engine/story';
 import { browserStorage } from '../engine/storage';
 import { audio } from './audio';
 import { docs } from './content';
+import type { CaseId } from './content';
 
-const saveKey = 'kd-case1';
+const stories = { case1: story1, case2: story2 };
+const saveKey = (id: CaseId) => `kd-${id}`;
 export type Entry = { text: string; by?: string; en?: string; msg?: string; me?: boolean };
 export type Scene = {
   bg: string;
@@ -67,9 +70,9 @@ function step(beat: Beat, last: Play | null): Play {
   };
 }
 
-function readSave(): Save | null {
+export function readSave(id: CaseId): Save | null {
   try {
-    const save = JSON.parse(browserStorage.getItem(saveKey) ?? 'null') as Save | null;
+    const save = JSON.parse(browserStorage.getItem(saveKey(id)) ?? 'null') as Save | null;
     return save?.version === 1 && typeof save.ink === 'string' && save.play?.beat && save.play.scene
       ? save
       : null;
@@ -78,14 +81,14 @@ function readSave(): Save | null {
   }
 }
 
-export function useCase() {
+export function useCase(id: CaseId) {
   const [play, setPlay] = useState<Play | null>(null);
-  const [saved, setSaved] = useState(() => readSave());
+  const [saved, setSaved] = useState(() => readSave(id));
   const story = useRef<ReturnType<typeof loadStory> | null>(null);
 
   function show(next: Play) {
     const save: Save = { version: 1, ink: story.current!.saveState(), play: next };
-    browserStorage.setItem(saveKey, JSON.stringify(save));
+    browserStorage.setItem(saveKey(id), JSON.stringify(save));
     setSaved(save);
     setPlay(next);
     audio.hush();
@@ -109,13 +112,13 @@ export function useCase() {
     play,
     saved,
     start() {
-      story.current = loadStory(story1);
+      story.current = loadStory(stories[id]);
       advance(null);
     },
     resume() {
       if (!saved) return false;
       try {
-        story.current = loadStory(story1);
+        story.current = loadStory(stories[id]);
         story.current.loadState(saved.ink);
       } catch {
         story.current = null;
@@ -135,7 +138,7 @@ export function useCase() {
       story.current!.choose(index);
       advance(entry.msg ? { ...play, log: [...play.log, entry] } : play);
     },
-    /** Sends the prepared tray, or a chosen document line, into the story. */
+    /** Sends the prepared tray, or the chosen document lines joined by `+`, into the story. */
     submit(variable: 'served' | 'shown', value: string) {
       if (!play) return;
       story.current!.setVariable(variable, value);
@@ -147,8 +150,8 @@ export function useCase() {
       const effect = tag(next.tags, 'sfx');
       audio.sfx(effect ?? 'wrong');
       const proofs =
-        variable === 'shown' && effect === 'thread' && !before.includes(value)
-          ? [...before, value]
+        variable === 'shown' && effect === 'thread'
+          ? [...new Set([...before, ...value.split('+')])]
           : before;
       show(step(next, { ...play, proofs }));
     },
@@ -159,7 +162,6 @@ export function useCase() {
   };
 }
 
-export const docLine = (id: string) =>
-  Object.values(docs)
-    .flatMap((doc) => doc.lines)
-    .find(([line]) => line === id)?.[1] ?? '';
+export const docOf = (id: string) =>
+  Object.values(docs).find((doc) => doc.lines.some(([line]) => line === id));
+export const docLine = (id: string) => docOf(id)?.lines.find(([line]) => line === id)?.[1] ?? '';

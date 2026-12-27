@@ -8,8 +8,8 @@ type Props = {
   english: boolean;
   onWord: (key: string, text: string) => void;
   active?: string | null;
-  /** When set, each line can be chosen as evidence. */
-  chosen?: string | null;
+  /** With `onChoose`, each line can be chosen as evidence. */
+  chosen?: string[];
   onChoose?: (line: string) => void;
 };
 
@@ -25,13 +25,13 @@ export function Papers({ ids, furigana, english, onWord, active, chosen, onChoos
           </h3>
           <ul>
             {docs[id].lines.map(([line, text], index) => (
-              <li key={line} data-chosen={chosen === line || undefined}>
+              <li key={line} data-chosen={chosen?.includes(line) || undefined}>
                 <Line text={text} furigana={furigana} onWord={onWord} active={active} />
                 {onChoose && (
                   <button
                     type="button"
                     className="pin"
-                    aria-pressed={chosen === line}
+                    aria-pressed={chosen?.includes(line) ?? false}
                     aria-label={t('case.pinLine', { title: docs[id].title, number: index + 1 })}
                     onClick={() => onChoose(line)}
                   />

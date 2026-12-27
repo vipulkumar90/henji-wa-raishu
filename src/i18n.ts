@@ -14,8 +14,13 @@ const resources = {
       delete: 'Delete',
       settings: 'Settings',
       case: {
-        pitch:
-          'Five deliveries, six spoons. Serve the café, read the papers, and find out what happened to the sixth cup.',
+        pick: 'Choose a case',
+        pitch: {
+          case1:
+            'Five deliveries, six spoons. Serve the café, read the papers, and find out what happened to the sixth cup.',
+          case2:
+            'A paper kappa takes its bow on the screen. When the frame is opened, it is empty. A harder case: some proofs need two lines.',
+        },
         start: 'Open the café',
         continue: 'Continue',
         restart: 'Start again',
@@ -45,6 +50,8 @@ const resources = {
         sequence: 'Tap in serving order',
         serve: 'Serve',
         show: 'Show this line',
+        showPair: 'Show both',
+        chosen: 'Lines you chose',
         pinLine: 'Choose {{title}}, line {{number}}',
         proofs: 'What you have shown',
         phone: 'Messages',
@@ -126,7 +133,12 @@ const resources = {
       delete: '削除',
       settings: '設定',
       case: {
-        pitch: '配達は五件、スプーンは六本。注文を聞き、書類を読み、六杯目の行方を探そう。',
+        pick: '事件を選ぶ',
+        pitch: {
+          case1: '配達は五件、スプーンは六本。注文を聞き、書類を読み、六杯目の行方を探そう。',
+          case2:
+            '影絵のかっぱがおじぎをした。でも、額の中は空だった。二行を組み合わせて証明する、少し難しい事件。',
+        },
         start: '店を開ける',
         continue: 'つづきから',
         restart: 'はじめから',
@@ -155,6 +167,8 @@ const resources = {
         sequence: '出す順番に押す',
         serve: 'お出しする',
         show: 'この一行を見せる',
+        showPair: '二行を見せる',
+        chosen: '選んだ行',
         pinLine: '{{title}}の{{number}}行目を選ぶ',
         proofs: '見せた証拠',
         phone: 'メッセージ',

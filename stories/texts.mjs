@@ -13,10 +13,12 @@ function variants(text) {
   );
 }
 
-/** Every Japanese text shown in Case 1: story lines, choices and documents. */
-export function caseTexts() {
+export const cases = ['case1', 'case2'];
+
+/** Every Japanese text shown in the cases: story lines, choices and documents. */
+export function caseTexts(only = cases) {
   const texts = [];
-  for (const raw of read('case1.ink').split(/\r?\n/)) {
+  for (const raw of only.flatMap((id) => read(`${id}/${id}.ink`).split(/\r?\n/))) {
     const line = raw.trim();
     if (!line || /^(\/\/|VAR|~|->|=|\}|\{$|- else:|- (served|shown)\b)/.test(line)) continue;
     const text = line
@@ -27,7 +29,7 @@ export function caseTexts() {
       .trim();
     texts.push(...variants(text));
   }
-  for (const doc of Object.values(JSON.parse(read('docs.json'))))
+  for (const doc of only.flatMap((id) => Object.values(JSON.parse(read(`${id}/docs.json`)))))
     texts.push(doc.title, ...doc.lines.map(([, text]) => text));
   return [...new Set(texts)];
 }

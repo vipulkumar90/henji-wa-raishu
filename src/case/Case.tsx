@@ -7,13 +7,14 @@ import { browserStorage } from '../engine/storage';
 import { setLanguage } from '../i18n';
 import { audio } from './audio';
 import { Chalkboard } from './Chalkboard';
-import { docs, keyWords, spoken, words } from './content';
+import { cases, docs, spoken, words } from './content';
+import type { CaseId } from './content';
 import { Line } from './Line';
 import { answered, dueWords, looked, readMemory, writeMemory } from './memory';
 import type { Memory } from './memory';
 import { Papers } from './Papers';
 import { Tray } from './Tray';
-import { docLine, useCase } from './useCase';
+import { docLine, docOf, useCase } from './useCase';
 import './case.css';
 
 type Settings = { english: boolean; furigana: boolean; music: number; sfx: number };
@@ -36,9 +37,11 @@ function readSettings(): Settings {
   }
 }
 
-export default function Case({ openClassic }: { openClassic: () => void }) {
+type Props = { id: CaseId; choose: (id: CaseId) => void; openClassic: () => void };
+
+export default function Case({ id: caseId, choose, openClassic }: Props) {
   const { t, i18n } = useTranslation();
-  const game = useCase();
+  const game = useCase(caseId);
   const { play } = game;
   const [settings, setSettings] = useState(readSettings);
   const [memory, setMemory] = useState<Memory>(() => readMemory(browserStorage));
@@ -46,7 +49,7 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
   const [sheet, setSheet] = useState<'notebook' | 'settings' | 'credits' | null>(null);
   const [review, setReview] = useState<{ ids: string[]; beat?: string } | null>(null);
   const [reviewed, setReviewed] = useState('');
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string[]>([]);
   const [notice, setNotice] = useState('');
   const [confirming, setConfirming] = useState(false);
   const nextButton = useRef<HTMLButtonElement>(null);
@@ -69,7 +72,7 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
   if (shownBeat !== play?.beat) {
     setShownBeat(play?.beat);
     setWord(null);
-    setChosen(null);
+    setChosen([]);
     setNotice('');
   }
   useEffect(() => {
@@ -140,17 +143,28 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
     const canResume = game.saved && !game.saved.play.ended;
     return (
       <main className="case case-title">
-        <img className="title-art" src="/art/bg/cg_wet_hand.webp" alt="" />
+        <img className="title-art" src={`/art/bg/${cases[caseId].art}.webp`} alt="" />
         <div
           className="ticket title-ticket"
           data-hidden={review !== null || sheet !== null || undefined}
           inert={review !== null || sheet !== null}
         >
           <h1 lang="ja">返事は来週</h1>
-          <p className="title-case" lang="ja">
-            六杯目は、まだ
-          </p>
-          <p>{t('case.pitch')}</p>
+          <div className="title-cases" role="group" aria-label={t('case.pick')}>
+            {(Object.keys(cases) as CaseId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="title-case"
+                lang="ja"
+                aria-pressed={id === caseId}
+                onClick={() => choose(id)}
+              >
+                {cases[id].title}
+              </button>
+            ))}
+          </div>
+          <p>{t(`case.pitch.${caseId}`)}</p>
           {notice && <p role="alert">{notice}</p>}
           <div className="title-actions">
             {canResume && (
@@ -217,7 +231,8 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
   const first = beat.choices[0];
   const choiceTag = (name: string) => first && tagValues(first.tags, name)[0];
   const serving = choiceTag('serve');
-  const proving = choiceTag('evidence');
+  const [proving, pair] = choiceTag('evidence')?.split(' ') ?? [];
+  const needed = pair ? 2 : 1;
   const thread = entry.msg ?? choiceTag('msg')?.split(' ')[0];
   const doc = tagValues(beat.tags, 'doc')[0];
   const voice = tagValues(beat.tags, 'voice').length > 0;
@@ -227,7 +242,7 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
   function next() {
     if (!wantsReview) return game.next();
     const due = dueWords(memory).slice(0, 6);
-    const extra = keyWords.flatMap((text) => {
+    const extra = cases[caseId].keyWords.flatMap((text) => {
       const id = Object.keys(words).find((key) => words[key].word === text);
       return id && !due.includes(id) ? [id] : [];
     });
@@ -322,7 +337,13 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
               ids={play.docs}
               english={settings.english}
               chosen={chosen}
-              onChoose={setChosen}
+              onChoose={(line) =>
+                setChosen((now) =>
+                  now.includes(line)
+                    ? now.filter((id) => id !== line)
+                    : [...now, line].slice(-needed),
+                )
+              }
               {...reading}
             />
           )}
@@ -347,6 +368,16 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
             )}
           </div>
           {notice && <p role="status">{notice}</p>}
+          {pair && (
+            <ul className="chosen" aria-live="polite" aria-label={t('case.chosen')}>
+              {chosen.map((id) => (
+                <li key={id} lang="ja">
+                  <small>{docOf(id)?.title}</small>
+                  {docLine(id)}
+                </li>
+              ))}
+            </ul>
+          )}
           {!serving && !proving && beat.choices.length > 0 && !play.ended && (
             <div className="choices">
               {beat.choices.map((choice) => (
@@ -378,10 +409,10 @@ export default function Case({ openClassic }: { openClassic: () => void }) {
               <button
                 type="button"
                 className="stamp"
-                disabled={!chosen}
-                onClick={() => chosen && game.submit('shown', chosen)}
+                disabled={chosen.length < needed}
+                onClick={() => game.submit('shown', chosen.join('+'))}
               >
-                {t('case.show')}
+                {t(pair ? 'case.showPair' : 'case.show')}
               </button>
             )}
             {!beat.choices.length && !play.ended && (
