@@ -233,6 +233,21 @@
     "大変やけん": ["たいへんやけん", "it would be awful, so... (Hakata)"],
     "お貸しくださいまして": ["おかしくださいまして", "for lending us (very polite)"],
     "お話し": ["おはなし", "talking; telling (polite)"],
-    "途中で": ["とちゅうで", "partway through"]
+    "途中で": ["とちゅうで", "partway through"],
+    "空だった": ["からだった", "was empty (から; not そら, “sky”)"],
+    "そうわかる": ["そうわかる", "that shows this; from which you can tell so"],
+    "引き渡されて": ["ひきわたされて", "be handed over (from 引き渡す)"],
+    "書ける": ["かける", "can write (from 書く)"],
+    "切れる": ["きれる", "can cut (from 切る)"],
+    "聞きました": ["ききました", "heard (polite; from 聞く)"],
+    "聞いてくれる": ["きいてくれる", "will listen for me (from 聞く)"],
+    "聞きくださいました": ["ききくださいました", "listened (very polite; お聞きくださいました)"],
+    "聞いてみます": ["きいてみます", "will ask and see (from 聞く)"],
+    "聞いて、びっくり": ["きいて、びっくり", "was surprised to hear it"],
+    "店の問題": ["みせのもんだい", "the café’s problem"],
+    "迷って": ["まよって", "hesitated; couldn’t decide (from 迷う)"],
+    "どうしても": ["どうしても", "no matter what; it can’t be helped"],
+    "ちゃんと": ["ちゃんと", "properly; safely; as it should be"],
+    "聞いていた": ["きいていた", "listen (from 聞く; 聞いていただく = kindly listen for me)"]
   }
 }

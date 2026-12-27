@@ -321,13 +321,13 @@ VAR misses = 0
 責任は、いつ終わるのか。本当に終わっていたのか。二行を並べて見せよう。 # by: narrator # en: When does her responsibility end? Had it really ended? Show two lines, side by side.
 + [この二行を見せる # evidence: 2 pair]
 {
-- shown ? "okite1" && shown ? "handover2":
+- shown ? "okite1" && shown ? "handover":
     責任があるのは、引き渡す「まで」。原画は、もう引き渡されていました。公演の時、ウタさんの仕事は、終わっていたんです。 # by: sumi serious # sfx: thread # en: She is responsible until it is handed over. And it had already been handed over. By the time of the show, Uta's job was done.
     ……私、なくしていなかったんだ。 # by: uta surprised # en: ...I didn't lose it.
     -> q3
 - shown ? "okite1":
     決まりは、それで合っています。でも、本当に渡したかどうかは……。 # by: uta neutral # en: That is the right rule. But whether it was really handed over...
-- shown ? "handover2":
+- shown ? "handover":
     渡したことは、わかります。では、渡したら、私の責任はどうなりますか。 # by: uta neutral # en: That shows it was handed over. So what happens to my responsibility once it has been?
 - else:
     ……その二行では、私の責任が終わったとは言えません。 # by: uta serious # en: ...Those two lines don't show that my responsibility had ended.
@@ -368,7 +368,7 @@ VAR misses = 0
     -> q5
 - shown ? "desk":
     その控えは、私が書いたものでございます。お金のことは、受付ではわかりません。 # by: fusa neutral # en: I wrote that copy myself. At the front desk, we don't know about the money.
-- shown ? "ayaslip" || shown ? "jinslip2":
+- shown ? "ayaslip2" || shown ? "ayaslip3" || shown ? "jinslip2":
     お一人は、それでわかります。もうお一人は、いかがでしょう。 # by: fusa neutral # en: That settles it for one of them. And the other?
 - else:
     そこからは、お二人がお支払いになったかどうか、わかりかねます。 # by: fusa neutral # en: I'm afraid that doesn't tell me whether both of them had paid.

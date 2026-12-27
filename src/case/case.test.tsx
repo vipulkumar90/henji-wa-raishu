@@ -215,6 +215,12 @@ describe('case 2 proofs', () => {
     }
   });
 
+  it('accepts other pairs that prove the same thing', () => {
+    expect(proves('2', 'okite1+handover1')).toBe(true);
+    expect(proves('3', 'okite2+handover2')).toBe(true);
+    expect(proves('4', 'ayaslip3+jinslip2')).toBe(true);
+  });
+
   it('has line ids that never contain each other, because the story matches them as text', () => {
     const ids = Object.values(docs).flatMap((doc) => doc.lines.map(([line]) => line));
     expect(new Set(ids).size).toBe(ids.length);
