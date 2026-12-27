@@ -4,7 +4,7 @@ A café mystery that teaches Japanese (N3 to N2). By day you serve customers fro
 
 ![The café: the order in Japanese, and the tray you prepare](docs/img/case1.png)
 
-**Live:** https://henji-wa-raishu.career-bloom.workers.dev (still the earlier version; the café cases below are not deployed yet).
+**Live:** https://henji-wa-raishu.career-bloom.workers.dev.
 
 ## What it is
 - **Case 1, 六杯目は、まだ:** five deliveries, six spoons. Set in a café in Wakamatsu, Kitakyushu.
