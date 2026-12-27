@@ -1045,7 +1045,7 @@
         {
           "jin_order": [
             [
-              "^アイスコーヒーをください。それと、領収書をお願いします。名前は、店ではなく、僕の名前で。ジンです。 ",
+              "^アイスコーヒーをください。それと、領収書をお願いします。宛名は、店の名前ではなく、僕の名前で。ジンです。 ",
               "#",
               "^by: jin neutral ",
               "/#",
@@ -1349,7 +1349,7 @@
           "^en: Seven o'clock. Rain outside. There were nine people in the audience.",
           "/#",
           "\n",
-          "^布の向こうで、かっぱが帽子を飛ばし、追いかけ、転び、また飛ばす。九人とは思えないほど、笑い声が響く。 ",
+          "^布の向こうで、かっぱが帽子を風に飛ばされ、追いかけ、転び、また飛ばされる。九人とは思えないほど、笑い声が響く。 ",
           "#",
           "^en: Behind the cloth, the kappa loses its hat to the wind, chases it, falls over, and loses it again. You'd never think it was only nine people laughing.",
           "/#",
@@ -2086,7 +2086,7 @@
                   null
                 ],
                 "g-0": [
-                  "^僕の店の釘は、まだ、何も掛けないままです。 ",
+                  "^僕の店の釘には、まだ、何も掛かっていません。 ",
                   "#",
                   "^msg: jin ",
                   "/#",
@@ -2280,7 +2280,7 @@
         {
           "asa_order": [
             [
-              "^ウタさんにお出しするまで、私の分はお待ちください。ジン様は電車のお時間がありますので、最初にお願いいたします。 ",
+              "^ウタさんの分が出るまで、私の分はお待ちください。ジン様は電車のお時間がありますので、最初にお願いいたします。 ",
               "#",
               "^by: fusa neutral ",
               "/#",
@@ -2366,7 +2366,7 @@
                         "+",
                         { "VAR=": "misses", "re": true },
                         "/ev",
-                        "^あら、私が先になってしまいました。ウタさんに出す「まで」は、待つ、という意味でございます。 ",
+                        "^あら、私が先になってしまいました。ウタさんの分が出る「まで」は、待つ、という意味でございます。 ",
                         "#",
                         "^by: fusa neutral ",
                         "/#",
@@ -2390,7 +2390,7 @@
                         "+",
                         { "VAR=": "misses", "re": true },
                         "/ev",
-                        "^ジン様は、お急ぎでございます。いちばん先にお願いいたします。 ",
+                        "^ジン様は、お急ぎでいらっしゃいます。いちばん先にお願いいたします。 ",
                         "#",
                         "^by: fusa neutral ",
                         "/#",
@@ -3027,7 +3027,7 @@
                     {
                       "b": [
                         "\n",
-                        "^「頂戴しました」は、「もらいました」のていねいな言い方です。同じ原画六番の代金を、二人から、もう受け取っています。 ",
+                        "^「頂戴しました」は、「もらいました」のへりくだった言い方です。同じ原画六番の代金を、二人から、もう受け取っています。 ",
                         "#",
                         "^by: sumi serious ",
                         "/#",
@@ -3035,7 +3035,7 @@
                         "^sfx: thread ",
                         "/#",
                         "#",
-                        "^en: \"Chōdai shimashita\" is a polite way to say \"I have received\". The full price of the same original, number six, had already been taken from both of them.",
+                        "^en: \"Chōdai shimashita\" is a humble way to say \"I have received\". The full price of the same original, number six, had already been taken from both of them.",
                         "/#",
                         "\n",
                         { "->": "truth.q5" },
@@ -3363,7 +3363,7 @@
                     {
                       "b": [
                         "\n",
-                        "^十六時に、渡した人はわかった。じゃあ、ジンさんに売ったのは、何時ごろ？ ",
+                        "^十六時に渡した人は、わかった。じゃあ、ジンさんに売ったのは、何時ごろ？ ",
                         "#",
                         "^by: aya neutral ",
                         "/#",
@@ -3731,7 +3731,7 @@
         "^en: Yes. The same size, please.",
         "/#",
         "\n",
-        "^それから、ウタさんは、封筒を持ってカウンターに来た。初めての、自分の名前の仕事のお給料だ。 ",
+        "^それから、ウタさんは、封筒を持ってカウンターに来た。自分の名前が載った、初めての仕事のお給料だ。 ",
         "#",
         "^by: narrator ",
         "/#",

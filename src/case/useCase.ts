@@ -73,7 +73,13 @@ function step(beat: Beat, last: Play | null): Play {
 export function readSave(id: CaseId): Save | null {
   try {
     const save = JSON.parse(browserStorage.getItem(saveKey(id)) ?? 'null') as Save | null;
-    return save?.version === 1 && typeof save.ink === 'string' && save.play?.beat && save.play.scene
+    const play = save?.play;
+    const lists = [play?.log, play?.docs, play?.proofs, play?.beat?.tags, play?.beat?.choices];
+    return save?.version === 1 &&
+      typeof save.ink === 'string' &&
+      play?.scene &&
+      play.entry &&
+      lists.every(Array.isArray)
       ? save
       : null;
   } catch {

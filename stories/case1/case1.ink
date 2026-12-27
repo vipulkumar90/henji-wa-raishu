@@ -59,7 +59,7 @@ VAR misses = 0
 -> ito_order
 
 = ito_talk
-……ねえ、奥に椅子が四つ出とるけど、明日、何かあると？ # by: ito neutral # en: ...Hey, there are four chairs set out in the back. Is something happening tomorrow?
+……ねえ、奥に椅子が四つ出とるけど、明日、何かあるん？ # by: ito neutral # en: ...Hey, there are four chairs set out in the back. Is something happening tomorrow?
 振り返ると、奥のテーブルに椅子が四つ、きちんと並んでいる。明日は木曜日。定休日だ。 # en: I turn round. Four chairs stand neatly at the back table. Tomorrow is Thursday. We're closed.
 母さん、私、澄。三人やろ。あと一つは、誰の？ # by: ito serious # en: Mum, me, you. That's three. Whose is the other one?
 + [「律さんかもしれない」 # en: "It might be Ritsu's."]
@@ -86,7 +86,7 @@ VAR misses = 0
     -> kayo_talk
 - served ? "navy-full":
     ~ misses++
-    あら、紺にも入れてくださったの。「結構です」は、「いりません」という意味で言ったんですよ。 # by: kayo neutral # en: Oh, you filled the navy one as well. When I said "kekkō desu", I meant I didn't need any.
+    あら、紺にも入れてくださったの。「空で結構です」は、「空のままでかまいません」という意味で言ったんですよ。 # by: kayo neutral # en: Oh, you filled the navy one as well. When I said "kara de kekkō desu", I meant that empty was fine.
 - else:
     ~ misses++
     あの、白いほうには、ブレンドをいただきたいのですが。 # by: kayo neutral # en: Um, I would like some blend in the white one, please.
@@ -101,7 +101,7 @@ VAR misses = 0
 一、二、三……。あら、一つ足りないわ。今回は六つ、お貸ししたはずですけど。 # by: kayo surprised # en: One, two, three... Oh, one is missing. I'm sure I lent you six this time.
 六つ、ですか。 # by: sumi serious # en: Six?
 はい。控えにも、六つと書いてあります。奈保さんが、「今回は六人だから」とおっしゃって。 # by: kayo neutral # en: Yes. My copy says six as well. Naho told me, "It's six people this time."
-控えは、もう一枚の紙だ。店に何が書いてあっても、相手の手元には、同じ記録が残る。 # by: narrator # en: A "hikae" is the other copy. Whatever our own book says, the same record stays in someone else's hands.
+控えは、もう一枚の紙だ。店の帳面に何が書いてあっても、相手の手元には、同じ記録が残る。 # by: narrator # en: A "hikae" is the other copy. Whatever our own book says, the same record stays in someone else's hands.
 六人目は、いた。うちの帳面では、配達を一号、二号と数える。では、六号のコーヒーは、どこへ行ったんだろう。 # en: So there was a sixth person. In our book, deliveries are numbered one, two and so on. Then where did the coffee for number six go?
 -> ritsu_visit
 
@@ -237,8 +237,8 @@ VAR misses = 0
 -> truth
 
 === truth ===
-{guess == "riku":昨日の夜から、答えは決めてある。でも、名前を言うだけでは、だめだ。|昨日の夜の考えが正しいかどうか、書いてあることを、順番に読んでいく。} # by: narrator # en: Naming someone isn't enough. I'll go through what is written, one step at a time.
-澄、六号って、ただの数え間違いやないと？ # by: ito neutral # en: Sumi, wasn't number six just a miscount?
+{guess == "riku":昨日の夜から、答えは決めてある。でも、名前を言うだけでは、だめだ。|昨日の夜の考えが正しいかどうか確かめるために、書いてあることを、順番に読んでいく。} # by: narrator # en: I'll go through what is written, one step at a time.
+澄、六号って、ただの数え間違いやないん？ # by: ito neutral # en: Sumi, wasn't number six just a miscount?
 -> q1
 = q1
 数え間違いではないと、わかる一行を見せよう。 # by: narrator # en: Show the line that proves this was not a miscount.
@@ -351,5 +351,5 @@ VAR misses = 0
 まめは、最初から、誰の皿か知っていたらしい。 # on: mame neutral # en: Mame, it seems, had known whose saucer it was all along.
 いただきます。 # by: narrator # bg: cg_finale_cup # en: "Itadakimasu."
 帳面の今週の欄に、私は六つ目の丸を書いた。 # sfx: paper # en: In this week's column of the book, I draw a sixth circle.
-来週の欄にも、小さく、一つ。来週は木曜日も、店を開けることになったから。 # en: And one more, a small one, in next week's. From next week, we're opening on Thursdays too.
+来週の欄にも、小さく、一つ。来週からは木曜日も、店を開けることになったから。 # en: And one more, a small one, in next week's. From next week, we're opening on Thursdays too.
 -> END

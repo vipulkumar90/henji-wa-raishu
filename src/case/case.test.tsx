@@ -353,8 +353,47 @@ describe('case screen', () => {
     ]);
   });
 
+  it('refuses a save with missing parts instead of crashing', () => {
+    render(<Case1 />);
+    press('Open the café');
+    cleanup();
+    const save = JSON.parse(localStorage.getItem('kd-case1')!);
+    delete save.play.log;
+    localStorage.setItem('kd-case1', JSON.stringify(save));
+    render(<Case1 />);
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
+  });
+
+  it('puts Cancel last when restarting, where a double tap lands', () => {
+    render(<Case1 />);
+    press('Open the café');
+    press('Next');
+    press('Leave');
+    const before = localStorage.getItem('kd-case1');
+    press('Start again');
+    const buttons = within(screen.getByRole('group', { name: /^Start again/ })).getAllByRole(
+      'button',
+    );
+    fireEvent.click(buttons.at(-1)!);
+    expect(localStorage.getItem('kd-case1')).toBe(before);
+  });
+
+  it('skips no line on a double tap, and focuses the replies when they appear', () => {
+    render(<Case1 />);
+    press('Open the café');
+    const text = saved().beat.text;
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }), { detail: 2 });
+    expect(saved().beat.text).toBe(text);
+    while (!document.querySelector('.choices')) press('Next');
+    expect(document.activeElement).toBe(document.querySelector('.choices'));
+  });
+
   it('ignores a damaged save', () => {
-    localStorage.setItem('kd-case1', '{"version":1,"ink":"x","play":{"beat":{},"scene":{}}}');
+    render(<Case1 />);
+    press('Open the café');
+    cleanup();
+    const save = JSON.parse(localStorage.getItem('kd-case1')!);
+    localStorage.setItem('kd-case1', JSON.stringify({ ...save, ink: 'x' }));
     render(<Case1 />);
     press('Continue');
     expect(screen.getByRole('alert')).toBeTruthy();

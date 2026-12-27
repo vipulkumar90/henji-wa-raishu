@@ -1,8 +1,10 @@
-import { Howl } from 'howler';
+import { Howl, Howler } from 'howler';
 import { findJapaneseVoice } from '../engine/tts';
 
 // Browsers load voices late; asking once early makes the first Listen work.
 globalThis.speechSynthesis?.getVoices();
+
+globalThis.document?.addEventListener('visibilitychange', () => Howler.mute(document.hidden));
 
 const music = ['day', 'night', 'truth', 'warm'];
 const loops = ['rain', 'room'];

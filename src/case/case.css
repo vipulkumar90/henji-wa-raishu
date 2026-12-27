@@ -610,7 +610,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 1rem;
   padding: 1.5rem;
   overflow-y: auto;
@@ -666,12 +666,18 @@
   position: absolute;
   left: clamp(1rem, 7vw, 7rem);
   bottom: 7dvh;
+  max-height: 93dvh;
+  overflow-y: auto;
   width: min(27rem, calc(100% - 2rem));
   padding: 1.5rem 1.75rem 1.25rem;
 }
 .case .title-ticket h1 {
   font-size: clamp(2.75rem, 6vw, 4rem);
   line-height: 1.2;
+}
+.case .confirm {
+  display: grid;
+  gap: 0.6rem;
 }
 .case .title-cases {
   display: grid;
@@ -917,5 +923,17 @@
   }
   .case .ticket-text {
     min-height: 0;
+  }
+}
+.case .board-close {
+  align-self: flex-end;
+}
+.case [data-focus]:focus:not(:focus-visible) {
+  outline: none;
+}
+/* A phone on its side is too short for separate panes, so the whole page scrolls. */
+@media (max-height: 500px) {
+  .case .table {
+    flex: none;
   }
 }

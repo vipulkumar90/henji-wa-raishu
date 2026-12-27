@@ -180,7 +180,7 @@ export const orders: Record<string, Order> = {
         ],
       },
       {
-        name: '名前',
+        name: '宛名',
         options: [
           { id: 'to-shop', label: '店の名前' },
           { id: 'to-jin', label: 'ジン様' },

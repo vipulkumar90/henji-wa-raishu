@@ -50,7 +50,7 @@ export function Tray({ order, serve }: { order: string; serve: (value: string) =
   };
 
   return (
-    <section className="tray-panel" aria-label={t('case.tray')}>
+    <section className="tray-panel" tabIndex={-1} data-focus aria-label={t('case.tray')}>
       <div className="tray" aria-hidden="true">
         {shown.map((item, index) => (
           <Item key={`${item}-${index}`} id={item} />

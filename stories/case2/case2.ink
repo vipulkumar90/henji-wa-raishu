@@ -136,7 +136,7 @@ VAR misses = 0
 五時ごろ、眼鏡の人が来た。壁の時計と、舞台と、自分の財布を、順番に見ている。 # by: narrator # on: jin neutral # sfx: bell # en: At around five, a man in glasses comes in. He looks at the clock, at the stage, and at his own wallet, one after another.
 -> jin_order
 = jin_order
-アイスコーヒーをください。それと、領収書をお願いします。名前は、店ではなく、僕の名前で。ジンです。 # by: jin neutral # order: jin
+アイスコーヒーをください。それと、領収書をお願いします。宛名は、店の名前ではなく、僕の名前で。ジンです。 # by: jin neutral # order: jin
 + [お出しする # serve: jin]
 {
 - served == "iced,receipt,to-jin":
@@ -171,7 +171,7 @@ VAR misses = 0
 
 === show ===
 七時。外は雨。お客さんは、九人だった。 # title: 木曜日　夜 # bg: cafe_shadow_screen # music: night # amb: rain # by: narrator # en: Seven o'clock. Rain outside. There were nine people in the audience.
-布の向こうで、かっぱが帽子を飛ばし、追いかけ、転び、また飛ばす。九人とは思えないほど、笑い声が響く。 # en: Behind the cloth, the kappa loses its hat to the wind, chases it, falls over, and loses it again. You'd never think it was only nine people laughing.
+布の向こうで、かっぱが帽子を風に飛ばされ、追いかけ、転び、また飛ばされる。九人とは思えないほど、笑い声が響く。 # en: Behind the cloth, the kappa loses its hat to the wind, chases it, falls over, and loses it again. You'd never think it was only nine people laughing.
 そして最後に、ゆっくりと、おじぎ。小指が、ぴくっ。 # bg: cg_shadow_bow # en: And at the end, slowly, a bow. The little finger twitches.
 拍手。 # bg: cafe_shadow_screen # en: Applause.
 ジン様、お待たせいたしました。お買い上げの原画でございます。 # by: fusa smile # en: Jin, thank you for waiting. Here is the original you have purchased.
@@ -248,7 +248,7 @@ VAR misses = 0
     もちろんです。そのために、いつも、もらっているんですから。 # msg: jin # sfx: message # doc: jinslip # en: Of course. This is exactly why I always ask for one.
 + [本当に、お金を払ったんですか。 # msg: jin me # en: Did you really pay?]
     ……払いました。言葉より、紙を見てください。 # msg: jin # sfx: message # doc: jinslip # en: ...I did. Don't take my word for it. Look at the paper.
-- 僕の店の釘は、まだ、何も掛けないままです。 # msg: jin # sfx: message # en: The nail in my shop still has nothing hanging on it.
+- 僕の店の釘には、まだ、何も掛かっていません。 # msg: jin # sfx: message # en: The nail in my shop still has nothing hanging on it.
 カウンターに、八枚の紙が並んだ。プログラムも入れて、八枚だ。 # by: narrator # sfx: paper # en: Eight sheets of paper are lined up on the counter. Eight, counting the programme.
 誰か一人だけ、今夜、本当のことを知っていて、黙っている。 # en: Just one person knows the truth tonight, and is keeping quiet about it.
 + [それは、ウタさんだと思う。 # en: I think it's Uta.]
@@ -270,7 +270,7 @@ VAR misses = 0
 飲み物は、フサさんがまとめて頼んでくれた。 # on: fusa neutral # en: Fusa orders the drinks for everyone.
 -> asa_order
 = asa_order
-ウタさんにお出しするまで、私の分はお待ちください。ジン様は電車のお時間がありますので、最初にお願いいたします。 # by: fusa neutral # order: asa
+ウタさんの分が出るまで、私の分はお待ちください。ジン様は電車のお時間がありますので、最初にお願いいたします。 # by: fusa neutral # order: asa
 + [お出しする # serve: asa]
 {
 - served == "jin,uta,fusa":
@@ -279,10 +279,10 @@ VAR misses = 0
     -> asa_talk
 - served == "jin,fusa,uta":
     ~ misses++
-    あら、私が先になってしまいました。ウタさんに出す「まで」は、待つ、という意味でございます。 # by: fusa neutral # en: Oh dear, mine came first. "Made" means I wait until Uta has hers.
+    あら、私が先になってしまいました。ウタさんの分が出る「まで」は、待つ、という意味でございます。 # by: fusa neutral # en: Oh dear, mine came first. "Made" means I wait until Uta has hers.
 - else:
     ~ misses++
-    ジン様は、お急ぎでございます。いちばん先にお願いいたします。 # by: fusa neutral # en: Jin is in a hurry. His should come before all the others, please.
+    ジン様は、お急ぎでいらっしゃいます。いちばん先にお願いいたします。 # by: fusa neutral # en: Jin is in a hurry. His should come before all the others, please.
 }
 -> asa_order
 
@@ -364,7 +364,7 @@ VAR misses = 0
 + [この二行を見せる # evidence: 4 pair]
 {
 - shown ? "jinslip2" && (shown ? "ayaslip2" || shown ? "ayaslip3"):
-    「頂戴しました」は、「もらいました」のていねいな言い方です。同じ原画六番の代金を、二人から、もう受け取っています。 # by: sumi serious # sfx: thread # en: "Chōdai shimashita" is a polite way to say "I have received". The full price of the same original, number six, had already been taken from both of them.
+    「頂戴しました」は、「もらいました」のへりくだった言い方です。同じ原画六番の代金を、二人から、もう受け取っています。 # by: sumi serious # sfx: thread # en: "Chōdai shimashita" is a humble way to say "I have received". The full price of the same original, number six, had already been taken from both of them.
     -> q5
 - shown ? "desk":
     その控えは、私が書いたものでございます。お金のことは、受付ではわかりません。 # by: fusa neutral # en: I wrote that copy myself. At the front desk, we don't know about the money.
@@ -407,7 +407,7 @@ VAR misses = 0
 - shown ? "handover1" && shown ? "jinslip1":
     -> named
 - shown ? "handover1":
-    十六時に、渡した人はわかった。じゃあ、ジンさんに売ったのは、何時ごろ？ # by: aya neutral # en: So we know who handed it over at four. What time was it sold to Jin, then?
+    十六時に渡した人は、わかった。じゃあ、ジンさんに売ったのは、何時ごろ？ # by: aya neutral # en: So we know who handed it over at four. What time was it sold to Jin, then?
 - shown ? "jinslip1":
     僕が払ったのは、十七時半です。その時、原画は、もうなかったんでしょうか。 # by: jin serious # en: I paid at half past five. Was the original already gone by then?
 - else:
@@ -452,7 +452,7 @@ VAR misses = 0
 フサさんが、プログラムを刷り直すと言った。鉛筆の「？」は、もうどこにもない。 # on: fusa smile # en: Fusa says she'll print the programme again. The pencilled question mark is nowhere to be seen.
 お名前は、同じ大きさでよろしいですね。 # by: fusa smile # en: Your name should be the same size as everyone else's, yes?
 はい。同じ大きさで、お願いします。 # by: uta neutral # en: Yes. The same size, please.
-それから、ウタさんは、封筒を持ってカウンターに来た。初めての、自分の名前の仕事のお給料だ。 # by: narrator # on: uta neutral # en: Then Uta comes to the counter with her envelope. It's her first pay for a job with her own name on it.
+それから、ウタさんは、封筒を持ってカウンターに来た。自分の名前が載った、初めての仕事のお給料だ。 # by: narrator # on: uta neutral # en: Then Uta comes to the counter with her envelope. It's her first pay for a job with her own name on it.
 -> uta_order
 = uta_order
 私はアイスコーヒーを。センさんには、私と違って温かいのを。今日は、「お水で結構です」は、なしです。 # by: uta neutral # order: uta

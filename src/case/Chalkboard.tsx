@@ -8,10 +8,13 @@ type Props = {
   ids: string[];
   onAnswer: (id: string, correct: boolean) => void;
   onDone: () => void;
+  onClose: () => void;
 };
 
+const focusOnMount = (element: HTMLElement | null) => element?.focus();
+
 /** Kanji first, no reading: the player picks the meaning, then sees the reading. */
-export function Chalkboard({ ids, onAnswer, onDone }: Props) {
+export function Chalkboard({ ids, onAnswer, onDone, onClose }: Props) {
   const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -32,7 +35,12 @@ export function Chalkboard({ ids, onAnswer, onDone }: Props) {
   const word = words[id];
   return (
     <section className="board" aria-label={t('case.board')}>
-      <p>{t('case.boardAsk', { number: index + 1, total: ids.length })}</p>
+      <button type="button" className="chalk board-close" onClick={onClose}>
+        {t('case.close')}
+      </button>
+      <p key={id} ref={focusOnMount} tabIndex={-1}>
+        {t('case.boardAsk', { number: index + 1, total: ids.length })}
+      </p>
       <p className="board-word" lang="ja">
         {picked ? (
           <ruby>

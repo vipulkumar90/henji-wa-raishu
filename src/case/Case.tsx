@@ -76,7 +76,10 @@ export default function Case({ id: caseId, choose, openClassic }: Props) {
     setNotice('');
   }
   useEffect(() => {
-    nextButton.current?.focus({ preventScroll: true });
+    // Without a Next button, move focus to the replies, tray or papers. The group takes it, not its
+    // first button, so a held Enter key cannot answer.
+    const target = nextButton.current ?? document.querySelector<HTMLElement>('[data-focus]');
+    target?.focus({ preventScroll: true });
     threadEnd.current?.scrollIntoView?.({ block: 'end' });
   }, [play?.beat, logLength]);
 
@@ -128,6 +131,7 @@ export default function Case({ id: caseId, choose, openClassic }: Props) {
     <Chalkboard
       ids={review.ids}
       onAnswer={(id, correct) => setMemory((now) => answered(now, id, correct))}
+      onClose={() => setReview(null)}
       onDone={() => {
         if (review.beat) {
           setReviewed(review.beat);
@@ -179,17 +183,19 @@ export default function Case({ id: caseId, choose, openClassic }: Props) {
               </button>
             )}
             {confirming ? (
-              <div role="group" aria-label={t('case.confirmRestart')}>
+              <div className="confirm" role="group" aria-label={t('case.confirmRestart')}>
                 <p>{t('case.confirmRestart')}</p>
                 <button
                   type="button"
                   onClick={() => {
                     setConfirming(false);
+                    setReviewed('');
                     game.start();
                   }}
                 >
                   {t('case.restart')}
-                </button>{' '}
+                </button>
+                {/* Last, so it opens where the first tap was: a double tap cancels. */}
                 <button type="button" onClick={() => setConfirming(false)}>
                   {t('cancel')}
                 </button>
@@ -198,7 +204,11 @@ export default function Case({ id: caseId, choose, openClassic }: Props) {
               <button
                 type="button"
                 className={canResume ? '' : 'stamp'}
-                onClick={() => (canResume ? setConfirming(true) : game.start())}
+                onClick={() => {
+                  if (canResume) return setConfirming(true);
+                  setReviewed('');
+                  game.start();
+                }}
               >
                 {t(game.saved ? 'case.restart' : 'case.start')}
               </button>
@@ -379,7 +389,7 @@ export default function Case({ id: caseId, choose, openClassic }: Props) {
             </ul>
           )}
           {!serving && !proving && beat.choices.length > 0 && !play.ended && (
-            <div className="choices">
+            <div className="choices" tabIndex={-1} data-focus>
               {beat.choices.map((choice) => (
                 <div key={choice.index}>
                   <button
@@ -416,7 +426,15 @@ export default function Case({ id: caseId, choose, openClassic }: Props) {
               </button>
             )}
             {!beat.choices.length && !play.ended && (
-              <button type="button" ref={nextButton} className="stamp" onClick={next}>
+              <button
+                type="button"
+                ref={nextButton}
+                className="stamp"
+                onClick={(event) => {
+                  // The second click of a double tap would skip a line unread.
+                  if (event.detail < 2) next();
+                }}
+              >
                 {t(wantsReview ? 'case.toBoard' : 'case.next')}
               </button>
             )}

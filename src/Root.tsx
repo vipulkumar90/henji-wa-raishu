@@ -4,7 +4,15 @@ import { cases } from './case/content';
 import type { CaseId } from './case/content';
 import { readSave } from './case/useCase';
 
-const Classic = lazy(() => import('./App'));
+// A tab left open across a deploy asks for a file that is gone; one reload gets the new build.
+const Classic = lazy(() =>
+  import('./App').catch((error: unknown) => {
+    if (sessionStorage.getItem('kd-reloaded')) throw error;
+    sessionStorage.setItem('kd-reloaded', '1');
+    location.reload();
+    return new Promise<never>(() => {});
+  }),
+);
 
 /** Opens on the first case that is not finished yet. */
 const firstCase = () =>

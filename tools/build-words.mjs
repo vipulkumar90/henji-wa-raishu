@@ -116,7 +116,7 @@ for (const text of caseTexts()) {
     let entry = null;
     let lemma = '';
     if (content.has(tokens[i].pos))
-      for (let n = Math.min(5, tokens.length - i); n > 0 && !entry; n--) {
+      for (let n = Math.min(6, tokens.length - i); n > 0 && !entry; n--) {
         const run = tokens.slice(i, i + n);
         const last = run[n - 1];
         const surface = run.map((t) => t.surface).join('');

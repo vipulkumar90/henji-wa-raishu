@@ -16,7 +16,7 @@ type Props = {
 export function Papers({ ids, furigana, english, onWord, active, chosen, onChoose }: Props) {
   const { t } = useTranslation();
   return (
-    <div className="papers">
+    <div className="papers" {...(onChoose && { tabIndex: -1, 'data-focus': true })}>
       {ids.map((id) => (
         <article className="paper" key={id}>
           <h3>
